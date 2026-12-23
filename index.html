@@ -429,7 +429,7 @@ function ortKarte(x) {
     card.append(el('p', 'Erlaubte Zeit laut Verordnung: ' + hinweis + '.' + (zu ? ' Jetzt ist Kiten hier also nicht erlaubt.' : ''), zu ? 'warn' : 'was'));
   }
   if (x.stand === 'laedt') card.append(el('p', 'Die Vorhersage wird geladen …', 'muted'));
-  if (x.stand === 'fehler') { const b = el('button', 'Noch einmal versuchen'); b.type = 'button'; b.style.alignSelf = 'flex-start'; b.onclick = () => ortLaden(x); card.append(el('p', 'Die Vorhersage lässt sich gerade nicht laden. Bitte Internetverbindung prüfen.', 'warn'), b); }
+  if (x.stand === 'fehler') { const b = el('button', 'Noch einmal versuchen'); b.type = 'button'; b.style.alignSelf = 'flex-start'; b.onclick = () => ortLaden(x); card.append(el('p', 'Die Vorhersage lässt sich gerade nicht laden. ' + rat() + 'noch einmal versuchen.', 'warn'), b); }
   if (x.stand === 'da') {
     const t = tagwerte(x.daten, dat);
     if (!t) card.append(el('p', 'Für diesen Tag reicht die Vorhersage noch nicht bis 19 Uhr.', 'warn'));
@@ -488,7 +488,9 @@ function tagwerte(h, dat) { // je Stunde das Mittel aus zwei aufeinanderfolgende
   const dir = vecMean(pairs); if (dir == null) return null;
   return {w: mean(ws), d: dir, g: gs.every(x => x != null) ? Math.max(...gs) : null};
 }
-async function holen(url) { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); try { const r = await fetch(url, {signal: c.signal}); if (!r.ok) throw new Error('Antwort ' + r.status); return await r.json(); } finally { clearTimeout(t); } }
+let dienstFehler = false;   // true: Der Vorhersagedienst hat geantwortet, aber mit einer Fehlermeldung
+const rat = () => dienstFehler ? 'Der Vorhersagedienst antwortet gerade nicht richtig. Bitte später ' : 'Bitte Internetverbindung prüfen und ';
+async function holen(url) { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); try { dienstFehler = false; const r = await fetch(url, {signal: c.signal}); dienstFehler = !r.ok; if (!r.ok) throw new Error('Antwort ' + r.status); return await r.json(); } finally { clearTimeout(t); } }
 async function lade() {
   $('status').textContent = 'Die aktuelle Vorhersage wird geladen …'; $('status').className = 'muted'; $('neuLaden').disabled = true;
   const neu = {zeit: new Date(), lauf: {}, daten: {}, url: {}};
@@ -512,7 +514,7 @@ function zeige() {
   OFFEN.forEach(x => { if (x.stand) ortZeigen(x); }); suchen();
   if (!LIVE) return;
   const s = $('status');
-  if (FEHLER) { s.className = 'warn'; s.textContent = 'Die aktuelle Vorhersage lässt sich gerade nicht laden, deshalb fehlen die Windzahlen für heute und morgen. Bitte Internetverbindung prüfen und „Neu laden“ antippen. Alles andere auf dieser Seite kannst du trotzdem lesen.'; return; }
+  if (FEHLER) { s.className = 'warn'; s.textContent = 'Die aktuelle Vorhersage lässt sich gerade nicht laden, deshalb fehlen die Windzahlen für heute und morgen. ' + rat() + '„Neu laden“ antippen. Alles andere auf dieser Seite kannst du trotzdem lesen.'; return; }
   const uhr = t => berlin({weekday: 'short', hour: '2-digit', minute: '2-digit'}).format(new Date(t)) + ' Uhr';
   const l = [['icon_d2', 'ICON-D2'], ['ecmwf_ifs', 'ECMWF']].filter(x => LIVE.lauf[x[0]]).map(x => x[1] + ' vom Stand ' + uhr(LIVE.lauf[x[0]]));
   s.className = 'muted';
