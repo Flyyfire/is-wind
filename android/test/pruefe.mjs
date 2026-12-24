@@ -6,9 +6,10 @@ const PKG = 'de.iswind.app', out = process.argv[2]; mkdirSync(out, {recursive: t
 const log = []; const sag = (...a) => { const z = a.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' '); console.log(z); log.push(z); };
 const sh = c => execSync(`adb shell "${c}"`, {encoding: 'utf8'}).trim();
 const warte = ms => new Promise(f => setTimeout(f, ms));
-const [dev] = await _android.devices();
+let [dev] = await _android.devices();
+sh('settings put global hide_error_dialogs 1'); sh('am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS');
 const start = () => sh(`am start -W -n ${PKG}/.MainActivity`);
-const seite = async () => (await dev.webView({pkg: PKG})).page();
+const seite = async () => { await dev.close().catch(() => {}); [dev] = await _android.devices(); return (await dev.webView({pkg: PKG})).page(); };
 const bild = n => dev.screenshot({path: `${out}/${n}.png`});
 const netz = an => sh(`cmd connectivity airplane-mode ${an ? 'disable' : 'enable'}`);
 const cache = () => { try { return sh(`run-as ${PKG} md5sum files/seite-1/index.html`).split(' ')[0]; } catch { return 'keine'; } };
@@ -28,7 +29,7 @@ await schritt('2 Start mit Netz holt die neue Fassung', async () => {
   soll(await p.evaluate(async () => { const t = await (await fetch(location.pathname)).text(); return t.includes('id="art"'); }), 'neue Fassung wird angezeigt');
 });
 await schritt('3 Spot, Zurück-Taste', async () => {
-  const p = await seite(); await p.evaluate(() => { oeffne(ALLE[0]); }); await warte(8000); await bild('3-spot'); const h = await p.evaluate(() => location.hash);
+  const p = await seite(); soll(!(await lage(p)).sw, 'kein Service Worker'); await p.fill('.oben input', 'peter'); await warte(500); await p.click('#treffer button'); await warte(7000); await bild('3-spot'); const h = await p.evaluate(() => location.hash);
   sh('input keyevent 4'); await warte(1500); const d = await p.evaluate(() => location.hash); await bild('3-zurueck');
   soll(h && !d, `Zurück schließt den Spot (${h} -> „${d}“)`); soll(sh('dumpsys activity activities').includes('topResumedActivity=ActivityRecord') && /topResumedActivity=.*de\.iswind\.app/.test(sh('dumpsys activity activities')), 'App bleibt dabei offen');
 });
@@ -45,7 +46,7 @@ await schritt('5 äußerer Link', async () => {
   start(); await warte(1500); soll((await (await seite()).evaluate(() => location.href)).startsWith('https://flyyfire.github.io/is-wind/'), 'App steht noch auf der Seite');
 });
 await schritt('6 danach wieder ohne Netz, dunkel, große Schrift', async () => {
-  sh(`am force-stop ${PKG}`); netz(false); sh('cmd uimode night yes'); sh('settings put system font_scale 1.3'); await warte(3000); start(); await warte(6000);
+  sh(`am force-stop ${PKG}`); netz(false); sh('cmd uimode night yes'); sh('settings put system font_scale 1.3'); await warte(5000); start(); await warte(8000);
   const p = await seite(); const l = await lage(p); sag(l); await bild('6-ohne-netz-dunkel-gross'); soll(l.dunkel, 'dunkel erkannt'); soll(l.quer <= l.breite, 'kein Querscrollen');
   await p.evaluate(() => { oeffne(ALLE[0]); }); await warte(3000); await bild('6-spot'); netz(true);
 });

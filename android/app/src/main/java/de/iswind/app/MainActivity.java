@@ -15,6 +15,8 @@ import android.util.Base64;
 import android.view.MotionEvent;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.ServiceWorkerClient;
+import android.webkit.ServiceWorkerController;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -64,6 +66,10 @@ public class MainActivity extends Activity {
     s.setAllowContentAccess(false);
     web.addJavascriptInterface(new Speicher(), "IsWindApp");
     web.setWebViewClient(new Seite());
+    // Den Service Worker der Seite nie einrichten: Er würde an der App vorbei eine zweite Kopie der Seite führen
+    ServiceWorkerController.getInstance().setServiceWorkerClient(new ServiceWorkerClient() {
+      @Override public WebResourceResponse shouldInterceptRequest(WebResourceRequest r) { return fehlt(); }
+    });
     setContentView(web);
     gestartet = SystemClock.elapsedRealtime();
     if (zustand == null || web.restoreState(zustand) == null) web.loadUrl(SEITE);
@@ -161,6 +167,10 @@ public class MainActivity extends Activity {
     return f.exists() ? new FileInputStream(f) : getAssets().open("www/" + name);
   }
 
+  static WebResourceResponse fehlt() {
+    return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", Collections.emptyMap(), new ByteArrayInputStream(new byte[0]));
+  }
+
   static byte[] lies(InputStream in) throws IOException {
     ByteArrayOutputStream out = new ByteArrayOutputStream();
     byte[] b = new byte[65536];
@@ -180,8 +190,7 @@ public class MainActivity extends Activity {
         Map<String, String> kopf = Collections.singletonMap("Cache-Control", "no-store");
         return new WebResourceResponse(art, art.equals("image/png") ? null : "utf-8", 200, "OK", kopf, oeffne(name));
       } catch (IOException e) {
-        if (!name.equals("sw.js")) return null;   // nicht mitgeliefert: aus dem Netz
-        return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", Collections.emptyMap(), new ByteArrayInputStream(new byte[0]));
+        return name.equals("sw.js") ? fehlt() : null;   // sonst nicht mitgeliefert: aus dem Netz
       }
     }
 
