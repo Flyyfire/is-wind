@@ -708,7 +708,7 @@ const menueZu = () => { $('menue').hidden = true; $('menueAuf').focus(); };
 const abWind = b => { if (!b) return 0; if (EIN.einheit === 'kmh') return BFT[b - 1] + (b > 1 ? 1 : 0); let k = 0; while (bft(k) < b) k++; return Math.round(k * EINHEIT[EIN.einheit][2]); };
 // Fußzeile: Farbskala und Stand
 function fuss() {
-  $('netz').hidden = KWSTAND !== 'fehler'; $('netzT').textContent = (navigator.onLine === false || !KWDIENST ? 'Keine Internetverbindung.' : 'Vorhersagedienst gestört. In einer Minute noch einmal versuchen.') + (KARTENWIND.size ? ' Die Windwerte sind nicht aktuell.' : ' Deshalb zeigt die Karte keine Windwerte.');
+  $('netz').hidden = KWSTAND !== 'fehler'; $('netzT').textContent = (navigator.onLine === false || !KWDIENST ? 'Keine Internetverbindung.' : 'Vorhersagedienst gestört oder ausgelastet. Bitte frühestens in einer Minute noch einmal versuchen.') + (KARTENWIND.size ? ' Die Windwerte sind nicht aktuell.' : ' Deshalb zeigt die Karte keine Windwerte.');
   $('skalaT').textContent = (ART === 'g' ? 'Stärkste Böe' : 'Mittlerer Wind') + ' ' + (TAG ? 'morgen' : 'heute') + ', 12 bis 19 Uhr, in ' + ein();
   $('skalaR').textContent = KWSTAND === 'laedt' && !KWZEIT ? 'Vorhersage lädt …' : KWSTAND === 'fehler' ? '' : KWZEIT ? 'Geladen um ' + berlin({hour: '2-digit', minute: '2-digit'}).format(KWZEIT) + ' Uhr.' : '';
   $('stufen').replaceChildren(...FARBE.map(([b, f], i) => { const v = abWind(b), x = el('i', b === 8 ? 'ab ' + v : v + '–' + (abWind(FARBE[i + 1][0]) - 1)); x.style.background = f; x.style.color = '#10242e'; return x; }));
