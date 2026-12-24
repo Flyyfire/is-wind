@@ -1,0 +1,36 @@
+Zeitzone  Thu Dec 24 23:04:08 CET 2026 Android 13
+## 1 Start ohne Netz, dann neue Fassung
+ok öffnet ohne Netz
+ok neue Fassung gespeichert
+ok Seite erkennt die Alarmfunktion
+## 2 Zurück-Taste und Alarmfeld
+FEHLER 2 Zurück-Taste und Alarmfeld Error: page.evaluate: Target page, context or browser has been closed
+## 3 Wecker bei geschlossener App im Schlafzustand (Doze)
+FEHLER 3 Wecker bei geschlossener App im Schlafzustand (Doze) TimeoutError: androidDevice.webView: Timeout 30000ms exceeded while waiting for event "webview"
+## 4 Knöpfe der Meldung
+FEHLER 4 Knöpfe der Meldung Error: Knopf fehlt: In 10 Minuten noch mal
+## 5 Probe und Antippen
+herde []
+NICHT OK Ton herde
+horn []
+NICHT OK Ton horn
+glocke []
+NICHT OK Ton glocke
+still []
+NICHT OK Ton still
+handy []
+NICHT OK Ton handy
+NICHT OK Antippen öffnet den Spot
+ok Meldung danach weg
+## 6 ohne Netz: neuer Versuch
+["12-24 22:08:01.015  8914  8914 I IsWind  : Prüfung 22:08, Versuch 1: 0 Meldungen, Vorhersage fehlt"] ["tag=*walarm*:de.iswind.app.LEISE","tag=*walarm*:de.iswind.app.PRUEFEN","tag=*walarm*:de.iswind.app.PRUEFEN","*walarm*:de.iswind.app.PRUEFEN"]
+ok Ausfall erkannt
+ok siehe Zeitplan: zweiter Versuch
+danach <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="plan">{&quot;zeiten&quot;:[{&quot;uhr&quot;:&quot;22:08&quot;,&quot;tage&quot;:[6,0,1,2,3,4,5],&quot;wecker&quot;:false}]}</string>
+</map>
+## 7 Neustart des Handys
+["tag=*walarm*:de.iswind.app.PRUEFEN"] Prozess 3918
+ok Zeitplan nach Neustart wieder gestellt
+Abstürze: keine

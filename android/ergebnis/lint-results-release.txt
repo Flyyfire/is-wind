@@ -1,3 +1,12 @@
+/home/runner/work/is-wind/is-wind/android/app/src/main/java/de/iswind/app/MainActivity.java:149: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+    @JavascriptInterface public void alarmSetzen(String json) { Alarm.merk(MainActivity.this).edit().putString("plan", json).commit(); Alarm.plane(MainActivity.this); }
+                                                                                                                             ~~~~~~~~
+
+   Explanation for issues of type "ApplySharedPref":
+   Consider using apply() instead of commit on shared preferences. Whereas
+   commit blocks and writes its data to persistent storage immediately, apply
+   will handle it in the background.
+
 /home/runner/work/is-wind/is-wind/android/app/build.gradle:9: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
     targetSdk 34        // ab 35 liegt die Seite unter der Statusleiste
     ~~~~~~~~~~~~
@@ -20,7 +29,23 @@
 
    https://developer.android.com/distribute/best-practices/develop/target-sdk.html
 
-/home/runner/work/is-wind/is-wind/android/app/src/main/java/de/iswind/app/MainActivity.java:63: Warning: Using setJavaScriptEnabled can introduce XSS vulnerabilities into your application, review carefully [SetJavaScriptEnabled]
+/home/runner/work/is-wind/is-wind/android/app/src/main/java/de/iswind/app/MainActivity.java:212: Warning: Use of REQUEST_IGNORE_BATTERY_OPTIMIZATIONS violates the Play Store Content Policy regarding acceptable use cases, as described in https://developer.android.com/training/monitoring-device-state/doze-standby.html [BatteryLife]
+      case "akku": starte(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, app)); break;
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "BatteryLife":
+   This issue flags code that either
+   * negatively affects battery life, or
+   * uses APIs that have recently changed behavior to prevent background tasks
+   from consuming memory and battery excessively.
+
+   Generally, you should be using WorkManager instead.
+
+   For more details on how to update your code, please see
+   https://developer.android.com/topic/performance/background-optimization
+
+
+/home/runner/work/is-wind/is-wind/android/app/src/main/java/de/iswind/app/Seitenlager.java:34: Warning: Using setJavaScriptEnabled can introduce XSS vulnerabilities into your application, review carefully [SetJavaScriptEnabled]
     s.setJavaScriptEnabled(true);
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -30,6 +55,25 @@
 
    https://goo.gle/SetJavaScriptEnabled
    https://developer.android.com/training/articles/security-tips
+
+/home/runner/work/is-wind/is-wind/android/app/src/main/res/raw/glocke.ogg: Warning: The resource R.raw.glocke appears to be unused [UnusedResources]
+/home/runner/work/is-wind/is-wind/android/app/src/main/res/raw/herde.ogg: Warning: The resource R.raw.herde appears to be unused [UnusedResources]
+/home/runner/work/is-wind/is-wind/android/app/src/main/res/raw/horn.ogg: Warning: The resource R.raw.horn appears to be unused [UnusedResources]
+/home/runner/work/is-wind/is-wind/android/app/src/main/res/raw/maeh.ogg: Warning: The resource R.raw.maeh appears to be unused [UnusedResources]
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
 
 /home/runner/work/is-wind/is-wind/android/app/src/main/res/mipmap-anydpi/ic_launcher.xml:2: Warning: The application adaptive icon is missing a monochrome tag [MonochromeLauncherIcon]
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
@@ -47,4 +91,4 @@
    application iconwill not show if your monochrome attribute is not also
    specified in android:roundIcon.
 
-0 errors, 3 warnings
+0 errors, 9 warnings

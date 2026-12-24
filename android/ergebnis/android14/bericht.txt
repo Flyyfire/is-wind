@@ -1,0 +1,29 @@
+Zeitzone  Thu Dec 24 23:10:39 CET 2026 Android 14
+## 1 Start ohne Netz, dann neue Fassung
+ok öffnet ohne Netz
+ok neue Fassung gespeichert
+ok Seite erkennt die Alarmfunktion
+## 2 Zurück-Taste und Alarmfeld
+FEHLER 2 Zurück-Taste und Alarmfeld Error: page.click: Target page, context or browser has been closed
+## 3 Wecker bei geschlossener App im Schlafzustand (Doze)
+FEHLER 3 Wecker bei geschlossener App im Schlafzustand (Doze) TimeoutError: androidDevice.webView: Timeout 30000ms exceeded while waiting for event "webview"
+## 4 Knöpfe der Meldung
+FEHLER 4 Knöpfe der Meldung Error: Knopf fehlt: In 10 Minuten noch mal
+## 5 Probe und Antippen
+FEHLER 5 Probe und Antippen Error: page.evaluate: TypeError: Cannot convert undefined or null to object
+    at Function.assign (<anonymous>)
+    at eval (eval at evaluate (:377:30), <anonymous>:1:29)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+## 6 ohne Netz: neuer Versuch
+["12-24 22:14:00.513  7613  7613 I IsWind  : Prüfung 22:14, Versuch 1: 0 Meldungen, Vorhersage fehlt"] ["tag=*walarm*:de.iswind.app.PRUEFEN","tag=*walarm*:de.iswind.app.PRUEFEN","*walarm*:de.iswind.app.PRUEFEN","*walarm*:de.iswind.app.PRUEFEN"]
+ok Ausfall erkannt
+ok siehe Zeitplan: zweiter Versuch
+danach <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="plan">{&quot;zeiten&quot;:[{&quot;uhr&quot;:&quot;22:14&quot;,&quot;tage&quot;:[6,0,1,2,3,4,5],&quot;wecker&quot;:false}]}</string>
+</map>
+## 7 Neustart des Handys
+["tag=*walarm*:de.iswind.app.PRUEFEN"] Prozess 3548
+ok Zeitplan nach Neustart wieder gestellt
+Abstürze: keine
