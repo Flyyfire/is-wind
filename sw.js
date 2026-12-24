@@ -15,11 +15,13 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
 });
 
-// Erst das Netz (damit Verbesserungen ankommen), nach 4 Sekunden ohne Antwort die gespeicherte Fassung.
+// Erst das Netz (damit Verbesserungen ankommen), nach 4 Sekunden ohne gute Antwort die gespeicherte Fassung.
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || !u.href.startsWith(self.registration.scope) || u.pathname.endsWith('.apk')) return;
-  const schluessel = e.request.mode === 'navigate' ? './' : e.request;
+  // Die Startseite liegt unter './'; eine einzeln geöffnete andere Datei (z. B. das Symbol) darf sie nicht überschreiben.
+  const start = [self.registration.scope, self.registration.scope + 'index.html'].includes(u.origin + u.pathname);
+  const schluessel = start ? './' : e.request;
   const netz = fetch(e.request, {cache: 'no-cache'}).then(async r => {
     if (r.ok) await (await caches.open(LAGER)).put(schluessel, r.clone());
     return r;
@@ -28,7 +30,8 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const zuLangsam = new Promise(f => setTimeout(f, 4000));
     const antwort = await Promise.race([netz.catch(() => null), zuLangsam]);
-    if (antwort) return antwort;
-    return (await (await caches.open(LAGER)).match(schluessel, {ignoreSearch: true})) || netz;
+    if (antwort && antwort.ok) return antwort;
+    // Fehlerseite des Servers, zu langsam oder kein Netz: lieber die gespeicherte Fassung.
+    return (await (await caches.open(LAGER)).match(schluessel, {ignoreSearch: true})) || antwort || netz;
   })());
 });

@@ -162,20 +162,33 @@ function mittelMorgen(t, st, monat) {
   const zt = istSommer(monat) ? 's' : 'w', m = fuerMorgen(st, monat); if (!m || m[5] == null || !DREI.every(om => t[om])) return null;
   const roh = mean(DREI.map(om => t[om].w)), w = mean(DREI.map(om => Math.max(0, t[om].w + aufMorgen(m, om, t[om], st, zt)))); return (ANTEILIG[zt] ? roh < 4 : Math.max(roh, w) < 10) ? null : {roh, w, fehler: m[5], s80: m[6]};
 }
+// Modelle, die der Dienst nicht (mehr) kennt oder für die er nur leere Werte liefert
+const AUS = new Set();
+// An ihre Stelle tritt das andere gemessene Modell mit dem kleinsten Fehler (mit eigener Korrektur), sonst ECMWF bzw. GFS ohne Korrektur
+function ersatzwerte(om, st, monat, morgen) {
+  const zt = istSommer(monat) ? 's' : 'w', m = morgen && MORGEN[zt][st.id];
+  const a = st.nurEigene ? null : (ABW[st.id][zt] || []).filter(x => x[0] !== om && !AUS.has(x[0]) && !x[5] && x[3] != null && (!m || m[3][x[0]])).sort((x, y) => x[3] - y[3])[0]; if (!a) return null;
+  const g = (BOE[st.id][zt] || []).find(x => x[0] === a[0] && x[3] != null);
+  return {om: a[0], richt: !!a[4], boe: g ? 'fest' : null, d: {auf: -a[1], rr: [a[2], a[3], a[3]], bauf: g && g[1], br: g && [g[2], g[3], g[3]], sek: DIRS.map((_, i) => a[4] && a[4][i] != null ? [99, a[4][i]] : [0, null])}};
+}
+const ersatz = (om, st, monat, morgen) => { if (!AUS.has(om)) return om; const z = st && ersatzwerte(om, st, monat, morgen); return z ? z.om : om !== 'ecmwf_ifs' && !AUS.has('ecmwf_ifs') ? 'ecmwf_ifs' : 'gfs_global'; };
+const jahrE = (st, monat, e) => e.statt ? ersatzwerte(e.statt, st, monat, TAG) : jahr(st, monat);
 function empfehlen(t, st, monat) {
-  const om = st ? modellVon(st, monat) : t.dwd_icon_d2_native ? 'dwd_icon_d2_native' : 'ecmwf_ifs', x = t[om]; if (!x) return null;
-  const si = sektor(x.d), e = {om, w: x.w, roh: x.w, auf: null, g: x.g, boeAuf: 0, si};
+  const om = st ? modellVon(st, monat) : t.dwd_icon_d2_native ? 'dwd_icon_d2_native' : 'ecmwf_ifs', ers = ersatz(om, st, monat, TAG), x = t[ers]; if (!x) return null;
+  const si = sektor(x.d), e = {om: ers, w: x.w, roh: x.w, auf: null, g: x.g, boeAuf: 0, si};
+  if (ers !== om) e.statt = om;
   if (!st) return e;
   const drei = mittelMorgen(t, st, monat);
-  const z = jahr(st, monat), d = (z || {}).d || D[st.id], richt = z ? z.richt : st.richt, sek = d.sek[si], eigene = richt && sek[0] >= 4;
+  const z = jahrE(st, monat, e); if (e.statt && !z) return e;
+  const d = (z || {}).d || D[st.id], richt = z ? z.richt : st.richt, sek = d.sek[si], eigene = richt && sek[0] >= 4;
   if (st.nurEigene && !eigene) return e;
   e.sollAuf = eigene ? sek[1] : d.auf; e.eigene = eigene; e.tage = eigene ? sek[0] : d.n;
-  const sw = schwach(st, istSommer(monat) ? 's' : 'w', om); e.messbar = sw ? 4 : 10;
+  const sw = schwach(st, istSommer(monat) ? 's' : 'w', ers); e.messbar = sw ? 4 : 10;
   if (!z || (!drei && (sw ? x.w < 4 : Math.max(x.w, x.w + e.sollAuf) < 10))) return e;   // nur dafür geprüft
   e.faktor = sw && sw[0] ? Math.min(1, x.w / sw[0]) : 1; e.xRef = sw && sw[0]; e.auf = e.sollAuf * e.faktor; e.w = Math.max(0, x.w + e.auf); e.fehler = richt ? d.rr[2] : d.rr[1];
-  const f = richt ? d.f80 : d.f80e; e.spanne = [Math.max(0, e.w - f[1]), e.w - f[0]]; e.boe = z.boe;
+  const f = richt ? d.f80 : d.f80e; e.spanne = f && [Math.max(0, e.w - f[1]), e.w - f[0]]; e.boe = z.boe;
   if (sw && x.w < 10) { e.schwach = sw; e.fehler = sw[1]; e.spanne = [Math.max(0, e.w - sw[3]), Math.max(0, e.w - sw[2])]; }
-  const m = fuerMorgen(st, monat); if (m) { e.fehler = m[3][om][0]; e.spanne = [Math.max(0, e.w - m[2]), e.w - m[1]]; }
+  const m = fuerMorgen(st, monat); if (m) { e.fehler = m[3][ers][0]; e.spanne = e.statt ? null : [Math.max(0, e.w - m[2]), e.w - m[1]]; }
   if (drei) { e.mittel = true; e.roh = drei.roh; e.w = drei.w; e.auf = (Math.round(drei.w * 10) - Math.round(drei.roh * 10)) / 10;   // so geht die gerundete Rechnung in Knoten auf
     e.eigene = false; e.fehler = drei.fehler; e.spanne = drei.s80 && [Math.max(0, e.w - drei.s80[1]), e.w - drei.s80[0]]; }
   if (x.g != null) {
@@ -289,50 +302,65 @@ const BASE = 'https://api.open-meteo.com/v1/forecast?hourly=wind_speed_10m,wind_
 const zone = s => (s.st.length && STATION[s.st[s.wahl][0]].tz) || 'Europe/Berlin', zonen = l => '&timezone=' + (l.every(z => z === l[0]) ? [l[0]] : l).map(encodeURIComponent).join(',');
 const VORRAT = new Map();
 const punkt = s => { const st = s.st[s.wahl] && STATION[s.st[s.wahl][0]]; return st ? [st.lat, st.lon] : [s.lat, s.lon]; };
-const adresse = s => BASE + zonen([zone(s)]) + '&models=' + MODELLE.map(m => m[0]).join(',') + '&latitude=' + punkt(s)[0] + '&longitude=' + punkt(s)[1];
+const adresse = s => BASE + zonen([zone(s)]) + '&models=' + MODELLE.map(m => m[0]).filter(m => !AUS.has(m)).join(',') + '&latitude=' + punkt(s)[0] + '&longitude=' + punkt(s)[1];
 // Abruf mit 9 s Zeitgrenze und einer Wiederholung
 async function holen(url, noch = 1) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), 9000);
-  try { const r = await fetch(url, {signal: c.signal}); if (!r.ok) throw Object.assign(new Error('Antwort ' + r.status), {dienst: true}); return await r.json(); }
+  try { const r = await fetch(url, {signal: c.signal}); if (!r.ok) throw Object.assign(new Error('Antwort ' + r.status), {dienst: true, status: r.status}); return await r.json(); }
   catch (e) { if (noch && !e.dienst) { clearTimeout(t); return holen(url, noch - 1); } throw e; } finally { clearTimeout(t); }
 }
+// Alle Modelle in einem Abruf. Ein unbekannter Name lässt den ganzen Abruf scheitern (Antwort 400): dann jedes Modell einzeln
+async function alleModelle(s) {
+  try { return (await holen(adresse(s))).hourly; } catch (e) { if (e.status !== 400) throw e; }
+  const l = MODELLE.map(m => m[0]).filter(m => !AUS.has(m)), a = await Promise.allSettled(l.map(om => holen(BASE + zonen([zone(s)]) + '&models=' + om + '&latitude=' + punkt(s)[0] + '&longitude=' + punkt(s)[1])));
+  const da = a.find(x => x.value); if (!da) throw a[0].reason; const h = {time: da.value.hourly.time};
+  a.forEach((x, i) => { if (x.value) for (const k of Object.keys(x.value.hourly)) { if (k !== 'time') h[k + '_' + l[i]] = x.value.hourly[k]; } else if (x.reason.status === 400) AUS.add(l[i]); });
+  return h;
+}
+const standText = () => { const tag = z => new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Berlin'}).format(z), d = tag(KWZEIT); return ' Gezeigt wird die Vorhersage von ' + (d === datum(0) ? 'heute' : d === datum(-1) ? 'gestern' : berlin({day: 'numeric', month: 'numeric'}).format(KWZEIT)) + ', ' + berlin({hour: '2-digit', minute: '2-digit'}).format(KWZEIT) + ' Uhr.'; };
 async function laden(s, neu) {
   const url = adresse(s), alt = VORRAT.get(url);
   if (alt && !neu && (alt.stand === 'laedt' || (alt.stand === 'da' && Date.now() - alt.zeit < 36e5 && alt.tag === datum(0)))) return;
   const v = {stand: 'laedt', zeit: Date.now(), tag: datum(0)}; VORRAT.set(url, v); if (OFFEN === s) zeigeSpot();
   const st = s.st.length && STATION[s.st[s.wahl][0]];
   try {
-    const [a, q] = await Promise.allSettled([holen(url), st && st.d2 ? holen(BASE + zonen([zone(s)]) + '&models=dwd_icon_d2_native,gfs_global&latitude=' + st.d2[0] + '&longitude=' + st.d2[1]) : null]);
-    if (a.status === 'rejected') throw a.reason; v.h = a.value.hourly;
+    const [a, q] = await Promise.allSettled([alleModelle(s), st && st.d2 ? holen(BASE + zonen([zone(s)]) + '&models=dwd_icon_d2_native,gfs_global&latitude=' + st.d2[0] + '&longitude=' + st.d2[1]) : null]);
+    if (a.status === 'rejected') throw a.reason; v.h = a.value; VORRAT.set(adresse(s), v);
     if (st && st.d2) for (const k of Object.keys(v.h)) if (k.endsWith('_native')) { if (q.value) v.h[k] = q.value.hourly[k]; else delete v.h[k]; }   // dort zählt nur der eigene Abrufpunkt
     v.stand = 'da'; v.zeit = Date.now();
   } catch (e) { v.dienst = !!e.dienst; v.stand = 'fehler'; }
   if (OFFEN === s) zeigeSpot();
+  if (AUS.size) kartenwind();
 }
 const KARTENWIND = new Map();   // Punkt -> Stundenwerte des empfohlenen Modells
 let KWZEIT = 0, KWSTAND = '', KWDIENST = false, KWVERSUCH = 0;
-const kmodell = (s, tag = TAG) => s.st.length ? modellVon(STATION[s.st[s.wahl][0]], +datum(tag).slice(5, 7)) : s.om || 'dwd_icon_d2_native', kpunkt = (s, tag) => { const om = kmodell(s, tag); return dpunkt(s, om); };
+const kmodell = (s, tag = TAG) => { const st = s.st.length ? STATION[s.st[s.wahl][0]] : null, monat = +datum(tag).slice(5, 7); return ersatz(st ? modellVon(st, monat) : s.om || 'dwd_icon_d2_native', st, monat, tag); }, kpunkt = (s, tag) => { const om = kmodell(s, tag); return dpunkt(s, om); };
 const dpunkt = (s, om) => om + '|' + ((om === 'dwd_icon_d2_native' && s.st.length && STATION[s.st[s.wahl][0]].d2) || punkt(s)).join('|'), dreiFuer = s => { const m = s.st.length && MORGEN[istSommer(+datum(1).slice(5, 7)) ? 's' : 'w'][s.st[s.wahl][0]]; return m && m[5] != null; };
+const leer = a => a.every(x => !x.hourly.wind_speed_10m.some(w => w != null));
 async function kartenwind(neu) {
   if (KWSTAND === 'laedt') return;
-  if (!neu && !KWZEIT) try { const a = JSON.parse(localStorage.getItem('iswindwind') || 'null'); if (a && a.tag === datum(0) && Date.now() - a.zeit < 36e5) { a.p.forEach(x => KARTENWIND.set(...x)); KARTENWIND.tag = a.tag; KWZEIT = a.zeit; KWSTAND = 'da'; fuss(); malen(); if (OFFEN) zeigeSpot(); } } catch (e) { /* dann laden */ }
+  if (!neu && !KWZEIT) try { const a = JSON.parse(localStorage.getItem('iswindwind') || 'null'); if (a && a.tag === datum(0) && Date.now() - a.zeit < 36e5) { a.p.forEach(x => KARTENWIND.set(...x)); KARTENWIND.tag = a.tag; KWZEIT = a.zeit; KWSTAND = 'da'; (a.aus || []).forEach(x => AUS.add(x)); fuss(); malen(); if (OFFEN) zeigeSpot(); } } catch (e) { /* dann laden */ }
   // Jeder Ort zählt beim Dienst als ein Abruf: nach einer Ablehnung eine Minute warten, die Modelle für das Mittel erst laden, wenn „Morgen“ gewählt ist
   if (KWDIENST && Date.now() - KWVERSUCH < 6e4) return;
   const frisch = (KWSTAND === 'da' || KWSTAND === 'teils') && Date.now() - KWZEIT < 36e5 && KARTENWIND.tag === datum(0);
-  const p = new Map(); for (const s of ALLE) { for (const tag of [0, 1]) { const k = kpunkt(s, tag); p.set(k, [...k.split('|'), zone(s)]); } if (TAG && dreiFuer(s)) for (const om of DREI) p.set(dpunkt(s, om), [...dpunkt(s, om).split('|'), zone(s)]); }
+  if (!frisch || neu) AUS.clear();
+  const p = new Map(); for (const s of ALLE) { for (const tag of [0, 1]) { const k = kpunkt(s, tag); p.set(k, [...k.split('|'), zone(s)]); } if (TAG && dreiFuer(s)) for (const om of DREI) if (!AUS.has(om)) p.set(dpunkt(s, om), [...dpunkt(s, om).split('|'), zone(s)]); }
   if (frisch && !neu) for (const k of [...p.keys()]) if (KARTENWIND.has(k)) p.delete(k);
-  if (!p.size) return; const teil = frisch && !neu; KWSTAND = 'laedt'; KWVERSUCH = Date.now(); KWDIENST = false; fuss();
+  if (!p.size) return; const teil = frisch && !neu, ausVorher = AUS.size, tagVorher = TAG; KWSTAND = 'laedt'; KWVERSUCH = Date.now(); KWDIENST = false; fuss();
   if (KARTENWIND.tag !== datum(0) || Date.now() - KWZEIT > 216e5) KARTENWIND.clear();
   const zeigen = () => { fuss(); malen(); if (OFFEN) zeigeSpot(); };
   // jedes Modell für sich: Was da ist, erscheint sofort, ein Ausfall betrifft nur seine Spots
   const arten = [...new Set([...p.values()].map(x => x[0]))], gut = await Promise.all(arten.map(async om => {
     const l = [...p].filter(x => x[1][0] === om);
-    try { const a = [].concat(await holen(BASE + zonen(l.map(x => x[1][3])) + '&models=' + om + '&latitude=' + l.map(x => x[1][1]).join(',') + '&longitude=' + l.map(x => x[1][2]).join(','))); l.forEach((x, i) => KARTENWIND.set(x[0], a[i].hourly)); if (!teil) KWZEIT = Date.now(); KARTENWIND.tag = datum(0); zeigen(); return true; } catch (e) { KWDIENST = KWDIENST || !!e.dienst; return false; }
+    try { const a = [].concat(await holen(BASE + zonen(l.map(x => x[1][3])) + '&models=' + om + '&latitude=' + l.map(x => x[1][1]).join(',') + '&longitude=' + l.map(x => x[1][2]).join(','))); if (leer(a)) { AUS.add(om); return true; } l.forEach((x, i) => KARTENWIND.set(x[0], a[i].hourly)); if (!teil) KWZEIT = Date.now(); KARTENWIND.tag = datum(0); zeigen(); return true; } catch (e) { if (e.status === 400) { AUS.add(om); return true; } KWDIENST = KWDIENST || !!e.dienst; return false; }
   }));
+  if (!KARTENWIND.size && AUS.size) { AUS.clear(); gut.fill(false); KWDIENST = true; }
   KWSTAND = gut.every(Boolean) ? 'da' : gut.some(Boolean) || teil ? 'teils' : 'fehler';
   if (KWSTAND === 'teils') for (const [k, x] of p) if (!gut[arten.indexOf(x[0])]) KARTENWIND.delete(k);   // keine alten Zahlen unter neuer Uhrzeit
-  if (KWSTAND === 'da') try { localStorage.setItem('iswindwind', JSON.stringify({tag: datum(0), zeit: KWZEIT, p: [...KARTENWIND]})); } catch (e) { /* ohne Speicher */ }
-  zeigen(); if (KWSTAND === 'da' && TAG) kartenwind();   // „Morgen“ während des Ladens gewählt
+  if (KWSTAND === 'da') try { localStorage.setItem('iswindwind', JSON.stringify({tag: datum(0), zeit: KWZEIT, aus: [...AUS], p: [...KARTENWIND]})); } catch (e) { /* ohne Speicher */ }
+  // nichts zu bekommen: die zuletzt gespeicherte Vorhersage zeigen, solange sie heute noch abdeckt
+  if (KWSTAND === 'fehler' && !KARTENWIND.size) try { const a = JSON.parse(localStorage.getItem('iswindwind') || 'null'); if (a && [datum(0), datum(-1)].includes(a.tag)) { a.p.forEach(x => KARTENWIND.set(...x)); KARTENWIND.tag = a.tag; KWZEIT = a.zeit; (a.aus || []).forEach(x => AUS.add(x)); } } catch (e) { /* dann ohne Werte */ }
+  zeigen(); if (KWSTAND === 'da' && ((TAG && !tagVorher) || AUS.size > ausVorher)) kartenwind();   // „Morgen“ während des Ladens gewählt
 }
 const kstunden = s => KARTENWIND.get(kpunkt(s));
 // Tageswerte aus dem Kartenabruf, für morgen auch die beiden anderen Modelle des Mittels
@@ -450,12 +478,12 @@ function zeigeSpot() {
   if (s.st.length > 1) teile.push(umschalter(s.st.map((x, i) => [i, x[2]]), s.wahl, i => { s.wahl = i; zeigeSpot(); laden(s); }));
   if (s.see === 'n' && s.hinweis) { const m = s.hinweis.match(/1\. April bis 3\d\. (Oktober|November)/), zu = m && (monat < 4 || monat > (m[1] === 'Oktober' ? 10 : 11)); teile.push(el('p', (zu ? (TAG ? 'Morgen' : 'Heute') + ' verboten. ' : '') + 'Kiten erlaubt: ' + s.hinweis, zu ? 'verbot' : 'klein')); }
   if (!e && (!v || v.stand === 'laedt')) teile.push(el('p', 'Lädt …', 'klein'));
-  else if (v && v.stand === 'fehler') teile.push(mach('div', 'warn', el('p', (v.dienst ? 'Vorhersagedienst gestört.' : 'Keine Internetverbindung.') + (e ? KWZEIT ? ' Gezeigt wird die Vorhersage, die am ' + berlin({day: 'numeric', month: 'numeric'}).format(KWZEIT) + ' um ' + berlin({hour: '2-digit', minute: '2-digit'}).format(KWZEIT) + ' Uhr geladen wurde.' : '' : ' Deshalb gibt es hier keine Vorhersage. Die Zahlen weiter unten sind Vergleiche aus früheren Monaten.')), knopf('Neu laden', 'tun', () => laden(s, true))));
+  else if (v && v.stand === 'fehler') teile.push(mach('div', 'warn', el('p', (v.dienst ? 'Vorhersagedienst gestört.' : 'Keine Internetverbindung.') + (e ? KWZEIT ? standText() : '' : ' Deshalb gibt es hier keine Vorhersage. Die Zahlen weiter unten sind Vergleiche aus früheren Monaten.')), knopf('Neu laden', 'tun', () => laden(s, true))));
   else if (!e) teile.push(el('p', 'Vorhersage reicht noch nicht bis 19 Uhr.', 'warn'));
   if (e) {
     const b = bft(e.w), text = mach('div', 't', mach('div', '', wort('mittlerer Wind', 'wind'), ' in ', wort(EIN.einheit === 'ms' ? 'm/s' : EINHEIT[EIN.einheit][0], 'knoten')), mach('strong', '', 'aus ', mach('span', 'eng', DIRNAME[e.si], pfeil(e.si))), mach('div', '', wort('Windstärke ' + b, 'bft'), ', ' + BNAME[b]), e.g != null ? mach('div', '', wort('stärkste Böe', 'boe'), ' ', el('b', u(e.g) + ' ' + ein(), 'eng'), e.boeRoh ? ' (nicht korrigiert)' : '') : null);
     const zahl = el('b', u(e.w)); zahl.style.background = farbe(b); zahl.style.color = '#10242e'; const sk = knopf('', 'schafk', () => zeigeInfo('schaf')); sk.append(schaf(b)); teile.push(mach('div', 'wert', zahl, text, sk));
-    teile.push(mach('p', 'klein', (TAG ? 'Morgen' : 'Heute') + ', 12 bis 19 Uhr' + (zone(s) === 'Europe/Berlin' ? '' : ' Ortszeit') + ', in 10 m Höhe. ', e.mittel ? wort('Mittel aus 3 Modellen', 'mittel') : mach('span', '', 'Vorhersage von ', wort(MNAME[e.om], 'm:' + e.om)), e.auf != null ? mach('span', '', ', ', wort('korrigiert', 'korr'), ' nach Messungen der ', wort('Wetterstation', 'station'), ' ' + stationsname(st) + '.') : !st ? ', nicht korrigiert, weil es in der Nähe keine passende Wetterstation gibt.' : jahr(st, monat) ? ', nicht korrigiert, weil weniger als ' + e.messbar + ' kn vorhergesagt sind.' : ', nicht korrigiert, weil hier nur die Monate Mai bis September mit Messungen verglichen wurden.'), st && !jahr(st, monat) && Math.abs(e.sollAuf) >= 2 ? el('p', 'Vorsicht: Im Sommer wurden hier' + (e.eigene ? ' bei ' + DIRNAME[e.si] + 'wind' : '') + ' im Durchschnitt ' + u(Math.abs(e.sollAuf), 1) + ' ' + ein() + (e.sollAuf > 0 ? ' mehr mittlerer Wind gemessen als vorhergesagt. Es kann also deutlich stärker wehen als angezeigt. Ob das auch im Winter gilt, ist nicht überprüft.' : ' weniger mittlerer Wind gemessen als vorhergesagt. Ob das auch im Winter gilt, ist nicht überprüft.'), 'warn') : '', st && st.id === 'tar' ? knopf('Warum dieses Wettermodell?', 'tun', () => zeigeInfo('beste')) : '', e.g >= 34 ? el('p', 'Vorsicht, Sturmböen: Vorhergesagt sind Böen bis ' + u(e.g) + ' ' + ein() + (EIN.einheit === 'kmh' ? '' : ' (' + Math.round(e.g * 1.852) + ' km/h)') + '.', 'warn') : '', uneinig(t, e), wechsel((v && v.stand === 'da' && modellStunden(v.h, e.om)) || kh, dat), st && st.hin && !(/im Sommer/.test(st.hin) && !istSommer(monat)) ? el('p', st.hin, 'klein') : '', s.see === 'x' && s.hinweis && !(st && st.hin === s.hinweis) ? el('p', s.hinweis, 'klein') : '', fakten(s, st, e, t, monat, !v || v.stand === 'laedt'));
+    teile.push(mach('p', 'klein', (TAG ? 'Morgen' : 'Heute') + ', 12 bis 19 Uhr' + (zone(s) === 'Europe/Berlin' ? '' : ' Ortszeit') + ', in 10 m Höhe. ', e.mittel ? wort('Mittel aus 3 Modellen', 'mittel') : mach('span', '', 'Vorhersage von ', wort(MNAME[e.om], 'm:' + e.om)), e.auf != null ? mach('span', '', ', ', wort('korrigiert', 'korr'), ' nach Messungen der ', wort('Wetterstation', 'station'), ' ' + stationsname(st) + '.' + (e.statt ? ' Ersatz für ' + MNAME[e.statt] + ', das zurzeit keine Vorhersage liefert.' : '')) : e.statt ? '. Ersatz für ' + MNAME[e.statt] + ', das zurzeit keine Vorhersage liefert. Nicht korrigiert.' : !st ? ', nicht korrigiert, weil es in der Nähe keine passende Wetterstation gibt.' : jahr(st, monat) ? ', nicht korrigiert, weil weniger als ' + e.messbar + ' kn vorhergesagt sind.' : ', nicht korrigiert, weil hier nur die Monate Mai bis September mit Messungen verglichen wurden.'), st && !jahr(st, monat) && Math.abs(e.sollAuf) >= 2 ? el('p', 'Vorsicht: Im Sommer wurden hier' + (e.eigene ? ' bei ' + DIRNAME[e.si] + 'wind' : '') + ' im Durchschnitt ' + u(Math.abs(e.sollAuf), 1) + ' ' + ein() + (e.sollAuf > 0 ? ' mehr mittlerer Wind gemessen als vorhergesagt. Es kann also deutlich stärker wehen als angezeigt. Ob das auch im Winter gilt, ist nicht überprüft.' : ' weniger mittlerer Wind gemessen als vorhergesagt. Ob das auch im Winter gilt, ist nicht überprüft.'), 'warn') : '', st && st.id === 'tar' ? knopf('Warum dieses Wettermodell?', 'tun', () => zeigeInfo('beste')) : '', e.g >= 34 ? el('p', 'Vorsicht, Sturmböen: Vorhergesagt sind Böen bis ' + u(e.g) + ' ' + ein() + (EIN.einheit === 'kmh' ? '' : ' (' + Math.round(e.g * 1.852) + ' km/h)') + '.', 'warn') : '', uneinig(t, e), wechsel((v && v.stand === 'da' && modellStunden(v.h, e.om)) || kh, dat), st && st.hin && !(/im Sommer/.test(st.hin) && !istSommer(monat)) ? el('p', st.hin, 'klein') : '', s.see === 'x' && s.hinweis && !(st && st.hin === s.hinweis) ? el('p', s.hinweis, 'klein') : '', fakten(s, st, e, t, monat, !v || v.stand === 'laedt'));
     if (st && st.id === 'tar' && DIRS[e.si] === 'W') teile.push(el('p', 'Bei Westwind ist die Vorhersage für Tarifa kaum brauchbar: Im Sommer wurden meist 10 bis 13 kn mittlerer Wind gemessen, gleich welcher Wert vorhergesagt war.', 'warn'));
   }
   if (e) teile.push(el('h3', 'Stundenverlauf, 9 bis 20 Uhr, in ' + ein()), mach('p', 'klein', 'Vorhersage von ' + MNAME[e.om] + ', nicht korrigiert. ', e.auf != null ? 'Die Balken zeigen, wann der Wind zu- oder abnimmt. Die Korrektur gilt nur für den Durchschnitt von 12 bis 19 Uhr. Er beträgt ohne Korrektur ' + u(e.roh, 1) + ' ' + ein() + (e.mittel ? ' (Mittel aus 3 Modellen)' : '') + ', mit Korrektur ' + u(e.w, 1) + ' ' + ein() + '.' : ''), stunden((v && v.stand === 'da' && modellStunden(v.h, e.om)) || kh, dat), legende());
@@ -475,7 +503,7 @@ const legende = () => mach('div', 'klein', mach('p', 'legende', el('i', null, 'v
 const stationsname = st => st.ort.replace(/^Wetterstation /, '').replace(/,.*$/, '').replace(/^im Ort$/, 'Tarifa');
 // Zahlen zu Wind und Böe nebeneinander
 function fakten(s, st, e, t, monat, laedt) {
-  const liste = st && abweichungen(st, monat), z = st && jahr(st, monat), zeit = istSommer(monat) ? 'Sommer' : 'Winter', zk = istSommer(monat) ? 's' : 'w', ber = e.auf != null, pm = x => Math.abs(x) < .05 ? '0' : (x > 0 ? '+' : '−') + u(Math.abs(x), 1), notiz = [];
+  const liste = st && abweichungen(st, monat), z = st && jahrE(st, monat, e), zeit = istSommer(monat) ? 'Sommer' : 'Winter', zk = istSommer(monat) ? 's' : 'w', ber = e.auf != null, pm = x => Math.abs(x) < .05 ? '0' : (x > 0 ? '+' : '−') + u(Math.abs(x), 1), notiz = [];
   const tafel = (titel, zeilen) => { const b = el('tbody'); for (const [name, info, w, g, cls] of zeilen.filter(Boolean)) b.append(mach('tr', cls || '', mach('td', '', info ? wort([].concat(name)[0], info) : name, Array.isArray(name) && name[1] ? el('small', name[1]) : null), ...[w, g].map(x => x == null ? el('td', '–') : mach('td', '', ...[].concat(x))))); const x = mach('table', 'fakten', mach('caption', '', el('h3', titel)), mach('thead', '', mach('tr', '', el('th', 'in ' + ein() + ', 12–19 Uhr'), mach('th', '', wort('mittlerer Wind', 'wind')), mach('th', '', wort('stärkste Böe', 'boe')))), b); return x; };
   const spanne = a => laedt ? 'lädt …' : a.length > 1 ? [u(Math.min(...a)) === u(Math.max(...a)) ? 'alle rund ' + u(a[0]) : u(Math.min(...a)) + ' bis ' + u(Math.max(...a)), el('small', a.length + ' Modelle')] : 'keine Vorhersage anderer Modelle', wo = r => r ? el('small', 'bei ' + DIRNAME[e.si] + 'wind') : null, pmf = x => '± ' + u(x, 1), g0 = t[e.om].g, oben = [], unten = [];
   if (ber) {
@@ -631,7 +659,7 @@ function stunden(h, dat) { // voller Balken: mittlerer Wind, blasse Verlängerun
 }
 function boentabelle(s, st, t, e, monat, zeit) {
   if (st && !BOE[st.id].s.length) st = null;   // keine Böen gemessen
-  const zt = zeitVon(monat), alle = st && BOE[st.id][zt], wind = st && ABW[st.id][zt], saison = st && (alle || BOE[st.id].s), im = alle ? ZEITNAME[zt] : 'Sommer', ber = !!alle && !!alle.length && e.auf != null && zt === zeit, best = e.om, z = st && jahr(st, monat), mo = ber && fuerMorgen(st, monat), mit = a => mo ? mo[3][a[0]] ? mo[3][a[0]][1] : null : a[3];
+  const zt = zeitVon(monat), alle = st && BOE[st.id][zt], wind = st && ABW[st.id][zt], saison = st && (alle || BOE[st.id].s), im = alle ? ZEITNAME[zt] : 'Sommer', ber = !!alle && !!alle.length && e.auf != null && zt === zeit, best = e.om, z = st && jahrE(st, monat, e), mo = ber && fuerMorgen(st, monat), mit = a => mo ? mo[3][a[0]] ? mo[3][a[0]][1] : null : a[3];
   const abw = Object.fromEntries((saison || []).filter(a => a[0] === best || (wind || ABW[st.id].s).some(w => w[0] === a[0] && !w[5])).map(a => [a[0], a]));   // ohne Modelle, die seit der Messung umgestellt wurden
   const rang = om => om === best ? -1 : abw[om] ? ber && abw[om][3] != null ? mit(abw[om]) || 50 : abw[om][2] : 99, liste = MODELLE.filter(m => t[m[0]] && t[m[0]].g != null).sort((a, b) => rang(a[0]) - rang(b[0])); if (liste.length < 2) return null;
   const tb = el('table'), b = el('tbody');
@@ -708,7 +736,10 @@ const menueZu = () => { $('menue').hidden = true; $('menueAuf').focus(); };
 const abWind = b => { if (!b) return 0; if (EIN.einheit === 'kmh') return BFT[b - 1] + (b > 1 ? 1 : 0); let k = 0; while (bft(k) < b) k++; return Math.round(k * EINHEIT[EIN.einheit][2]); };
 // Fußzeile: Farbskala und Stand
 function fuss() {
-  $('netz').hidden = KWSTAND !== 'fehler'; $('netzT').textContent = (navigator.onLine === false || !KWDIENST ? 'Keine Internetverbindung.' : 'Vorhersagedienst gestört oder ausgelastet. Bitte frühestens in einer Minute noch einmal versuchen.') + (KARTENWIND.size ? ' Die Windwerte sind nicht aktuell.' : ' Deshalb zeigt die Karte keine Windwerte.');
+  const fehlt = KWSTAND === 'teils' || (KWSTAND === 'da' && AUS.size) ? ALLE.filter(s => !kwert(s)).length : 0, statt = KWSTAND !== 'laedt' && AUS.has('dwd_icon_d2_native') && KARTENWIND.size, gestoert = navigator.onLine === false || !KWDIENST ? 'Keine Internetverbindung.' : 'Vorhersagedienst gestört oder ausgelastet. Bitte frühestens in einer Minute noch einmal versuchen.';
+  $('netz').hidden = KWSTAND !== 'fehler' && !fehlt && !statt;
+  $('netzT').textContent = KWSTAND === 'fehler' ? gestoert + (KARTENWIND.size ? standText() : ' Deshalb zeigt die Karte keine Windwerte.')
+    : fehlt ? (KWDIENST ? gestoert : 'Die Vorhersage wurde nicht vollständig geladen.') + ' An ' + fehlt + ' von ' + ALLE.length + ' Spots fehlt der Wert.' : statt ? MNAME.dwd_icon_d2_native + ' liefert zurzeit keine Vorhersage. Die Karte zeigt das beste andere verfügbare Modell.' : '';
   $('skalaT').textContent = (ART === 'g' ? 'Stärkste Böe' : 'Mittlerer Wind') + ' ' + (TAG ? 'morgen' : 'heute') + ', 12 bis 19 Uhr, in ' + ein();
   $('skalaR').textContent = KWSTAND === 'laedt' && !KWZEIT ? 'Vorhersage lädt …' : KWSTAND === 'fehler' ? '' : KWZEIT ? 'Geladen um ' + berlin({hour: '2-digit', minute: '2-digit'}).format(KWZEIT) + ' Uhr.' : '';
   $('stufen').replaceChildren(...FARBE.map(([b, f], i) => { const v = abWind(b), x = el('i', b === 8 ? 'ab ' + v : v + '–' + (abWind(FARBE[i + 1][0]) - 1)); x.style.background = f; x.style.color = '#10242e'; return x; }));
@@ -734,7 +765,12 @@ $('infoX').onclick = $('infoZu').onclick = () => $('info').close(); $('info').ad
 // ----- Start -----
 $('widmung').textContent = WIDMUNG; tage(); fuss();
 dunkel.addEventListener('change', aussehen); addEventListener('resize', groesse);
-document.addEventListener('visibilitychange', () => { if (document.hidden) { EIN.ort = [V.x, V.y, V.k]; sichern(); return; } kartenwind(); if (OFFEN) { zeigeSpot(); laden(OFFEN); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { EIN.ort = [V.x, V.y, V.k]; sichern(); return; } neuerTag(); kartenwind(); if (OFFEN) { zeigeSpot(); laden(OFFEN); } });
+// Bleibt die App über Mitternacht offen: wieder „Heute“ und neue Vorhersage. Kommt das Netz zurück: nachladen
+let TAGDATUM = datum(0);
+function neuerTag() { if (TAGDATUM === datum(0)) return false; TAGDATUM = datum(0); TAG = stunde() >= 19 ? 1 : 0; tage(); fuss(); malen(); return true; }
+setInterval(() => { if (!document.hidden && neuerTag()) { kartenwind(); if (OFFEN) { zeigeSpot(); laden(OFFEN); } } }, 3e4);
+addEventListener('online', () => { if (KWSTAND === 'fehler') KWSTAND = ''; kartenwind(); if (OFFEN) laden(OFFEN); });
 addEventListener('pagehide', () => { EIN.ort = [V.x, V.y, V.k]; sichern(); });
 if (document.fonts) document.fonts.ready.then(malen);
 aussehen(); groesse(); { const [, a, b, c, d] = GEBIET.kueste, p = platz(), k = Math.min((W - p.l - p.r) / (c - a), (H - p.o - p.u) / (my(d) - my(b))); Object.assign(V, {k, x: (a + c) / 2 - (p.l - p.r) / 2 / k, y: (my(b) + my(d)) / 2 + (p.o - p.u) / 2 / k}); if (EIN.start === 'zuletzt' && EIN.ort) [V.x, V.y, V.k] = EIN.ort; malen(); }
