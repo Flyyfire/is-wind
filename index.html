@@ -70,6 +70,9 @@ dialog { border: 0; border-radius: 14px; padding: 18px; max-width: min(90vw, 430
 @media (prefers-reduced-motion: reduce) { #blatt { transition: none !important; } }
 .eng { white-space: nowrap; } html[data-schrift="gross"] table .eng { white-space: normal; } html[data-schrift="gross"] :is(th, td) { padding-left: 5px; }
 .mehr { padding: 9px 0; border-top: 1px solid var(--line); width: 100%; } .zeile .rund { box-shadow: none; }
+.fakten :is(th, td) { width: 30%; padding: 4px 0 4px 6px; } .fakten :is(th, td):first-child { width: 40%; padding-left: 0; color: var(--muted); }
+.angaben td:first-child { color: var(--muted); padding-right: 12px; } .angaben td:last-child { text-align: left; } .angaben tr:first-child td { border-top: 0; }
+.legende { display: flex; align-items: center; gap: 6px; margin-top: -4px; } .legende i { width: 14px; height: 12px; background: var(--muted); } .legende .blass { opacity: .45; margin-left: 10px; }
 </style>
 </head>
 <body>
@@ -81,7 +84,7 @@ dialog { border: 0; border-radius: 14px; padding: 18px; max-width: min(90vw, 430
 <div id="treffer" hidden></div>
 <div class="umschalter" id="tage" role="group" aria-label="Tag"></div><div class="umschalter" id="art" role="group" aria-label="Zahl auf der Karte"></div>
 <section id="blatt" aria-live="polite" aria-labelledby="name"><div class="kopf" id="griff"><h2 id="name" tabindex="-1"></h2><button id="stern" type="button">☆</button><button id="zu" type="button" aria-label="Schließen">×</button></div><div id="inhalt"></div></section>
-<div id="fuss"><div id="gruss" hidden><span id="widmung"></span><button id="grussZu" type="button" aria-label="Gruß ausblenden">×</button></div><button id="skala" type="button"><span><b id="skalaT"></b><span id="skalaR"></span></span><span class="stufen" id="stufen"></span><small>Die Spitze am Kreis zeigt, wohin der Wind weht.</small></button></div>
+<div id="fuss"><div id="gruss" hidden><span id="widmung"></span><button id="grussZu" type="button" aria-label="Gruß ausblenden">×</button></div><button id="skala" type="button"><span><b id="skalaT"></b><span id="skalaR"></span></span><span class="stufen" id="stufen"></span><small>Spitze: wohin der Wind weht</small></button></div>
 <div id="menue" hidden><div role="dialog" aria-modal="true" aria-label="Menü" id="menueInhalt"></div></div>
 <dialog id="info" aria-labelledby="infoT"><div><div class="zeile"><h3 id="infoT"></h3><button class="rund" type="button" id="infoX" aria-label="Schließen">×</button></div><div id="infoP" style="display:flex;flex-direction:column;gap:9px"></div><button type="button" class="knopf" id="infoZu">Schließen</button></div></dialog>
 
@@ -158,15 +161,14 @@ function empfehlen(t, st, monat) {
 const FARBE = [[0, '#dbe4e6'], [3, '#a9dcd8'], [4, '#74c98f'], [5, '#ecd350'], [6, '#f3a04a'], [7, '#e4675a'], [8, '#b25aa6']];
 const farbe = b => FARBE.filter(f => b >= f[0]).pop()[1];
 const INFO = {
-  kn: ['Knoten', 'Maß für die Windstärke. 1 Knoten sind 1,852 km/h, 12 Knoten also etwa 22 km/h.'],
-  boe: ['Böe', 'Ein kurzer, stärkerer Windstoß. Oben steht die stärkste Böe zwischen 12 und 19 Uhr, im Verlauf die stärkste je Stunde.', 'Wie böig es ist, sagt der Abstand zum mittleren Wind: Bei 15 Knoten Wind und Böen bis 21 ist die Böe das 1,4-Fache, der Wind also recht gleichmäßig. Bei Böen bis 33 ist sie das 2,2-Fache, der Wind schwankt stark.', 'Auf der Karte zeigt der Schalter „Böen“ überall die stärkste Böe statt des mittleren Windes.'],
-  boefehler: ['Fehler bei Böen', 'So weit lag die stärkste vorhergesagte Böe an einem einzelnen Tag ungefähr neben der gemessenen, nach oben oder unten. Große Fehler zählen stärker. Fachwort: RMSE.', 'Verglichen sind dieselben windigen Tage wie beim mittleren Wind. Böen lassen sich meist schlechter vorhersagen als der mittlere Wind.'],
-  modell: ['Wettermodell', 'Ein Computerprogramm, das aus den Messungen von jetzt das Wetter der nächsten Tage berechnet. Jeder Wetterdienst hat eigene, deshalb unterscheiden sich die Vorhersagen.'],
-  abw: ['Abweichung', 'An der Wetterstation wurde Tag für Tag verglichen: Was war angesagt, was wurde gemessen? „Sommer“ ist Mai bis September 2026. „Winter“ ist Oktober 2025 bis April 2026 und Oktober bis November 2026. Gezählt sind windige Tage ab 10 Knoten.', '„2 zu wenig“ heißt: Im Mittel wehten dort 2 Knoten mehr als angesagt.', 'Der Fehler sagt, wie weit die Vorhersage an einem einzelnen Tag ungefähr danebenlag, nach oben oder unten. Große Fehler zählen stärker. Fachwort: RMSE.', '„Gerechnet“ heißt: Der Vorhersagedienst hat das Modell am 30. November 2026 umgestellt. Die Abweichung wurde auf die neue Fassung umgerechnet, nicht neu gemessen.'],
-  kueste: ['Fehler an der Küste', 'An diesem Spot gibt es keine passende Wetterstation. Die Zahl ist der mittlere Fehler an den Wetterstationen der ganzen Küste, 13 an der deutschen Nordsee und 15 an der Ostsee, vom 11.10.2025 bis 10.10.2026, jeweils einen Tag im Voraus.', 'Sie zeigt, welches Modell an der Küste meist besser liegt. Wie gut es genau hier passt, ist nicht überprüft.'],
-  auf: ['Aufschlag', 'So viel mehr (plus) oder weniger (minus) Wind hat die Wetterstation im Mittel gemessen, als angesagt war. Der Aufschlag wird zur Vorhersage dazugezählt.', 'Er wurde für Sommer (Mai bis September) und Winter (Oktober bis April) getrennt bestimmt, im Winter meist auch je Windrichtung. Er gilt ab 10 Knoten. Darunter zeigt die App die Vorhersage so, wie sie ist.', 'Der Vorhersagedienst hat ICON-D2 am 30. November 2026 umgestellt. Ein Vergleich im Oktober und November 2026 zeigt: Die Aufschläge passen weiter.'],
-  station: ['Wetterstation', 'Nur wo gemessen wird, lässt sich prüfen, ob eine Vorhersage stimmt. Die Zahlen gelten für den Ort der Station. Direkt am Spot oder auf dem Wasser kann der Wind anders sein.'],
-  acht: ['An 8 von 10 Tagen', 'An 8 von 10 verglichenen Tagen dieser Jahreszeit lag der gemessene Wind in dieser Spanne. An den übrigen Tagen war es mehr oder weniger.']
+  boe: ['Böe', 'Kurzer, stärkerer Windstoß. Gezeigt ist die stärkste von 12 bis 19 Uhr, im Verlauf die stärkste je Stunde.'],
+  verh: ['Böe ÷ Wind', 'Je größer, desto unruhiger der Wind. 1,4: 15 kn Wind, Böen bis 21. 2,2: 15 kn Wind, Böen bis 33.', 'Üblich: der Bereich, in dem es an der Wetterstation an 8 von 10 windigen Tagen lag.'],
+  auf: ['Aufschlag', 'So viel mehr (+) oder weniger (−) hat die Wetterstation im Mittel gemessen, als angesagt war. Ist oben schon eingerechnet.', 'Eigene Werte für Mai bis September und Oktober bis April, teils je Windrichtung. Gilt ab 10 Knoten.'],
+  acht: ['8 von 10 Tagen', 'In dieser Spanne lag der gemessene Wind an 8 von 10 Vergleichstagen.'],
+  fehler: ['Fehler', 'So weit lag die Vorhersage an einem Tag ungefähr daneben, nach oben oder unten (RMSE).'],
+  kueste: ['Fehler im Küstenmittel', 'Mittel von 13 Wetterstationen an der deutschen Nordsee oder 15 an der Ostsee, ein Tag im Voraus, 11.10.2025 bis 10.10.2026. Für diesen Spot selbst nicht gemessen.'],
+  andere: ['Andere Modelle', 'Niedrigster und höchster Wert der anderen Wettermodelle. Liegen sie weit auseinander, ist die Vorhersage unsicher.'],
+  abw: ['Daneben', '„2 zu wenig“: Gemessen wurden im Mittel 2 Knoten mehr als angesagt. Verglichen sind Tage ab 10 Knoten.', '„Westwind“: nur Tage mit dieser Windrichtung.', '„Gerechnet“: Das Modell wurde am 30.11.2026 umgestellt, der Wert ist umgerechnet statt neu gemessen.']
 };
 
 // ----- Rechnen -----
@@ -236,8 +238,8 @@ const ALLE = [
   {kern: true, name: 'Petten', gegend: 'Niederlande', see: 'h', auch: 'Holland', lat: 52.7667, lon: 4.6611, st: [['kooy', null]]},
   {kern: true, name: 'Tarifa', gegend: 'Spanien', see: 's', lat: 36.0139, lon: -5.5989, st: [['tar', 0]]}
 ];
-for (const [titel, see, orte] of ORTE) for (const [name, lat, lon, hinweis, quelle] of orte) { const n = NEU.NAH[name]; ALLE.push({name, gegend: titel, see, lat, lon, hinweis, quelle, st: n ? [n] : []}); }
-for (const s of ALLE) { s.id = einfach(s.name); s.such = einfach(s.name + ' ' + s.gegend + ' ' + (s.auch || '')); s.wahl = 0; s.x = s.lon; s.y = my(s.lat); }
+for (const [titel, see, orte] of ORTE) for (const [name, lat, lon, hinweis, quelle] of orte) { const n = NEU.NAH[name]; ALLE.push({name: name.replace(/, Nordstrand$/, ' Nord').replace(/, (Südstrand|Südseite)$/, ' Süd'), key: name, auch: name, gegend: titel, see, lat, lon, hinweis, quelle, st: n ? [n] : []}); }
+for (const s of ALLE) { s.id = einfach(s.key || s.name); s.such = einfach(s.name + ' ' + s.gegend + ' ' + (s.auch || '')); s.wahl = 0; s.x = s.lon; s.y = my(s.lat); }
 const sichtbar = () => EIN.zeigen === 'alle' ? ALLE : ALLE.filter(s => EIN.zeigen === 'meine' ? EIN.meine.includes(s.id) : s.st.length);
 
 // ----- Vorhersagen: erst beim Öffnen eines Spots, alle Modelle in einem Abruf -----
@@ -365,138 +367,117 @@ function zeigeSpot() {
   if (v && v.stand === 'da') for (const [om] of MODELLE) { const h = modellStunden(v.h, om), w = h && tagwerte(h, dat); if (w) t[om] = w; }
   const e = empfehlen(t, st, monat), teile = [];
   if (s.st.length > 1) teile.push(umschalter(s.st.map((x, i) => [i, x[2]]), s.wahl, i => { s.wahl = i; zeigeSpot(); laden(s); }));
-  if (s.see === 'n' && s.hinweis) { const m = s.hinweis.match(/1\. April bis 3\d\. (Oktober|November)/), zu = m && (monat < 4 || monat > (m[1] === 'Oktober' ? 10 : 11)); teile.push(el('p', 'Kiten erlaubt: ' + s.hinweis + (zu ? ', also ' + (TAG ? 'morgen' : 'heute') + ' nicht' : ''), zu ? 'verbot' : 'klein')); }
-  if (!e && (!v || v.stand === 'laedt')) teile.push(el('p', 'Die Vorhersage wird geladen …', 'klein'));
-  else if (v && v.stand === 'fehler') teile.push(mach('div', 'warn', el('p', v.dienst ? 'Der Vorhersagedienst antwortet gerade nicht richtig. Bitte später noch einmal versuchen.' : 'Keine Vorhersage geladen. Bitte die Internetverbindung prüfen.'), knopf('Noch einmal versuchen', 'wort', () => laden(s, true))));
-  else if (!e) teile.push(el('p', 'Für diesen Tag reicht die Vorhersage noch nicht bis 19 Uhr.', 'warn'));
+  if (s.see === 'n' && s.hinweis) { const m = s.hinweis.match(/1\. April bis 3\d\. (Oktober|November)/), zu = m && (monat < 4 || monat > (m[1] === 'Oktober' ? 10 : 11)); teile.push(el('p', (zu ? (TAG ? 'Morgen' : 'Heute') + ' verboten. ' : '') + 'Kiten erlaubt: ' + s.hinweis, zu ? 'verbot' : 'klein')); }
+  if (!e && (!v || v.stand === 'laedt')) teile.push(el('p', 'Lädt …', 'klein'));
+  else if (v && v.stand === 'fehler') teile.push(mach('div', 'warn', el('p', v.dienst ? 'Vorhersagedienst gestört.' : 'Keine Internetverbindung.'), knopf('Neu laden', 'wort', () => laden(s, true))));
+  else if (!e) teile.push(el('p', 'Vorhersage reicht noch nicht bis 19 Uhr.', 'warn'));
   if (e) {
     const b = bft(e.w), text = mach('div', 't', mach('strong', '', (EIN.einheit === 'ms' ? 'm/s' : EINHEIT[EIN.einheit][0]) + ' aus ', mach('span', 'eng', DIRNAME[e.si], pfeil(e.si))), mach('div', '', wort('Windstärke ' + b, 'bft'), ', ' + BNAME[b]), e.g != null ? mach('div', '', wort('Böen', 'boe'), ' bis ', el('b', u(e.g) + ' ' + ein())) : null);
     const zahl = el('b', u(e.w)); zahl.style.background = farbe(b); zahl.style.color = '#10242e'; teile.push(mach('div', 'wert', zahl, text, schaf(b)));
-    const zeile = mach('p', 'klein', (TAG ? 'Morgen' : 'Heute') + ' im Mittel von 12 bis 19 Uhr' + (st ? ', Vorhersage für die Wetterstation' : '') + ', nach ' + MNAME[e.om] + '. ');
-    if (e.auf != null) zeile.append('Berichtigt: ' + u(e.roh, 1) + ' angesagt, ', wort((e.auf < 0 ? '−' : '+') + u(Math.abs(e.auf), 1) + ' Aufschlag', 'auf'), '. ', wort('An 8 von 10 Tagen', 'acht'), ' waren es dann ' + u(e.spanne[0]) + ' bis ' + u(e.spanne[1]) + ' ' + ein() + '. ');
-    { const l = sicher(s, st, e, t, monat); teile.push(zeile); if (l.length) teile.push(mach('p', '', ...l)); }
-    if (st && st.id === 'tar' && DIRS[e.si] === 'W') teile.push(el('p', 'Bei Westwind hilft die Vorhersage in Tarifa kaum: Im Sommer wurden meist 10 bis 13 Knoten gemessen, fast egal, was angesagt war.', 'warn'));
+    teile.push(el('p', '12–19 Uhr, Modell ' + MNAME[e.om], 'klein'), fakten(s, st, e, t, monat));
+    if (st && st.id === 'tar' && DIRS[e.si] === 'W') teile.push(el('p', 'Westwind: Vorhersage hier kaum brauchbar. Im Sommer meist 10 bis 13 kn gemessen, egal was angesagt war.', 'warn'));
   }
-  if (e) teile.push(el('h3', 'Verlauf ' + (TAG ? 'morgen' : 'heute')), stunden(v && v.stand === 'da' ? modellStunden(v.h, e.om) : kh, dat), el('p', 'Angesagt in ' + ein() + (e.auf != null ? ', ohne Aufschlag' : '') + '. Im Balken der mittlere Wind, darüber die stärkste Böe, unten die Uhrzeit.', 'klein'), ...boeen(s, st, t, e, v && v.stand === 'da' ? modellStunden(v.h, e.om) : kh, dat, v));
-  if (!v || v.stand !== 'fehler' || Object.keys(t).length > 1) teile.push(tabelle(s, st, t, e, v));
-  teile.push(klapp('Woher kommen die Zahlen?', ...herkunft(s, paar, st, v)), klapp('Wo liegt der Spot, und was gilt dort?', ...lage(s, st)));
+  if (e) teile.push(el('h3', 'Verlauf in ' + ein() + (e.auf != null ? ', ohne Aufschlag' : '')), stunden(v && v.stand === 'da' ? modellStunden(v.h, e.om) : kh, dat), legende());
+  if (!v || v.stand !== 'fehler' || Object.keys(t).length > 1) { teile.push(tabelle(s, st, t, e, v)); const b = e && v && v.stand === 'da' && boentabelle(s, st, t, e, monat, istSommer(monat) ? 'Sommer' : 'Winter'); if (b) teile.push(klapp('Böen je Modell', b)); }
+  teile.push(klapp('Station, Vergleich, Daten', ...herkunft(s, paar, st, v)), klapp('Lage und Regeln', ...lage(s, st)));
   z.replaceChildren(...teile); z.querySelectorAll('details').forEach(d => { d.open = offen.includes(d.firstChild.textContent); });
 }
 // Wie sicher ist die Zahl? Vergleich mit Messungen (passende Jahreszeit, sonst Sommer) und Spanne der anderen Wettermodelle
 const abweichungen = (st, monat) => ABW[st.id][istSommer(monat) ? 's' : 'w'];
 // Aufschlag eines Modells an dieser Station, je Windrichtung nur, wo das geprüft besser ist
 const modellAuf = (a, x) => a[4] && a[4][sektor(x.d)] != null ? a[4][sektor(x.d)] : -a[1];
-function sicher(s, st, e, t, monat) {
-  const r = [], sommer = istSommer(monat), liste = st && abweichungen(st, monat);
-  if (e.auf != null) {
-    const w = st.id === 'tar' ? [] : liste.filter(a => a[0] !== e.om && t[a[0]]).map(a => Math.max(0, t[a[0]].w + modellAuf(a, t[a[0]])));
-    if (w.length > 2) r.push('Die anderen verglichenen Wettermodelle kommen berichtigt auf ' + u(Math.min(...w)) + ' bis ' + u(Math.max(...w)) + ' ' + ein() + '.');
-    return r;
+const legende = () => mach('p', 'klein legende', el('i', null, 'voll'), 'Wind', el('i', null, 'blass'), 'Böe');
+// Zahlen zu Wind und Böe nebeneinander
+function fakten(s, st, e, t, monat) {
+  const liste = st && abweichungen(st, monat), z = st && jahr(st, monat), zeit = istSommer(monat) ? 'Sommer' : 'Winter', ber = e.auf != null, pm = x => Math.abs(x) < .05 ? '0' : (x > 0 ? '+' : '−') + u(Math.abs(x), 1), b = el('tbody'), notiz = [];
+  const zeile = (name, info, w, g) => b.append(mach('tr', '', mach('td', '', info ? wort(name, info) : name), ...[w, g].map(x => x == null ? el('td', '–') : mach('td', '', ...[].concat(x)))));
+  const spanne = a => a.length > 1 ? u(Math.min(...a)) + '–' + u(Math.max(...a)) : null, ohne = Object.keys(t).filter(om => om !== e.om), wo = r => r ? el('small', DIRNAME[e.si] + 'wind') : null, zuviel = m => u(Math.abs(m), 1) + (m > 0 ? ' zu wenig' : ' zu viel');
+  if (ber) {
+    const f = z.boe === 'faktor' ? z.d.gf[3] : z.d.br[z.boe === 'fest' ? 1 : z.boe === 'richt' ? 2 : 0], gut = (BOE[st.id][istSommer(monat) ? 's' : 'w'] || []).filter(a => a[0] !== e.om && a[3] != null && t[a[0]] && t[a[0]].g != null && liste.some(w => w[0] === a[0] && !w[5]));
+    zeile('angesagt', null, u(e.roh, 1), t[e.om].g != null ? u(t[e.om].g, 1) : null);
+    zeile('Aufschlag', 'auf', [pm(e.auf), wo(e.eigene)].filter(Boolean), e.g == null ? null : z.boe === 'faktor' ? [komma(e.g / e.w) + ' × Wind'] : z.boe === 'roh' ? 'keiner' : [pm(e.boeAuf), wo(z.boe === 'richt' && e.eigene)].filter(Boolean));
+    zeile('8 von 10 Tagen', 'acht', u(e.spanne[0]) + '–' + u(e.spanne[1]), null);
+    zeile('Fehler', 'fehler', u(e.fehler, 1), u(f, 1));
+    zeile('andere Modelle', 'andere', st.id === 'tar' ? null : spanne(liste.filter(a => a[0] !== e.om && t[a[0]]).map(a => Math.max(0, t[a[0]].w + modellAuf(a, t[a[0]])))), spanne(gut.map(a => Math.max(0, t[a[0]].g + a[1]))));
+  } else {
+    if (!st && KUESTE[s.see]) zeile('Fehler Ø ' + (s.see === 'n' ? 'Nordsee' : 'Ostsee'), 'kueste', u(KUESTE[s.see].fehler[e.om], 1), 'nicht gemessen');
+    if (st && !z) { const a = ABW[st.id].s.find(x => x[0] === e.om), g = BOE[st.id].s.find(x => x[0] === e.om); zeile('Daneben im Sommer', 'abw', a ? [zuviel(e.sollAuf != null ? e.sollAuf : -a[1]), wo(e.eigene)].filter(Boolean) : null, g ? zuviel(g[1]) : null); }
+    zeile('andere Modelle', 'andere', spanne(ohne.map(om => t[om].w)), spanne(ohne.filter(om => t[om].g != null).map(om => t[om].g)));
+    if (st) notiz.push(z ? 'Unter 10 kn nicht verglichen, daher ohne Aufschlag.' : 'Im Winter nicht gemessen, daher ohne Aufschlag.'); else notiz.push('Keine passende Wetterstation.');
   }
-  if (st) {
-    const x = (liste || ABW[st.id].s).find(x => x[0] === e.om);
-    if (x && !(st.id === 'tar' && e.si === 6)) {
-      const m = e.sollAuf != null ? e.sollAuf : -x[1], wo = (liste ? sommer ? 'Im Sommer' : 'Im Winter' : 'Im Sommer') + (e.eigene ? ' bei Wind aus ' + DIRNAME[e.si] : '');
-      if (liste) r.push('Ein ', wort('Aufschlag', 'auf'), ' ist erst ab ' + u(10, EIN.einheit === 'kn' ? 0 : 1) + ' ' + ein() + ' geprüft. Angesagt sind ' + u(e.roh, 1) + ', deshalb steht hier die reine Vorhersage. ');
-      else r.push(Math.abs(m) < .5 ? wo + ' passte diese Vorhersage hier im Mittel. ' : wo + ' wehten hier im Mittel ' + u(Math.abs(m), 1) + ' ' + ein() + (m > 0 ? ' mehr' : ' weniger') + ' als angesagt. ');
-    }
-    if (!liste) r.push('Für den Winter gibt es hier keinen Vergleich. ');
-  } else if (KUESTE[s.see]) r.push('Hier steht keine Wetterstation zum Vergleichen. An der ' + KUESTE[s.see].name + ' lag diese Vorhersage ', wort('typisch', 'kueste'), ' ' + u(KUESTE[s.see].fehler[e.om], 1) + ' ' + ein() + ' daneben. ');
-  const andere = Object.keys(t).filter(om => om !== e.om).map(om => t[om].w);
-  if (andere.length > 2) r.push('Die anderen Wettermodelle sagen ' + u(Math.min(...andere)) + ' bis ' + u(Math.max(...andere)) + ' ' + ein() + ' an.');
-  return r;
+  if (e.g != null && e.w >= 5) { const f = e.g / e.w, g = z && ber && z.boe !== 'faktor' ? z.d.gf : null; zeile('Böe ÷ Wind', 'verh', '', [komma(f), g ? el('small', f > g[2] ? 'böiger als üblich (' + komma(g[1]) + '–' + komma(g[2]) + ')' : f < g[1] ? 'ruhiger als üblich (' + komma(g[1]) + '–' + komma(g[2]) + ')' : 'üblich ' + komma(g[1]) + '–' + komma(g[2])) : null].filter(Boolean)); }
+  const tb = mach('table', 'fakten', mach('thead', '', mach('tr', '', el('th', ein()), el('th', 'Wind'), el('th', 'Böe'))), b); return notiz.length ? mach('div', '', tb, el('p', notiz.join(' '), 'klein')) : tb;
 }
 let WEITERE = false;
 function tabelle(s, st, t, e, v) {
   const monat = +datum(TAG).slice(5, 7), saison = st && (abweichungen(st, monat) || ABW[st.id].s), abw = saison && Object.fromEntries(saison.map(x => [x[0], x])), zeit = !istSommer(monat) && st && ABW[st.id].w ? 'Winter' : 'Sommer', ber = !!e && e.auf != null, kue = !st && KUESTE[s.see], best = st ? st.om : 'dwd_icon_d2_native';
   const rang = om => om === best ? -1 : abw ? (abw[om] ? abw[om][ber ? 3 : 2] : 99) : kue && kue.fehler[om] ? kue.fehler[om] : 99;
   const liste = MODELLE.filter(m => !v || v.stand !== 'da' || t[m[0]] || (abw && abw[m[0]])).filter(m => (v && v.stand === 'da') || rang(m[0]) < 99).sort((a, b) => rang(a[0]) - rang(b[0]));
-  const tb = el('table'), th3 = mach('th', '', wort(abw ? 'lag im ' + zeit + ' daneben' : 'Fehler an der Küste', abw ? 'abw' : 'kueste')), kopf = ber ? mach('tr', '', el('th', 'Wettermodell'), el('th', 'angesagt'), th3, el('th', 'berichtigt')) : mach('tr', '', el('th', 'Wettermodell'), el('th', 'angesagt'), th3);
-  tb.append(mach('caption', '', el('h3', 'Wind in allen Wettermodellen'), el('span', (TAG ? 'Morgen' : 'Heute') + ' im Mittel von 12 bis 19 Uhr in ' + ein(), 'klein')), mach('thead', '', kopf));
+  const tb = el('table'), th3 = mach('th', '', wort(abw ? 'daneben im ' + zeit : 'Fehler Ø ' + (kue === KUESTE.n ? 'Nordsee' : 'Ostsee'), abw ? 'abw' : 'kueste')), kopf = ber ? mach('tr', '', el('th', ein()), el('th', 'angesagt'), th3, el('th', 'berichtigt')) : mach('tr', '', el('th', ein()), el('th', 'angesagt'), th3);
+  tb.append(mach('caption', '', el('h3', 'Wettermodelle')), mach('thead', '', kopf));
   const body = el('tbody');
   const ohne = liste.filter(m => rang(m[0]) === 99).length, kurz = ohne > 2 && !WEITERE;
   for (const [om, name, land] of liste) {
     if (kurz && rang(om) === 99) continue;
-    const x = t[om], a = abw && abw[om], k = kue && kue.fehler[om], z = el('td');
+    const x = t[om], a = abw && abw[om], k = kue && kue.fehler[om], z = el('td', null, 'eng');
     const haupt = ber && om === e.om, auf = a && x && ber ? haupt ? e.auf : modellAuf(a, x) : a && -a[1], richtung = a && x && ber && (haupt ? e.eigene : a[4] && a[4][sektor(x.d)] != null);
-    if (a) { const w = u(Math.abs(auf), 1); z.append(+w.replace(',', '.') < .05 ? 'im Mittel richtig' : w + (auf > 0 ? ' zu wenig' : ' zu viel'), el('small', richtung ? 'bei ' + DIRNAME[sektor(x.d)] + 'wind' : ber ? 'alle Richtungen' + (a[5] ? ', gerechnet' : '') : a[5] ? 'gerechnet' : 'Fehler ' + u(a[2], 1))); }
-    else z.append(k ? u(k, 1) : el('span', 'nicht verglichen', 'fehlt'));
-    body.append(mach('tr', om === best ? 'best' : '', mach('td', '', name, el('small', om === best ? 'große Zahl oben' : land)), el('td', x ? u(x.w) : '–'), ...(ber ? [z, mach('td', '', a && x ? el('b', u(haupt ? e.w : Math.max(0, x.w + auf))) : '–', a ? el('small', 'Fehler ' + u(haupt ? e.fehler : a[3], 1), 'eng') : null)] : [z])));
+    if (a) { const w = u(Math.abs(auf), 1); z.append(+w.replace(',', '.') < .05 ? 'im Mittel richtig' : w + (auf > 0 ? ' zu wenig' : ' zu viel'), el('small', richtung ? DIRNAME[sektor(x.d)] + 'wind' : ber ? a[5] ? 'gerechnet' : '' : a[5] ? 'gerechnet' : 'Fehler ' + u(a[2], 1))); }
+    else z.append(k ? u(k, 1) : el('span', '–', 'fehlt'));
+    body.append(mach('tr', om === best ? 'best' : '', mach('td', '', name, el('small', om === best ? 'verwendet' : land)), el('td', x ? u(x.w) : '–'), ...(ber ? [z, mach('td', '', a && x ? el('b', u(haupt ? e.w : Math.max(0, x.w + auf))) : '–', a ? el('small', 'Fehler ' + u(haupt ? e.fehler : a[3], 1), 'eng') : null)] : [z])));
   }
-  tb.append(body); return kurz ? mach('div', '', tb, knopf(ohne + ' weitere Modelle ohne Vergleich zeigen', 'wort mehr', () => { WEITERE = true; zeigeSpot(); })) : tb;
+  tb.append(body); return kurz ? mach('div', '', tb, knopf('+ ' + ohne + ' Modelle ohne Vergleich', 'wort mehr', () => { WEITERE = true; zeigeSpot(); })) : tb;
 }
 function stunden(h, dat) { // voller Balken: mittlerer Wind, blasse Verlängerung: stärkste Böe der Stunde davor
   const d = el('div', null, 'stunden'), r = []; for (let t = 9; t <= 20; t++) { const i = h.time.indexOf(dat + 'T' + String(t).padStart(2, '0') + ':00'); if (i >= 0 && h.wind_speed_10m[i] != null) r.push([t, h.wind_speed_10m[i], h.wind_direction_10m[i], h.wind_gusts_10m[i]]); }
   const max = Math.max(12, ...r.map(x => Math.max(x[1], x[3] || 0))), hoch = k => Math.max(18, k / max * 96);
   for (const [t, w, ri, g] of r) { const i = el('i', u(w)); i.style.background = farbe(bft(w)); i.style.height = hoch(w) + 'px'; let q = null; if (g != null && g > w) { q = el('i', null, 'boe'); q.style.background = farbe(bft(g)); q.style.height = Math.max(3, hoch(g) - hoch(w)) + 'px'; } d.append(mach('div', '', g == null ? null : el('span', u(Math.max(g, w))), q, i, pfeil(sektor(ri)), el('small', t))); } return d;
 }
-// ----- Böen: wie stark, wie ruckartig, wie gut vorhergesagt -----
-function boeen(s, st, t, e, h, dat, v) {
-  const r = [el('h3', 'Böen ' + (TAG ? 'morgen' : 'heute'))]; if (e.g == null) return [...r, el('p', 'Für Böen gibt es hier gerade keine Vorhersage.', 'klein')];
-  const monat = +dat.slice(5, 7), z = st && jahr(st, monat), zeit = istSommer(monat) ? 'Sommer' : 'Winter', fak = e.w > 0 ? e.g / e.w : null;
-  let wann = null, hoch = -1; for (let i = 13; i <= 19; i++) { const g = h && h.wind_gusts_10m[h.time.indexOf(dat + 'T' + i + ':00')]; if (g > hoch) { hoch = g; wann = i; } }
-  const p = mach('p', '', 'Die stärkste ', wort('Böe', 'boe'), ' von 12 bis 19 Uhr hat etwa ', el('b', u(e.g) + ' ' + ein()), wann ? ', angesagt zwischen ' + (wann - 1) + ' und ' + wann + ' Uhr' : '', '. ');
-  if (fak && e.w >= 5) p.append('Das ist das ' + komma(fak) + '-Fache des mittleren Windes. ');
-  r.push(p);
-  if (z && z.boe !== 'faktor' && e.auf != null && fak) { const g = z.d.gf; r.push(mach('p', '', el('b', fak > g[2] ? 'Böiger als hier üblich. ' : fak < g[1] ? 'Gleichmäßiger als hier üblich. ' : 'So böig wie hier üblich. '), 'An der Wetterstation war die stärkste Böe an 8 von 10 windigen Tagen im ' + zeit + ' das ' + komma(g[1]) + '- bis ' + komma(g[2]) + '-Fache des mittleren Windes.')); }
-  if (!st) r.push(el('p', 'Wie gut die Böenvorhersage an diesem Spot passt, ist nicht gemessen.'));
-  else if (!z) r.push(el('p', 'Wie gut die Böenvorhersage hier im Winter passt, ist nicht gemessen. Im Sommer war die stärkste Böe an 8 von 10 windigen Tagen das ' + komma(D[st.id].gf[1]) + '- bis ' + komma(D[st.id].gf[2]) + '-Fache des mittleren Windes.'));
-  else if (e.auf == null) r.push(el('p', 'Die Böe steht hier so, wie sie angesagt ist. Verglichen wurde erst ab ' + u(10, EIN.einheit === 'kn' ? 0 : 1) + ' ' + ein() + ' Wind.'));
-  else if (z.boe === 'faktor') r.push(el('p', 'Hier ist die Böe aus dem berichtigten Wind gerechnet, mit dem gemessenen Verhältnis. Das traf im Sommer besser als die angesagte Böe. Fehler an einem Tag: ' + u(z.d.gf[3], 1) + ' ' + ein() + '.'));
-  else {
-    const a = z.boe === 'roh' ? -0 : e.boeAuf, f = z.d.br[z.boe === 'fest' ? 1 : z.boe === 'richt' ? 2 : 0], q = mach('p', '');
-    if (z.boe === 'roh') q.append('Die angesagte Böe wird hier nicht berichtigt, weil es nichts verbessert. ');
-    else if (Math.abs(a) >= .05) q.append('Angesagt sind ' + u(t[e.om].g) + ' ' + ein() + '. Gemessen wurden hier im ' + zeit + ' im Mittel ' + u(Math.abs(a), 1) + ' ' + ein() + (a > 0 ? ' mehr' : ' weniger') + (z.boe === 'richt' && e.eigene ? ' bei ' + DIRNAME[e.si] + 'wind' : '') + ', das ist schon eingerechnet. ');
-    q.append(wort('Fehler', 'boefehler'), ' an einem Tag: ' + u(f, 1) + ' ' + ein() + '.'); r.push(q);
-  }
-  const tb = boentabelle(s, st, t, e, monat, zeit); if (tb && v && v.stand === 'da') r.push(klapp('Böen in allen Wettermodellen', tb)); return r;
-}
 function boentabelle(s, st, t, e, monat, zeit) {
   const alle = st && BOE[st.id][istSommer(monat) ? 's' : 'w'], wind = st && abweichungen(st, monat), saison = st && (alle || BOE[st.id].s), im = alle ? zeit : 'Sommer', ber = !!alle && e.auf != null, best = e.om, z = st && jahr(st, monat);
   const abw = Object.fromEntries((saison || []).filter(a => a[0] === best || (wind || ABW[st.id].s).some(w => w[0] === a[0] && !w[5])).map(a => [a[0], a]));   // ohne Modelle, die seit der Messung umgestellt wurden
   const rang = om => om === best ? -1 : abw[om] ? ber && abw[om][3] != null ? abw[om][3] : abw[om][2] : 99, liste = MODELLE.filter(m => t[m[0]] && t[m[0]].g != null).sort((a, b) => rang(a[0]) - rang(b[0])); if (liste.length < 2) return null;
   const tb = el('table'), b = el('tbody');
-  tb.append(mach('caption', '', el('span', 'Stärkste Böe ' + (TAG ? 'morgen' : 'heute') + ' von 12 bis 19 Uhr in ' + ein(), 'klein')), mach('thead', '', mach('tr', '', el('th', 'Wettermodell'), el('th', 'angesagt'), st ? el('th', 'lag im ' + im + ' daneben') : null, ber ? el('th', 'berichtigt') : null)));
+  tb.append(mach('thead', '', mach('tr', '', el('th', ein()), el('th', 'angesagt'), st ? el('th', 'daneben im ' + im) : null, ber ? el('th', 'berichtigt') : null)));
   const ohne = st ? liste.filter(m => rang(m[0]) === 99).length : 0, kurz = ohne > 2 && !WEITERE;
   for (const [om, name, land] of liste) {
     if (kurz && rang(om) === 99) continue;
     const x = t[om], a = abw[om], haupt = ber && om === best, faktor = haupt && z.boe === 'faktor', auf = haupt && z.boe !== 'roh' && !faktor ? e.boeAuf : a && a[1], wert = haupt ? e.g : a && a[3] != null ? Math.max(0, x.g + a[1]) : null, fehler = haupt ? faktor ? z.d.gf[3] : z.d.br[z.boe === 'fest' ? 1 : z.boe === 'richt' ? 2 : 0] : a && a[3];
-    const w = a && u(Math.abs(auf), 1), td = !st ? null : a ? mach('td', 'eng', +w.replace(',', '.') < .05 ? 'im Mittel richtig' : w + (auf > 0 ? ' zu wenig' : ' zu viel'), ber && wert != null ? null : el('small', 'Fehler ' + u(a[2], 1), 'eng')) : mach('td', 'eng', el('span', 'nicht verglichen', 'fehlt'));
-    b.append(mach('tr', om === best ? 'best' : '', mach('td', '', name, el('small', om === best ? 'Böe oben' : land)), el('td', u(x.g)), td, ber ? mach('td', '', wert != null ? el('b', u(wert)) : '–', wert != null ? el('small', 'Fehler ' + u(fehler, 1), 'eng') : null) : null));
+    const w = a && u(Math.abs(auf), 1), td = !st ? null : a ? mach('td', 'eng', +w.replace(',', '.') < .05 ? 'im Mittel richtig' : w + (auf > 0 ? ' zu wenig' : ' zu viel'), ber && wert != null ? null : el('small', 'Fehler ' + u(a[2], 1), 'eng')) : mach('td', 'eng', el('span', '–', 'fehlt'));
+    b.append(mach('tr', om === best ? 'best' : '', mach('td', '', name, el('small', om === best ? 'verwendet' : land)), el('td', u(x.g)), td, ber ? mach('td', '', wert != null ? el('b', u(wert)) : '–', wert != null ? el('small', 'Fehler ' + u(fehler, 1), 'eng') : null) : null));
   }
-  tb.append(b); return kurz ? mach('div', '', tb, knopf(ohne + ' weitere Modelle ohne Vergleich zeigen', 'wort mehr', () => { WEITERE = true; zeigeSpot(); })) : tb;
+  tb.append(b); return kurz ? mach('div', '', tb, knopf('+ ' + ohne + ' Modelle ohne Vergleich', 'wort mehr', () => { WEITERE = true; zeigeSpot(); })) : tb;
 }
 function herkunft(s, paar, st, v) {
-  const r = [];
+  const r = [], tb = el('tbody'), zeile = (a, b) => tb.append(mach('tr', '', el('td', a), mach('td', '', b)));
   if (st) {
     const monat = +datum(TAG).slice(5, 7), z = jahr(st, monat), winter = z && !istSommer(monat), d = z ? z.d : D[st.id], km = paar[1];
-    r.push(mach('p', '', wort('Wetterstation', 'station'), ': ' + st.ort + (km ? ', ' + komma(km, km % 1 ? 1 : 0) + ' km vom Spot' : '') + '. ' + (km !== 0 || st.id === 'tar' ? 'Für den Spot selbst ist nichts gemessen.' : 'Auf dem Wasser wurde nicht gemessen.')));
-    r.push(el('p', 'Verglichen wurden ' + d.n + ' windige Tage ' + (winter ? 'aus zwei Wintern: Oktober 2025 bis April 2026 und Oktober bis November 2026' : 'von Mai bis September 2026') + '. Gemessen waren im Mittel ' + u(d.mo, 1) + ' ' + ein() + '.'));
-    r.push(el('p', winter ? 'Kein anderes verglichenes Modell war im Winter mit Aufschlag nachweislich besser als ICON-D2.' : st.warum));
-    if (winter || st.archiv) r.push(el('p', 'Hier wurde mit der jeweils neuesten gespeicherten Vorhersage verglichen, nicht mit der vom frühen Morgen. Die Fehler sind dadurch etwas zu günstig, im Sommer waren es an vier Vergleichsstationen 0,1 bis 0,2 Knoten.'));
-    if (st.zusatz && !winter) r.push(el('p', st.zusatz));
-    r.push(klapp('Aufschläge je Windrichtung', aufschlaege(st, d, z ? z.richt : st.richt)), link('Messwerte der Station, Beispiel 1. August 2026', st.mess));
-  } else r.push(el('p', 'Hier gibt es keinen Vergleich mit einer Messung. Grund: ' + NEU.GRUND[s.name] + '.'), el('p', 'ICON-D2 ist empfohlen, weil es an den ' + KUESTE[s.see].stationen + ' Wetterstationen der ' + KUESTE[s.see].name + ' mit MET Nordic zu den beiden besten gehörte.'));
-  if (v && v.stand === 'da') r.push(el('p', 'Vorhersage geladen um ' + berlin({hour: '2-digit', minute: '2-digit'}).format(v.zeit) + ' Uhr.'), knopf('Neu laden', 'wort', () => laden(s, true)));
-  r.push(link('Aktuelle Zahlen bei Open-Meteo (reine Zahlenliste)', adresse(s)), knopf('Mehr zu Quellen und Rechenweg', 'wort', () => zeigeInfo('quellen')));
-  return r;
+    zeile('Station', st.ort.replace(/^Wetterstation /, '') + (km && !/km/.test(st.ort) ? ', ' + komma(km, km % 1 ? 1 : 0) + ' km entfernt' : '') + ' (an Land, nicht auf dem Wasser)');
+    zeile('Vergleich', d.n + ' Tage ab 10 kn, ' + (winter ? '10/2025–4/2026 und 10–11/2026' : '5–9/2026'));
+    if (winter || st.archiv) zeile('Fehler', '0,1–0,2 kn zu günstig, weil mit dem neuesten Lauf statt dem vom Morgen verglichen');
+    if (v && v.stand === 'da') zeile('Geladen', berlin({hour: '2-digit', minute: '2-digit'}).format(v.zeit) + ' Uhr');
+    r.push(mach('table', 'angaben', tb), klapp('Aufschläge je Windrichtung', aufschlaege(st, d, z ? z.richt : st.richt)), link('Messwerte der Station', st.mess));
+  } else {
+    { const g = NEU.GRUND[s.key], m = g.match(/^nächste Wetterstation mit Windmessung \((.*)\) ist (.*) km entfernt$/); zeile('Station', m ? 'keine passende, nächste: ' + m[1] + ', ' + m[2] + ' km' : 'keine passende: ' + g); } zeile('Modell', 'ICON-D2, mit MET Nordic am genauesten an ' + KUESTE[s.see].stationen + ' Stationen der ' + KUESTE[s.see].name);
+    if (v && v.stand === 'da') zeile('Geladen', berlin({hour: '2-digit', minute: '2-digit'}).format(v.zeit) + ' Uhr'); r.push(mach('table', 'angaben', tb));
+  }
+  r.push(link('Vorhersage-Rohdaten', adresse(s)), knopf('Neu laden', 'wort', () => laden(s, true)), knopf('Quellen und Rechenweg', 'wort', () => zeigeInfo('quellen'))); return r;
 }
 function aufschlaege(st, d, richt) {
   const pm = x => (x > 0 ? '+' : x < 0 ? '−' : '') + u(Math.abs(x), 1), tb = el('table'), b = el('tbody');
-  tb.append(mach('caption', '', mach('span', '', wort('Aufschlag', 'auf'), ' für ' + MNAME[st.om] + ' in ' + ein() + (richt ? '. Unter 4 Tagen gilt ' + pm(d.auf) + '.' : '. Gerechnet wird mit ' + pm(d.auf) + ' für alle Richtungen, die Werte je Richtung sind nur zum Vergleich.'))), mach('thead', '', mach('tr', '', el('th', 'Wind aus'), el('th', 'Tage'), el('th', 'Aufschlag'), el('th', 'zu 95 % zwischen'))));
-  d.sek.forEach((x, i) => { if (x[0]) b.append(mach('tr', '', el('td', DIRNAME[i]), el('td', x[0]), el('td', pm(x[1])), el('td', x[2] == null ? 'zu wenige Tage' : pm(x[2]) + ' und ' + pm(x[3])))); }); tb.append(b); return tb;
+  tb.append(mach('caption', '', mach('span', '', wort('Aufschlag', 'auf'), ' ' + MNAME[st.om] + ' in ' + ein() + (richt ? ', unter 4 Tagen ' + pm(d.auf) : ', verwendet: ' + pm(d.auf) + ' für alle'))), mach('thead', '', mach('tr', '', el('th', 'Wind aus'), el('th', 'Tage'), el('th', 'Aufschlag'), el('th', '95-%-Bereich'))));
+  d.sek.forEach((x, i) => { if (x[0]) b.append(mach('tr', '', el('td', DIRNAME[i]), el('td', x[0]), el('td', pm(x[1])), el('td', x[2] == null ? '–' : pm(x[2]) + ' bis ' + pm(x[3])))); }); tb.append(b); return tb;
 }
 function lage(s, st) {
-  const r = [el('p', s.gegend + '. ' + (st ? 'Die Vorhersage gilt für den Ort der Wetterstation.' : s.see === 'n' ? 'Die Vorhersage gilt für die Mitte der erlaubten Kitezone oder den nächsten Landpunkt.' : 'Die Vorhersage gilt für diesen Ort oder den nächsten Landpunkt.')), link('In OpenStreetMap ansehen', 'https://www.openstreetmap.org/?mlat=' + s.lat + '&mlon=' + s.lon + '#map=13/' + s.lat + '/' + s.lon)];
-  if (s.see === 'o' && s.hinweis) r.push(el('p', 'Hinweis der Quelle: ' + s.hinweis));
-  if (s.quelle) r.push(link('Quelle für diesen Kitespot', s.quelle));
-  if (s.see === 'n') r.push(link('Erlaubte Kitezonen: Nordsee-Befahrensverordnung, Anlage 3', RECHT));
-  r.push(el('p', 'Regeln können sich ändern. Es gilt, was vor Ort ausgeschildert ist.', 'klein')); return r;
+  const r = [el('p', s.gegend), link('OpenStreetMap', 'https://www.openstreetmap.org/?mlat=' + s.lat + '&mlon=' + s.lon + '#map=13/' + s.lat + '/' + s.lon)];
+  if (s.see === 'o' && s.hinweis) r.push(el('p', s.hinweis));
+  if (s.quelle) r.push(link('Quelle zum Spot', s.quelle));
+  if (s.see === 'n') r.push(link('Kitezonen laut Befahrensverordnung', RECHT));
+  r.push(el('p', 'Es gilt die Beschilderung vor Ort.', 'klein')); return r;
 }
 const RECHT = 'https://www.gesetze-im-internet.de/nordsbefv/anlage_3.html';
 
 // ----- Suche -----
-const eintrag = s => { const b = knopf(s.name, 'eintrag', () => { $('suche').value = ''; $('menue').hidden = true; oeffne(s, false, true); }); b.append(el('small', s.gegend + (s.st.length ? ', mit Wetterstation verglichen' : ''))); return b; };
+const eintrag = s => { const b = knopf(s.name, 'eintrag', () => { $('suche').value = ''; $('menue').hidden = true; oeffne(s, false, true); }); b.append(el('small', s.gegend + (s.st.length ? ', mit Station' : ''))); return b; };
 function suchen() {
   const q = einfach($('suche').value), l = q ? (ALLE.some(s => s.such.includes(q)) ? ALLE.filter(s => s.such.includes(q)) : ALLE.filter(s => fastgleich(q, s.such))).sort((a, b) => !einfach(a.name).startsWith(q) - !einfach(b.name).startsWith(q)) : [...ALLE].sort((a, b) => EIN.meine.includes(b.id) - EIN.meine.includes(a.id) || !!b.kern - !!a.kern || a.name.localeCompare(b.name, 'de'));
   $('treffer').replaceChildren(...(l.length ? l.map(eintrag) : [el('p', 'Kein Spot mit diesem Namen.', 'eintrag')])); $('treffer').hidden = false; $('treffer').scrollTop = 0;
@@ -511,15 +492,15 @@ function menue() {
   $('menueInhalt').replaceChildren(
     mach('div', 'zeile', el('h2', 'Is Wind?'), (() => { const b = knopf('×', 'rund', menueZu); b.setAttribute('aria-label', 'Menü schließen'); b.style.boxShadow = 'none'; return b; })()),
     ...(WIDMUNG && !EIN.gruss ? [el('p', WIDMUNG)] : []),
-    mach('div', 'feld', el('h3', 'Meine Spots'), ...(meine.length ? meine.map(eintrag) : [el('p', 'Noch keine. Bei einem Spot auf den Stern ☆ tippen.', 'klein')])),
-    feld('Spots auf der Karte', 'zeigen', [['alle', 'alle'], ['mit', 'mit Vergleich'], ['meine', 'meine']]),
-    feld('Einheit der Windgeschwindigkeit', 'einheit', [['kn', 'Knoten'], ['kmh', 'km/h'], ['ms', 'm/s']]),
-    feld('Kartenausschnitt beim Öffnen', 'start', [['kueste', 'ganze Küste'], ['zuletzt', 'wie zuletzt']]),
+    ...(meine.length ? [mach('div', 'feld', el('h3', 'Meine Spots'), ...meine.map(eintrag))] : []),
+    feld('Spots auf der Karte', 'zeigen', [['alle', 'alle'], ['mit', 'mit Station'], ...(meine.length || EIN.zeigen === 'meine' ? [['meine', 'meine']] : [])]),
+    feld('Einheit', 'einheit', [['kn', 'Knoten'], ['kmh', 'km/h'], ['ms', 'm/s']]),
+    feld('Karte beim Öffnen', 'start', [['kueste', 'ganze Küste'], ['zuletzt', 'wie zuletzt']]),
     feld('Schriftgröße', 'schrift', [['klein', 'klein'], ['mittel', 'mittel'], ['gross', 'groß']], aussehen),
     feld('Helligkeit', 'farbe', [['auto', 'wie Handy'], ['hell', 'hell'], ['dunkel', 'dunkel']], aussehen),
     knopf('Einstellungen zurücksetzen', 'wort', () => { Object.assign(EIN, {einheit: 'kn', farbe: 'auto', schrift: 'mittel', zeigen: 'alle', start: 'kueste'}); sichern(); aussehen(); fuss(); if (OFFEN) zeigeSpot(); menue(); }),
-    mach('div', 'feld', el('h3', 'Erklärungen'), knopf('So liest du die Zahlen', 'wort', () => zeigeInfo('lesen')), knopf('Windstärken', 'wort', () => zeigeInfo('bft')), knopf('Welche Vorhersage ist die beste?', 'wort', () => zeigeInfo('beste')), knopf('Quellen und Rechenweg', 'wort', () => zeigeInfo('quellen'))),
-    el('p', 'Keine Gewähr. Vor dem Kiten immer selbst nach Wind und Wetter sehen.', 'klein'));
+    mach('div', 'feld', el('h3', 'Erklärungen'), knopf('Karte und Zahlen', 'wort', () => zeigeInfo('lesen')), knopf('Windstärken', 'wort', () => zeigeInfo('bft')), knopf('Bestes Modell', 'wort', () => zeigeInfo('beste')), knopf('Quellen und Rechenweg', 'wort', () => zeigeInfo('quellen'))),
+    el('p', 'Ohne Gewähr. Vor dem Kiten selbst nach Wind und Wetter sehen.', 'klein'));
 }
 const menueZu = () => { $('menue').hidden = true; $('menueAuf').focus(); };
 // kleinster angezeigter Wert, der zu einer Windstärke gehört
@@ -537,10 +518,10 @@ $('menue').addEventListener('click', e => { if (e.target === $('menue')) menueZu
 addEventListener('keydown', e => { if (e.key !== 'Escape' || $('info').open) return; if (!$('menue').hidden) menueZu(); else if (OFFEN && document.activeElement !== $('suche')) zuKlick(); });
 const absatz = (...t) => mach('p', '', ...t);
 const SEITEN = {
-  bft: () => ['Windstärken', (() => { const d = el('div', null, 'bftliste'); BNAME.forEach((n, i) => { const z = el('b', i); z.style.background = farbe(i); z.style.color = '#10242e'; d.append(z, el('span', n), el('span', i === 12 ? 'ab ' + abWind(12) : i ? (abWind(i + 1) - 1 > abWind(i) ? abWind(i) + ' bis ' + (abWind(i + 1) - 1) : abWind(i)) : 'unter ' + abWind(1), 'klein')); }); return d; })(), el('p', 'Angaben in ' + EINHEIT[EIN.einheit][0] + ', gerundet.', 'klein'), absatz('An der Küste sagt man: „Wind ist erst, wenn die Schafe keine Locken mehr haben.“ Deshalb steht neben dem Wind ein Schaf: Je stärker der Wind, desto glatter die Wolle.'), link('Tabelle des Deutschen Wetterdienstes', 'https://www.dwd.de/DE/service/lexikon/begriffe/B/Beaufort-Skala.html')],
-  lesen: () => ['So liest du die Zahlen', absatz('Die Zahl im Kreis ist der empfohlene Wert: der mittlere Wind von 12 bis 19 Uhr. Die Spitze am Kreis und der Pfeil zeigen, wohin der Wind weht. Norden ist oben.'), absatz('Mit „Böen“ zeigt die Karte statt des mittleren Windes die stärkste Böe. Die Farbe zeigt immer, wie stark die Zahl ist.'), absatz('Wo eine Wetterstation in der Nähe steht, ist der Wert ab 10 Knoten berichtigt: Dazugerechnet ist, wie viel sie in dieser Jahreszeit im Mittel mehr oder weniger gemessen hat. Das steht dann dabei. In Petten und Tarifa geht das nur von Mai bis September.'), absatz('Die Tabelle zeigt alle Wettermodelle nebeneinander. Rechts steht, wie weit sie daneben lagen. „Nicht verglichen“ heißt: Für dieses Modell gibt es dort keinen Vergleich.'), absatz('Kleine Punkte sind weitere Spots. Beim Hineinzoomen zeigen auch sie ihren Wert.'), absatz('An 28 Spots steht eine Wetterstation in der Nähe, mit der verglichen wurde. Bei den anderen steht der Fehler, der für die ganze Küste gilt.'), absatz('Gepunktet unterstrichene Wörter kannst du antippen.')],
-  beste: () => ['Welche Vorhersage ist die beste?', absatz('An Nordsee und Ostsee ICON-D2 vom Deutschen Wetterdienst, in Tarifa ECMWF vom Europäischen Wetterzentrum. Sie lagen im Vergleich mit Wetterstationen vorn oder nur knapp dahinter.'), absatz('Bei Windguru heißen sie „ICON 2.2“ und „IFS-HRES 9 km“. Dort stehen an der Küste oft andere Zahlen, die Aufschläge gelten für sie nicht.'), absatz('Fünf Tage im Voraus sagt eine Vorhersage über die Windstärke fast nichts mehr. Deshalb zeigt die App nur heute und morgen.')],
-  quellen: () => ['Quellen und Rechenweg', absatz('Vorhersagen: ', link('Open-Meteo.com', 'https://open-meteo.com/'), ', Lizenz ', link('CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/deed.de'), '. Mit „Aufschlag“ gezeigte Werte sind berichtigt.'), absatz('Messwerte: Deutscher Wetterdienst (', link('Dateien', 'https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/wind/recent/'), ', ', link('Bright Sky', 'https://brightsky.dev/'), '), für Petten der niederländische Wetterdienst KNMI, für Tarifa Wettermeldungen bei Ogimet.'), absatz('Vergleich: eigene Rechnung vom Dezember 2026. Sommer: 1. Mai bis 30. September 2026. Winter: 1. Oktober 2025 bis 30. April 2026 und 1. Oktober bis 30. November 2026. Je Tag das Mittel von 12 bis 19 Uhr, nur Tage mit mindestens 10 Knoten. Der Aufschlag wurde in der einen Hälfte der Wochen bestimmt und in der anderen geprüft.'), absatz('Wie sicher ein Aufschlag ist, zeigt sein Bereich: Dafür wurden die Tage 2000-mal neu ausgelost. In 95 von 100 Fällen lag er darin.'), absatz('Der Winteraufschlag aus dem ersten Winter senkte den Fehler auch im Oktober und November 2026, an allen 16 Stationen. Nicht bekannt ist, ob der Sommeraufschlag im nächsten Sommer noch passt und wie stark es auf dem Wasser weht.'), absatz('Am 30. November 2026 hat der Vorhersagedienst ICON-D2 umgestellt (', link('Mitteilung, englisch', 'https://open-meteo.com/en/docs/dwd-api'), '). Ein Vergleich im Oktober und November 2026 zeigt: Die Aufschläge passen weiter. Bei ICON-EU stimmen die Sommerwerte an einigen Orten nicht mehr, dort steht „nicht verglichen“.'), absatz('Spots: Nordsee nach der ', link('Nordsee-Befahrensverordnung', RECHT), ', Ostsee nach Tourismusverbänden und Spotführern; die Quelle steht bei jedem Spot. Ortslagen: ', link('GeoNames', 'https://www.geonames.org/'), ' und ', link('OpenStreetMap', 'https://www.openstreetmap.org/copyright'), '.'), absatz('Küstenlinie: ', link('GSHHG', 'https://www.soest.hawaii.edu/pwessel/gshhg/'), ', Lizenz LGPL, vereinfacht. Nicht zum Navigieren.')]
+  bft: () => ['Windstärken', (() => { const d = el('div', null, 'bftliste'); BNAME.forEach((n, i) => { const z = el('b', i); z.style.background = farbe(i); z.style.color = '#10242e'; d.append(z, el('span', n), el('span', i === 12 ? 'ab ' + abWind(12) : i ? (abWind(i + 1) - 1 > abWind(i) ? abWind(i) + ' bis ' + (abWind(i + 1) - 1) : abWind(i)) : 'unter ' + abWind(1), 'klein')); }); return d; })(), el('p', 'in ' + EINHEIT[EIN.einheit][0], 'klein'), absatz('„Wind ist erst, wenn die Schafe keine Locken mehr haben.“ Daher das Schaf beim Spot.'), link('Tabelle des Deutschen Wetterdienstes', 'https://www.dwd.de/DE/service/lexikon/begriffe/B/Beaufort-Skala.html')],
+  lesen: () => ['Karte und Zahlen', absatz('Zahl im Kreis: mittlerer Wind von 12 bis 19 Uhr, umschaltbar auf die stärkste Böe.'), absatz('Spitze und Pfeil: wohin der Wind weht. Farbe: wie stark die Zahl ist.'), absatz('Kleine Punkte: weitere Spots, Zahl erscheint beim Hineinzoomen.'), absatz('28 von ' + ALLE.length + ' Spots haben eine Wetterstation in der Nähe. Dort ist die Zahl ab 10 Knoten um die gemessene Abweichung berichtigt, in Petten und Tarifa nur von Mai bis September.')],
+  beste: () => ['Bestes Modell', absatz('Nord- und Ostsee: ICON-D2 (Deutscher Wetterdienst), bei Windguru „ICON 2.2“.'), absatz('Tarifa: ECMWF (Europäisches Wetterzentrum), bei Windguru „IFS-HRES 9 km“.'), absatz('Wo ein anderes Modell einen etwas kleineren Fehler hatte, kann das Zufall sein.'), absatz('Windguru zeigt an der Küste oft andere Zahlen, die Aufschläge gelten dort nicht.'), absatz('Nur heute und morgen: Fünf Tage im Voraus sagt eine Vorhersage über die Windstärke fast nichts mehr.')],
+  quellen: () => ['Quellen und Rechenweg', absatz('Vorhersagen: ', link('Open-Meteo.com', 'https://open-meteo.com/'), ', Lizenz ', link('CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/deed.de'), '. Werte mit Aufschlag sind berichtigt.'), absatz('Messwerte: Deutscher Wetterdienst (', link('Dateien', 'https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/wind/recent/'), ', ', link('Bright Sky', 'https://brightsky.dev/'), '), für Petten der niederländische Wetterdienst KNMI, für Tarifa Wettermeldungen bei Ogimet.'), absatz('Vergleich: eigene Rechnung, Dezember 2026. Sommer: 5–9/2026. Winter: 10/2025–4/2026 und 10–11/2026. Tagesmittel 12 bis 19 Uhr, Tage ab 10 Knoten.'), absatz('Aufschlag in der einen Hälfte der Wochen bestimmt, in der anderen geprüft. 95-%-Bereich aus 2000 Neuziehungen der Tage.'), absatz('Der Aufschlag des ersten Winters senkte den Fehler auch im Oktober und November 2026, an allen 16 Stationen.'), absatz('Nicht geprüft: nächster Sommer und Wind auf dem Wasser.'), absatz('ICON-D2 wurde am 30.11.2026 umgestellt (', link('Mitteilung, englisch', 'https://open-meteo.com/en/docs/dwd-api'), '), die Aufschläge passen weiter. ICON-EU: Sommerwerte an einigen Orten überholt, dort „–“.'), absatz('Spots: Nordsee nach der ', link('Nordsee-Befahrensverordnung', RECHT), ', Ostsee nach Tourismusverbänden und Spotführern. Ortslagen: ', link('GeoNames', 'https://www.geonames.org/'), ' und ', link('OpenStreetMap', 'https://www.openstreetmap.org/copyright'), '.'), absatz('Küstenlinie: ', link('GSHHG', 'https://www.soest.hawaii.edu/pwessel/gshhg/'), ', Lizenz LGPL, vereinfacht. Nicht zum Navigieren.')]
 };
 function zeigeInfo(i) { const [t, ...p] = SEITEN[i] ? SEITEN[i]() : INFO[i]; $('infoT').textContent = t; $('infoP').replaceChildren(...p.map(x => typeof x === 'string' ? el('p', x) : x)); if (!$('info').open) $('info').showModal(); $('info').scrollTop = 0; }
 $('infoX').onclick = $('infoZu').onclick = () => $('info').close(); $('info').addEventListener('click', e => { if (e.target === $('info')) $('info').close(); });
