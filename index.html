@@ -45,7 +45,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 #tage, #art { position: fixed; z-index: 2; top: calc(64px + env(safe-area-inset-top)); left: 10px; width: 128px; border: 0; background: var(--panel); box-shadow: 0 1px 4px #0003; }
 #art { left: auto; right: 10px; width: 200px; } #tage button, #art button { padding: 2px 4px; }
 #fuss { position: fixed; z-index: 2; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 460px; display: flex; flex-direction: column; gap: 8px; }
-#gruss { background: var(--panel); border-radius: 10px; box-shadow: 0 1px 5px #0004; padding: 6px 4px 6px 14px; display: flex; align-items: center; justify-content: space-between; font: 700 1.1rem/1.25 var(--display); } #gruss > span { flex: 1; min-width: 0; } .schafreihe { display: flex; align-items: flex-end; justify-content: space-between; gap: 2px; padding: 8px 6px 2px 0; } .schafreihe .schaf { width: 19%; max-width: 76px; } .schafreihe .schaf:last-child { transform: translate(6%, -22%) rotate(-16deg); } #gruss button { align-self: flex-start; width: 40px; height: 40px; font-size: 22px; flex: none; }
+#gruss { background: var(--panel); border-radius: 10px; box-shadow: 0 1px 5px #0004; padding: 6px 4px 6px 14px; display: flex; align-items: center; justify-content: space-between; font: 700 1.1rem/1.25 var(--display); } #gruss > span { flex: 1; min-width: 0; } .schafreihe { display: flex; align-items: flex-end; justify-content: space-between; gap: 2px; padding: 8px 6px 2px 0; } .schafreihe .schaf { width: 19.5%; max-width: 84px; } #gruss button { align-self: flex-start; width: 40px; height: 40px; font-size: 22px; flex: none; }
 #skala { background: var(--panel); border-radius: 10px; box-shadow: 0 1px 5px #0004; padding: 7px 12px 8px; text-align: left; width: 100%; } #skala > span { display: flex; justify-content: space-between; gap: 8px; font-size: .87rem; padding-bottom: 5px; } #skala small { display: block; font-size: .87rem; padding-top: 5px; color: var(--muted); } .stufen { display: flex; } #skalaR { white-space: nowrap; } .stufen i { flex: 1; font-style: normal; white-space: nowrap; font-size: min(.87rem, 3.5vw, 14px); line-height: 1.5; text-align: center; }
 #blatt { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; max-height: 72vh; max-height: 72dvh; background: var(--panel); border-radius: 16px 16px 0 0; box-shadow: 0 -2px 14px #0005; display: flex; flex-direction: column; transform: translateY(105%); visibility: hidden; transition: transform .22s ease-out, visibility 0s .22s; }
 #blatt.auf { transform: none; visibility: visible; transition: transform .22s ease-out; }
@@ -662,8 +662,38 @@ function anbieter() {
     el('h3', 'Daten von Open-Meteo?'), el('p', 'Keiner der drei nennt Open-Meteo auf den Seiten unten. Dieselben Modelle stammen von denselben Wetterdiensten. Ob intern Open-Meteo genutzt wird: nicht überprüft.'),
     mach('p', 'klein', 'Quellen, 24.12.2026: ', link('Windguru, Modelle', 'http://micro.windguru.cz/help.php'), ', ', link('Windy, Modelle', 'https://community.windy.com/topic/12/what-source-of-weather-data-windy-use'), ', ', link('Windy, App', 'https://play.google.com/store/apps/details?id=com.windyty.android'), ', ', link('Windfinder, Vorhersagen', 'https://www.windfinder.com/help/usage/forecast-superforecast.htm'), ', ', link('Windfinder, App', 'https://www.windfinder.com/apps'), ', ', link('Surf-Magazin zum Superforecast', 'https://www.surf-magazin.de/windsurfen-ratgeber/windfinder-so-entstehen-wind-vorhersagen-das-unterscheidet-forecast-und-super-forecast/'), ', ', link('Open-Meteo', 'https://open-meteo.com/en/docs'))];
 }
-// Schafe von ruhig und lockig bis fast weggeweht, zur Widmung
-const schafreihe = () => { const d = el('div', null, 'schafreihe'); d.append(...[1, 3, 4.5, 6, 9].map(b => schaf(b))); d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'Fünf Schafe: vom lockigen Schaf bei Windstille bis zum Schaf ohne Locken, das der Sturm fast wegweht'); return d; };
+// Schafe zur Widmung; der Wind kommt von links. art: 'schlaf' = schläft im Stehen, 'fest' = klammert sich am Busch fest; g: 0 lockig bis 1 glatt; schraeg: Grad, um die es sich gegen den Wind stemmt
+function wschaf(g, schraeg, art) {
+  const N = 'http://www.w3.org/2000/svg', s = document.createElementNS(N, 'svg'), fest = art === 'fest', gr = document.createElementNS(N, 'g');
+  const m = (t, a, wo = gr) => { const e = document.createElementNS(N, t); for (const k in a) e.setAttribute(k, a[k]); wo.append(e); return e; };
+  s.setAttribute('viewBox', fest ? '-14 -34 150 124' : '-14 -22 142 112'); s.setAttribute('class', 'schaf'); s.setAttribute('aria-hidden', 'true');
+  const wolle = '#fbf4e4', garn = '#8d7a5c', haut = '#3a3f45', luft = '#6aa5b8', strich = (d, f, w) => ({d, stroke: f, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none'});
+  if (g > .15) for (const [x, y, l] of fest ? [[-10, -22, 26], [-8, 2, 20], [60, -26, 30], [84, -6, 34], [96, 40, 30], [70, 70, 34]] : [[-10, 14, 18], [-8, 58, 14], [86, 16, 22], [96, 40, 18], [92, 64, 20]]) m('path', strich(`M${x} ${y}h${l * (.35 + g)}`, luft, 1.8), s);
+  if (fest) { // Busch links unten, daran die Vorderbeine
+    m('path', strich('M4 90L8 62M8 74L-2 64M8 70L17 60', '#6b5234', 3), s);
+    for (const [x, y, r] of [[-2, 58, 9], [9, 52, 11], [19, 58, 8], [6, 62, 8]]) m('circle', {cx: x, cy: y, r, fill: '#5f9a57', stroke: '#3f7240', 'stroke-width': 1.2}, s);
+  }
+  s.append(gr); gr.setAttribute('transform', fest ? 'rotate(-38 24 40)' : `rotate(${-schraeg} 57 82)`);
+  if (fest) { m('path', strich('M40 56L14 60M47 58L16 66', haut, 4.5)); m('path', strich('M70 57L96 60M74 53L100 54', haut, 4.5)); }
+  else for (const x of [40, 47, 66, 73]) m('path', strich(`M${x} 58L${x} 82`, haut, 4.5));
+  for (let i = 0; i < 14; i++) { const w = i / 14 * 2 * Math.PI; m('circle', {cx: 57 + 23 * Math.cos(w), cy: 44 + 14 * Math.sin(w), r: 8.5 - 3.5 * g, fill: wolle, stroke: garn, 'stroke-width': 1.3}); }
+  m('ellipse', {cx: 57, cy: 44, rx: 26, ry: 17, fill: wolle});
+  for (let z = 0; z < 5; z++) for (let i = 0; i < 6; i++) {
+    const y = 31 + z * 6.6, x = 38 + i * 7.6 + (z % 2) * 3; if (((x - 57) / 27) ** 2 + ((y - 44) / 18) ** 2 > 1) continue;
+    let d = ''; for (let k = 0; k <= 22; k++) { const t = k / 22, w = t * 9.5 + i, rad = 4.2 * (1 - .65 * t), lx = x + rad * Math.cos(w), ly = y + rad * Math.sin(w), gx = x + t * (16 + i * 2.4) * (fest ? 1.5 : 1), gy = y - t * 2 + Math.sin(t * 6 + z) * 1.1; d += (k ? 'L' : 'M') + (lx + (gx - lx) * g).toFixed(1) + ' ' + (ly + (gy - ly) * g).toFixed(1); }
+    m('path', strich(d, garn, 1.4));
+  }
+  m('path', strich(`M31 30Q${36 + 6 * g} ${36 - 10 * g} ${40 + 7 * g} ${38 - 11 * g}`, haut, 5));
+  m('ellipse', {cx: 24, cy: 36, rx: 10, ry: 13, fill: haut, transform: 'rotate(18 24 36)'});
+  if (art === 'schlaf') { m('path', strich('M17.5 33q3 2.4 6 0', '#fff', 1.5)); m('path', strich('M17 43.5h4.5', '#fff', 1.3)); }
+  else if (fest) { m('path', strich('M17 30l6 3-6 3', '#fff', 1.7)); m('path', strich('M14.5 42.5l2 2 2-2 2 2 2-2 2 2', '#fff', 1.4)); m('path', strich('M27 27l5-3', '#fff', 1.4)); }
+  else if (g < .75) { m('circle', {cx: 21, cy: 33, r: 2.8, fill: '#fff'}); m('circle', {cx: 20.4, cy: 33.4, r: 1.3, fill: '#111'}); m('path', strich('M16 43q3 2.5 6 .5', '#fff', 1.3)); }
+  else { m('path', strich('M18 31l5 2.5-5 2.5', '#fff', 1.6)); m('path', strich('M16 44q3-2 6 0', '#fff', 1.3)); }
+  if (art === 'schlaf') for (const [x, y, k] of [[30, 16, 13], [42, 8, 17], [57, -1, 22]]) { const t = m('text', {x, y, 'font-size': k, 'font-weight': 700, fill: luft, 'font-family': 'sans-serif'}, s); t.textContent = 'z'; }
+  if (fest) for (const [x, y] of [[-6, 14], [2, 6]]) m('path', {d: `M${x} ${y}q-3 5 0 6.5q3-1.500 0-6.5`, fill: luft}, s);
+  return s;
+}
+const schafreihe = () => { const d = el('div', null, 'schafreihe'); d.append(wschaf(1, 0, 'fest'), wschaf(1, 27), wschaf(.7, 17), wschaf(.35, 8), wschaf(0, 0, 'schlaf')); d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'Fünf Schafe, der Wind kommt von links: Das linke hat keine Locken mehr und klammert sich an einem Busch fest, die nächsten stemmen sich schräg gegen den Wind, das rechte schläft lockig im Stehen'); return d; };
 // ----- Stunde für Stunde -----
 /* Korrigierter Wind eines Modells zu einer vollen Stunde. Die Korrektur ist die des Tages (Windrichtung des Durchschnitts von 12 bis 19 Uhr), der Anteil richtet sich nach dem Wind der Stunde.
    null: für diese Stunde keine Korrektur (Tag nicht korrigiert, Station ohne Auswertung für schwachen Wind, Modell hier nicht verglichen, unter 4 kn) */
@@ -806,7 +836,7 @@ function menue() {
     knopf('Einstellungen zurücksetzen', 'tun', () => { Object.assign(EIN, {einheit: 'kn', farbe: 'auto', schrift: 'mittel', zeigen: 'alle', start: 'kueste'}); sichern(); aussehen(); fuss(); if (OFFEN) zeigeSpot(); menue(); }),
     mach('div', 'feld', el('h3', 'Erklärungen'), knopf('Karte lesen', 'tun', () => zeigeInfo('lesen')), knopf('Was die App selbst lädt und was fest eingebaut ist', 'tun', () => zeigeInfo('auto')), knopf('Begriffe: mittlerer Wind, Böe, Korrektur, typischer Fehler', 'tun', () => zeigeInfo('begriffe')), knopf('Windstärken nach Beaufort', 'tun', () => zeigeInfo('bft')), knopf('Welches Wettermodell verwendet wird', 'tun', () => zeigeInfo('beste')), knopf('Windfinder, Windguru, Windy im Vergleich', 'tun', () => zeigeInfo('anbieter')), knopf('Quellen und Rechenweg', 'tun', () => zeigeInfo('quellen'))),
     el('p', 'Ohne Gewähr. Vor dem Kiten selbst nach Wind und Wetter sehen.', 'klein'),
-    el('p', 'Version der App: 24.12.2026, 13:58 Uhr', 'klein'));
+    el('p', 'Version der App: 24.12.2026, 14:05 Uhr', 'klein'));
 }
 const menueZu = () => { $('menue').hidden = true; $('menueAuf').focus(); };
 // kleinster angezeigter Wert, der zu einer Windstärke gehört
