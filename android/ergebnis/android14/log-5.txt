@@ -1,6 +1,233 @@
-12-24 22:32:53.384 V/WindowManagerShell(  838):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@84e9ab2, appThread = android.app.IApplicationThread$Stub$Proxy@4464a03, debugName = LauncherToDream }}
-12-24 22:32:53.384 V/WindowManagerShell(  838):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@dcc9d80, appThread = android.app.IApplicationThread$Stub$Proxy@91c3fb9, debugName = QuickstepLaunchHome }}
-12-24 22:32:53.384 D/RemoteTransitionHandler(  838): Found filterPair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@dcc9d80, appThread = android.app.IApplicationThread$Stub$Proxy@91c3fb9, debugName = QuickstepLaunchHome }}
-12-24 22:32:53.384 V/WindowManager(  521):     info={id=13 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{924672d Task{884d861 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xe9441ac sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0},{WCT{RemoteToken{c1a64d8 Task{83fef7e #10 type=standard A=10192:de.iswind.app}}} m=TO_BACK f=NONE leash=Surface(name=Task=10)/@0x742db5 sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{d3713cb token=android.os.Binder@a10ce9a})/@0xc059e41 sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0}]}
-12-24 22:32:53.391 V/WindowManagerShell(  838):  Delegate animation for #13 to RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@dcc9d80, appThread = android.app.IApplicationThread$Stub$Proxy@91c3fb9, debugName = QuickstepLaunchHome }
-12-24 22:32:53.463 E/gle.android.gms( 6694): Not starting debugger since process cannot load the jdwp agent.
+12-24 22:57:12.331 I/GmsDebugLogger( 1467): [79] COMMIT_TIMEOUT
+12-24 22:57:12.568 V/WindowManagerShell(  839):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@32a48a5, appThread = android.app.IApplicationThread$Stub$Proxy@fc1647a, debugName = LauncherToDream }}
+12-24 22:57:12.568 V/WindowManagerShell(  839):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@251242b, appThread = android.app.IApplicationThread$Stub$Proxy@9d3b088, debugName = QuickstepLaunchHome }}
+12-24 22:57:12.568 D/RemoteTransitionHandler(  839): Found filterPair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@251242b, appThread = android.app.IApplicationThread$Stub$Proxy@9d3b088, debugName = QuickstepLaunchHome }}
+12-24 22:57:12.568 V/WindowManagerShell(  839):  Delegate animation for #14 to RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@251242b, appThread = android.app.IApplicationThread$Stub$Proxy@9d3b088, debugName = QuickstepLaunchHome }
+12-24 22:57:12.571 V/WindowManager(  519):     info={id=14 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{a4bbcea Task{5874b03 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x36192ce sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0},{WCT{RemoteToken{a13526e Task{a1a3c6a #10 type=standard A=10192:de.iswind.app}}} m=TO_BACK f=NONE leash=Surface(name=Task=10)/@0xb47f622 sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{ce8514b token=android.os.Binder@ff2921a})/@0xaea05c5 sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0}]}
+12-24 22:57:12.821 I/GmsDebugLogger( 1467): [73] 1801
+12-24 22:57:12.827 I/GmsDebugLogger( 1467): [30] [VisionOcrDynamite.integ:231602402100000],[VisionBarcode.optional:231818100800],[MapsCoreDynamite.integ:264320701100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800],[MlkitBarcodeUi.optional:231818100000]
+12-24 22:57:13.519 I/GmsDebugLogger( 1467): [46] container:2318189190800
+12-24 22:57:13.780 W/binder_debug(    0): 14 callbacks suppressed
+12-24 22:57:13.640 W/ActivityManager(  519): Scheduling restart of crashed service com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService in 130986ms for start-requested
+12-24 22:57:14.187 E/.gms.persistent( 6666): Not starting debugger since process cannot load the jdwp agent.
+12-24 22:57:14.313 I/ActivityManager(  519): Killing 5868:de.iswind.app/u0a192 (adj 700): kill background
+12-24 22:57:14.314 I/ActivityManager(  519): Killing 5925:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i2 (adj 0): isolated not needed
+12-24 22:57:14.329 W/UsageStatsService(  519): Unexpected activity event reported! (de.iswind.app/de.iswind.app.MainActivity event : 23 instanceId : 261109083)
+12-24 22:57:14.343 V/ActivityManager(  519): Got obituary of 5868:de.iswind.app
+12-24 22:57:14.344 I/WindowManager(  519): WIN DEATH: Window{d80c3dd u0 de.iswind.app/de.iswind.app.MainActivity}
+12-24 22:57:14.344 W/InputManager-JNI(  519): Input channel object 'd80c3dd de.iswind.app/de.iswind.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 22:57:14.680 E/gle.android.gms( 6700): Not starting debugger since process cannot load the jdwp agent.
+12-24 22:57:15.597 I/GmsDebugLogger( 6700): [73] 1801
+12-24 22:57:15.603 I/GmsDebugLogger( 6700): [30] [VisionOcrDynamite.integ:231602402100000],[VisionBarcode.optional:231818100800],[MapsCoreDynamite.integ:264320701100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800],[MlkitBarcodeUi.optional:231818100000]
+12-24 22:57:15.610 I/GmsDebugLogger( 6700): [83] 1 [maps_core, mlkit.barcode.ui, mlkit.ocr.common, tflite_dynamite, vision.ocr]
+12-24 22:57:15.780 I/GmsDebugLogger( 6700): [73] 1801
+12-24 22:57:15.781 I/GmsDebugLogger( 6700): [30] [MapsCoreDynamite.integ:264320701100800]
+12-24 22:57:15.783 I/GmsDebugLogger( 6700): [83] 1 [maps_core]
+12-24 22:57:15.838 I/GmsDebugLogger( 6700): [73] 1801
+12-24 22:57:15.839 I/GmsDebugLogger( 6700): [30] [VisionBarcode.optional:231818100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitBarcodeUi.optional:231818100000]
+12-24 22:57:15.843 I/GmsDebugLogger( 6700): [83] 1 [mlkit.barcode.ui]
+12-24 22:57:15.884 I/GmsDebugLogger( 6700): [73] 1801
+12-24 22:57:15.888 I/GmsDebugLogger( 6700): [30] [TfliteDynamiteDynamite.integ:264010405100800]
+12-24 22:57:15.899 I/GmsDebugLogger( 6700): [83] 1 [tflite_dynamite]
+12-24 22:57:15.965 I/GmsDebugLogger( 6700): [73] 1801
+12-24 22:57:15.966 I/GmsDebugLogger( 6700): [30] [MapsCoreDynamite.integ:264320701100800]
+12-24 22:57:15.969 I/GmsDebugLogger( 6700): [83] 1 [maps_core]
+12-24 22:57:16.003 I/GmsDebugLogger( 6700): [73] 1801
+12-24 22:57:16.005 I/GmsDebugLogger( 6700): [30] [VisionBarcode.optional:231818100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitBarcodeUi.optional:231818100000]
+12-24 22:57:16.010 I/GmsDebugLogger( 6700): [83] 1 [mlkit.barcode.ui]
+12-24 22:57:16.041 I/GmsDebugLogger( 6700): [73] 1801
+12-24 22:57:16.043 I/GmsDebugLogger( 6700): [30] [TfliteDynamiteDynamite.integ:264010405100800]
+12-24 22:57:16.052 I/GmsDebugLogger( 6700): [83] 1 [tflite_dynamite]
+12-24 22:57:16.105 I/GmsDebugLogger( 6700): [73] 1801
+12-24 22:57:16.130 I/GmsDebugLogger( 6700): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 22:57:16.171 I/GmsDebugLogger( 6700): [83] 1 [vision.ocr]
+12-24 22:57:16.224 I/GmsDebugLogger( 6700): [73] 1801
+12-24 22:57:16.228 I/GmsDebugLogger( 6700): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 22:57:16.234 I/GmsDebugLogger( 6700): [83] 1 [vision.ocr]
+12-24 22:57:16.710 I/GmsDebugLogger( 6700): [73] 1801
+12-24 22:57:16.713 I/GmsDebugLogger( 6700): [30] [TfliteDynamiteDynamite.integ:264010405100800]
+12-24 22:57:16.719 I/GmsDebugLogger( 6700): [83] 1 [tflite_dynamite]
+12-24 22:57:16.954 E/.android.gms.ui( 6924): Not starting debugger since process cannot load the jdwp agent.
+12-24 22:57:24.195 I/GmsDebugLogger( 6700): [73] 1801
+12-24 22:57:24.213 I/GmsDebugLogger( 6700): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 22:57:24.224 I/GmsDebugLogger( 6700): [83] 1 [vision.ocr]
+12-24 22:57:25.353 W/PhenotypeConfigurationU( 6666): Update for unknown DeviceConfig package com.google.android.gms.chimera_debug [CONTEXT service_id=204 ]
+12-24 22:57:25.353 W/PhenotypeConfigurationU( 6666): bwix: No package exists for config package: com.google.android.gms.chimera_debug
+12-24 22:58:00.009 I/ActivityManager(  519): Start proc 7088:de.iswind.app/u0a192 for broadcast {de.iswind.app/de.iswind.app.AlarmEmpfaenger}
+12-24 22:58:00.025 I/de.iswind.app( 7088): Late-enabling -Xcheck:jni
+12-24 22:58:00.035 I/de.iswind.app( 7088): Using CollectorTypeCC GC.
+12-24 22:58:00.036 W/de.iswind.app( 7088): Unexpected CPU variant for x86: x86_64.
+12-24 22:58:00.036 W/de.iswind.app( 7088): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 22:58:00.063 W/ziparchive( 7088): Unable to open '/data/app/~~riWqqc_GrFrXVfpMh8A58A==/de.iswind.app-nt6QN8XPuy9bhS4l-w5bTw==/base.dm': No such file or directory
+12-24 22:58:00.064 W/ziparchive( 7088): Unable to open '/data/app/~~riWqqc_GrFrXVfpMh8A58A==/de.iswind.app-nt6QN8XPuy9bhS4l-w5bTw==/base.dm': No such file or directory
+12-24 22:58:00.065 D/nativeloader( 7088): Configuring clns-6 for other apk /data/app/~~riWqqc_GrFrXVfpMh8A58A==/de.iswind.app-nt6QN8XPuy9bhS4l-w5bTw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~riWqqc_GrFrXVfpMh8A58A==/de.iswind.app-nt6QN8XPuy9bhS4l-w5bTw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.iswind.app
+12-24 22:58:00.084 V/GraphicsEnvironment( 7088): ANGLE GameManagerService for de.iswind.app: false
+12-24 22:58:00.084 V/GraphicsEnvironment( 7088): de.iswind.app is not listed in per-application setting
+12-24 22:58:00.093 I/ActivityManager(  519): Background started FGS: Allowed [callingPackage: de.iswind.app; callingUid: 10192; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=de.iswind.app/.PruefDienst (has extras) }; code:ALARM_MANAGER_WHILE_IDLE; tempAllowListReason:<c6eedab de.iswind.app.PRUEFEN/u0,reasonCode:ALARM_MANAGER_WHILE_IDLE,duration:10000,callingUid:10192>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-24 22:58:00.099 W/ActivityManager(  519): Foreground service started from background can not have location/camera/microphone access: service de.iswind.app/.PruefDienst
+12-24 22:58:00.105 I/WebViewFactory( 7088): Loading com.google.android.webview version 113.0.5672.136 (code 567263637)
+12-24 22:58:00.108 W/de.iswind.app( 7088): Entry not found
+12-24 22:58:00.109 D/nativeloader( 7088): Configuring clns-7 for other apk /data/app/~~T3xYkO0O6ObaU1WmkVu7bw==/com.google.android.trichromelibrary_567263637-YeKYYHFJDA9La4XcXegKvg==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~QIs2s5b5duVmPtfg4il6QQ==/com.google.android.webview-9ocwbmYyXV0bVtI_1sATFQ==/lib/x86_64:/data/app/~~QIs2s5b5duVmPtfg4il6QQ==/com.google.android.webview-9ocwbmYyXV0bVtI_1sATFQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~T3xYkO0O6ObaU1WmkVu7bw==/com.google.android.trichromelibrary_567263637-YeKYYHFJDA9La4XcXegKvg==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 22:58:00.111 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{354a756 com.android.cts.priv.ctsshim/10186} BLOCKED
+12-24 22:58:00.111 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{8eb302 com.google.android.youtube/10139} BLOCKED
+12-24 22:58:00.111 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{88ba3d7 com.android.internal.display.cutout.emulation.corner/10025} BLOCKED
+12-24 22:58:00.111 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{eaa74c4 com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+12-24 22:58:00.111 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{438561e com.google.android.googlequicksearchbox/10132} BLOCKED
+12-24 22:58:00.111 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{e0be2e2 com.google.android.onetimeinitializer/10126} BLOCKED
+12-24 22:58:00.111 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{6fca673 com.google.android.ext.shared/10101} BLOCKED
+12-24 22:58:00.111 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{43c1930 com.android.internal.systemui.navbar.gestural_wide_back/10007} BLOCKED
+12-24 22:58:00.111 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{86389a9 com.android.virtualmachine.res/10179} BLOCKED
+12-24 22:58:00.111 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{8094b2e com.google.android.federatedcompute/10188} BLOCKED
+12-24 22:58:00.111 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{47136cf com.android.managedprovisioning.auto_generated_rro_product__/10024} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{601985c com.android.carrierconfig.auto_generated_rro_vendor__/10078} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{e421765 com.android.systemui.emulation.pixel_3_xl/10034} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{262ec3a com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{6f470eb com.android.systemui.emulation.pixel_fold/10009} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{13dde48 com.android.simappdialog.auto_generated_rro_product__/10030} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{4c1c4e1 com.android.htmlviewer/10115} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{7839206 com.google.android.health.connect.backuprestore/10174} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{2730c7 com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{40c4a1d com.google.android.apps.messaging/10130} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{334ce1d com.google.android.soundpicker/10137} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{bb6c892 com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{dc1263 com.google.android.configupdater/10129} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{6e02e60 com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{9d52f19 com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{a74dbde com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{a7371bf com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{889d08c com.android.internal.emulation.pixel_3a/10053} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{880a3d5 com.android.internal.emulation.pixel_4a/10011} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{c6ed7ea com.android.internal.emulation.pixel_6a/10023} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{9f76adb com.android.internal.emulation.pixel_7a/10033} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{1496978 com.google.android.overlay.googlewebview/10049} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{534a851 com.google.android.hotspot2.osulogin/10177} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{25a88b6 com.android.simappdialog/10112} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{8f7d9b7 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{67a524 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{e4a788d com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{7830bac com.android.camera2/10146} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{265a53 com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{f0bef90 com.google.android.deskclock/10153} BLOCKED
+12-24 22:58:00.112 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{4731089 com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{73e9492 com.google.android.as/10125} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{b0decf9 com.google.android.gm/10140} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{7b248af com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{f6874bc com.android.systemui.emulation.pixel_3/10015} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{8732c45 com.android.systemui.emulation.pixel_4/10037} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{2e50f9a com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{164c0cb com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{2a620a8 com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{89f47c1 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{3f48b66 com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{87c9ea7 com.android.printspooler/10103} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{1909f54 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{a179efd com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{32df7f2 com.android.dreams.basic/10104} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{34a7e43 com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{4025cc0 com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{9c42df9 com.google.android.as.oss/10122} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{61fa13e com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{639b87b com.google.android.devicelockcontroller/10180} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{c4fae3c com.google.android.dialer/10128} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{31084ec com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{110b0b5 com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{af0934a com.android.internal.emulation.pixel_5/10012} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{a8b72bb com.android.internal.emulation.pixel_6/10038} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{1f703d8 com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{a68a331 com.android.internal.emulation.pixel_8/10039} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{92c9a16 com.google.android.captiveportallogin/10113} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{1f47f97 com.android.musicfx/10088} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{9c48584 com.google.android.apps.docs/10154} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{77dee9a com.google.android.apps.maps/10152} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{173416d com.google.android.modulemetadata/10147} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{35041a2 com.google.android.markup/10135} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{2777e33 com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{4b7f43e com.google.android.rkpdapp/10182} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{3d5db4a com.google.android.contacts/10155} BLOCKED
+12-24 22:58:00.113 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{514d5ee com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{721ca8f com.google.android.overlay.googleconfig/10055} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{eb5011c com.android.chrome/10150} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{1103125 com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{a7c62fa com.google.android.apps.customization.pixel/10143} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{47a80ab com.google.android.tag/10083} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{a9f1308 com.google.android.overlay.permissioncontroller/10003} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{db7baa1 com.google.android.partnersetup/10124} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{b9db4c6 com.google.android.apps.wallpaper.nexus/10144} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{65e7c87 com.google.android.apps.nexuslauncher/10169} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{79657b4 com.google.android.nearby.halfsheet/10191} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{2f45fdd com.android.theme.font.notoserifsource/10066} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{9305752 com.google.android.safetycenter.resources/10171} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{f9c5a23 com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{31b3b20 com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{95c1cd9 com.google.android.connectivity.resources/10190} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{5d8969e com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{750757f com.google.android.feedback/10162} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{48e94c com.google.android.printservice.recommendation/10110} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{2e8ad95 com.google.android.apps.photos/10141} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{921850a com.google.android.calendar/10145} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{8337eaa com.google.android.documentsui/10098} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{ea9b com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{6c14e38 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{d738e11 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{1a2db76 com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{4799577 com.google.mainline.telemetry/10151} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{45915e4 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{f1fa4d com.android.providers.partnerbookmarks/10100} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{5d93902 com.android.wallpaper.livepicker/10090} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{6681213 com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{d83ac50 com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{570ee49 com.google.mainline.adservices/10136} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{f25e34e com.android.imsserviceentitlement/10117} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{ab7bc6f com.google.android.healthconnect.controller/10173} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{87f3d7c com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{cd12605 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{b80e65a com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{fadb08b com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{f40b568 com.android.bookmarkprovider/10114} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{c431d81 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{e570e26 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-24 22:58:00.114 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{8c4ca67 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+12-24 22:58:00.115 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{41fc014 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-24 22:58:00.115 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{18310bd com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-24 22:58:00.115 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{315e6b2 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+12-24 22:58:00.115 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{5015797 com.google.android.settings.intelligence/10118} BLOCKED
+12-24 22:58:00.115 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{cb86099 com.google.android.projection.gearhead/10123} BLOCKED
+12-24 22:58:00.115 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{542c980 com.google.android.uwb.resources/10170} BLOCKED
+12-24 22:58:00.115 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{240506a com.android.cts.ctsshim/10187} BLOCKED
+12-24 22:58:00.115 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{fd4fbb9 com.google.android.wifi.resources/10175} BLOCKED
+12-24 22:58:00.115 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{c77bbfe com.google.android.wifi.dialog/10176} BLOCKED
+12-24 22:58:00.115 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{eb69f5f com.google.android.apps.wallpaper/10160} BLOCKED
+12-24 22:58:00.115 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{acafdac com.google.android.odad/10121} BLOCKED
+12-24 22:58:00.115 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{c09a75 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+12-24 22:58:00.115 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{c8f9a0a com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-24 22:58:00.115 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{7cfd27b com.google.android.apps.youtube.music/10156} BLOCKED
+12-24 22:58:00.115 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{bc04898 com.android.bluetoothmidiservice/10107} BLOCKED
+12-24 22:58:00.115 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{48d68f1 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+12-24 22:58:00.115 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{1954cd6 com.google.android.cellbroadcastreceiver/10181} BLOCKED
+12-24 22:58:00.116 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{d7f1b57 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-24 22:58:00.116 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{5bd5644 android.auto_generated_rro_product__/10069} BLOCKED
+12-24 22:58:00.116 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{e7ea32d com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-24 22:58:00.116 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{3716062 com.google.android.inputmethod.latin/10142} BLOCKED
+12-24 22:58:00.116 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{7015f3 android.auto_generated_rro_vendor__/10075} BLOCKED
+12-24 22:58:00.116 I/AppsFilter(  519): interaction: PackageSetting{cf9732e de.iswind.app/10192} -> PackageSetting{35b92b0 com.google.android.apps.restore/10120} BLOCKED
+12-24 22:58:00.117 D/nativeloader( 7088): Configuring clns-8 for other apk /data/app/~~QIs2s5b5duVmPtfg4il6QQ==/com.google.android.webview-9ocwbmYyXV0bVtI_1sATFQ==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~QIs2s5b5duVmPtfg4il6QQ==/com.google.android.webview-9ocwbmYyXV0bVtI_1sATFQ==/lib/x86_64:/data/app/~~QIs2s5b5duVmPtfg4il6QQ==/com.google.android.webview-9ocwbmYyXV0bVtI_1sATFQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~T3xYkO0O6ObaU1WmkVu7bw==/com.google.android.trichromelibrary_567263637-YeKYYHFJDA9La4XcXegKvg==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 22:58:00.139 W/de.iswind.app( 7088): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-24 22:58:00.139 W/de.iswind.app( 7088): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-24 22:58:00.139 W/de.iswind.app( 7088): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-24 22:58:00.139 W/de.iswind.app( 7088): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-24 22:58:00.139 W/de.iswind.app( 7088): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-24 22:58:00.148 I/cr_VariationsUtils( 7088): Failed reading seed file "/data/user/0/de.iswind.app/app_webview/variations_seed_new"
+12-24 22:58:00.170 E/ocessService0:0( 7113): Not starting debugger since process cannot load the jdwp agent.
+12-24 22:58:00.184 W/ProcessStats(  519): Tracking association SourceState{3a1fc5f de.iswind.app/10192 Fgs #11415} whose proc state 3 is better than process ProcessState{5d66c74 com.google.android.gms/10131 pkg=com.google.android.gms} proc state 14 (64 skipped)
+12-24 22:58:00.185 I/ActivityManager(  519): Start proc 7113:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {de.iswind.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 22:58:00.211 I/cr_WebViewApkApp( 7113): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 22:58:00.222 W/chromium( 7088): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-24 22:58:00.261 E/chromium( 7088): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/de.iswind.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-24 22:58:00.261 E/chromium( 7088): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-24 22:58:00.261 E/chromium( 7088): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/de.iswind.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-24 22:58:00.261 E/chromium( 7088): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-24 22:58:00.299 D/ActivityManager(  519): sync unfroze 3061 com.google.android.webview:webview_service for 6
+12-24 22:58:00.803 E/chromium( 7113): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 22:58:00.803 E/chromium( 7113): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 22:58:10.375 D/ActivityManager(  519): freezing 3061 com.google.android.webview:webview_service
+12-24 22:58:10.896 I/IsWind  ( 7088): Prüfung 22:58, Versuch 1: 1 Meldungen

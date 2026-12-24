@@ -1,206 +1,306 @@
-12-24 22:36:59.729 I/lowmemorykiller(  124): Using psi monitors for memory pressure detection
-12-24 22:36:59.730 I/lowmemorykiller(  124): Process polling is supported
-12-24 22:36:59.731 I/lowmemorykiller(  124): Process reaper initialized with 2 threads in the pool
-12-24 22:36:55.129 I/dyndbg  (    0): Ignore empty _ddebug table in a CONFIG_DYNAMIC_DEBUG_CORE build
-12-24 22:36:58.995 I/init    (    0): Setting property 'ro.build.fingerprint' to 'google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys'
-12-24 22:36:59.056 I/init    (    0): Parsing file /system/etc/init/atrace_userdebug.rc...
-12-24 22:36:59.063 I/init    (    0): Parsing file /system/etc/init/bootstat-debug.rc...
-12-24 22:36:59.096 I/init    (    0): Parsing file /system/etc/init/init-debug.rc...
-12-24 22:36:59.101 I/init    (    0): Parsing file /system/etc/init/llkd-debuggable.rc...
-12-24 22:36:59.105 I/init    (    0): Parsing file /system/etc/init/lmkd.rc...
-12-24 22:36:59.703 I/init    (    0): processing action (ro.product.debugfs_restrictions.enabled=true && early-init) from (/system/etc/init/init-debug.rc:10)
-12-24 22:36:59.886 I/init    (    0): starting service 'lmkd'...
-12-24 22:36:59.888 I/init    (    0): Created socket '/dev/socket/lmkd', mode 660, user 1000, group 1000
-12-24 22:36:59.959 I/init    (    0): processing action (ro.debuggable=1 && init) from (/system/etc/init/hw/init.rc:1283)
-12-24 22:37:00.171 I/init    (    0): processing action (post-fs) from (/system/etc/init/atrace_userdebug.rc:7)
-12-24 22:37:02.692 I/init    (    0): processing action (ro.debuggable=1 && post-fs-data) from (/system/etc/init/clean_scratch_files.rc:1)
-12-24 22:37:03.493 D/AndroidRuntime(  275): >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
-12-24 22:37:03.497 I/AndroidRuntime(  275): Using default boot image
-12-24 22:37:03.497 I/AndroidRuntime(  275): Leaving lock profiling enabled
-12-24 22:37:03.501 I/zygote64(  275): option[28]=--generate-mini-debug-info
-12-24 22:37:03.501 I/zygote64(  275): option[44]=--generate-mini-debug-info
-12-24 22:37:03.501 I/zygote64(  275): option[48]=-Xfingerprint:google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys
-12-24 22:37:04.087 I/init    (    0): service 'lmkd' requested start, but it is already running (flags: 36)
-12-24 22:37:04.160 I/init    (    0): Command 'setprop debug.stagefright.ccodec ${ro.boot.debug.stagefright.ccodec}' action=boot (/vendor/etc/init/hw/init.ranchu.rc:93) took 0ms and failed: property 'ro.boot.debug.stagefright.ccodec' doesn't exist while expanding '${ro.boot.debug.stagefright.ccodec}'
-12-24 22:37:04.299 I/init    (    0): processing action (ro.debuggable=1) from (/system/etc/init/hw/init.rc:1272)
-12-24 22:37:04.374 I/init    (    0): processing action (ro.boot.debug.sf.nobootanimation=1) from (/vendor/etc/init/hw/init.ranchu.rc:134)
-12-24 22:37:04.194 I/RenderEngine(  360): extensions: GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_alloc
-12-24 22:37:04.654 I/init    (    0): processing action (ro.debuggable=1) from (/system/etc/init/llkd-debuggable.rc:1)
-12-24 22:37:04.670 I/init    (    0): processing action (ro.debuggable=*) from (/system/etc/init/llkd.rc:2)
-12-24 22:37:04.677 I/init    (    0): processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
-12-24 22:37:04.685 I/init    (    0): processing action (debug.atrace.user_initiated= && persist.traced.enable=1) from (/system/etc/init/perfetto.rc:47)
-12-24 22:37:06.736 I/SystemConfig(  473): Reading permissions from /system/etc/permissions/android.software.webview.xml
-12-24 22:37:07.050 W/PackageSettings(  473): Missing permission state for package com.google.android.overlay.googlewebview on user 0
-12-24 22:37:07.230 I/PackageManager(  473): getCompressedFiles[/product/app/WebViewGoogle-Stub]: [/product/app/WebViewGoogle/WebViewGoogle.apk.gz]
-12-24 22:37:07.230 W/PackageManager(  473): Failed to scan /product/app/WebViewGoogle-Stub: Package com.google.android.webview at /product/app/WebViewGoogle-Stub ignored: updated version 541412337 better than this 541412337
-12-24 22:37:07.231 W/PackageManager(  473): Failed to parse /product/app/WebViewGoogle: Missing base APK in /product/app/WebViewGoogle
-12-24 22:37:07.335 W/PackageManager(  473): Relax SCAN_REQUIRE_KNOWN requirement for package com.google.android.webview
-12-24 22:37:07.423 I/ActivityManager(  473): Connection with lmkd established
-12-24 22:37:07.423 I/lowmemorykiller(  124): lmkd data connection established
-12-24 22:37:07.681 D/SystemServerTiming(  473): StartWebViewUpdateService
-12-24 22:37:07.681 I/SystemServiceManager(  473): Starting com.android.server.webkit.WebViewUpdateService
-12-24 22:37:07.682 V/SystemServerTiming(  473): StartWebViewUpdateService took to complete: 1ms
-12-24 22:37:07.792 D/SystemServerTiming(  473): OnBootPhase_200_com.android.server.webkit.WebViewUpdateService
-12-24 22:37:07.793 V/SystemServerTiming(  473): OnBootPhase_200_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:37:08.001 I/ContentCaptureHelper(  473): Setting logging level to DEBUG
-12-24 22:37:08.466 D/AutofillManagerService(  473): setLogLevelFromSettings(): level=2, debug=true, verbose=false
-12-24 22:37:08.483 D/SystemServerTiming(  473): OnBootPhase_480_com.android.server.webkit.WebViewUpdateService
-12-24 22:37:08.483 V/SystemServerTiming(  473): OnBootPhase_480_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:37:08.514 D/SystemServerTiming(  473): OnBootPhase_500_com.android.server.webkit.WebViewUpdateService
-12-24 22:37:08.514 V/SystemServerTiming(  473): OnBootPhase_500_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:37:08.569 E/SupplicantStaIfaceHalAidlImpl(  473): Can't call setDebugParams, ISupplicant is null
-12-24 22:37:08.671 D/SystemServerTiming(  473): OnBootPhase_520_com.android.server.webkit.WebViewUpdateService
-12-24 22:37:08.671 V/SystemServerTiming(  473): OnBootPhase_520_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:37:08.739 D/SystemServerTiming(  473): OnBootPhase_550_com.android.server.webkit.WebViewUpdateService
-12-24 22:37:08.739 V/SystemServerTiming(  473): OnBootPhase_550_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:37:08.889 D/SystemServerTimingAsync(  473): InitThreadPoolExec:WebViewFactoryPreparation
-12-24 22:37:08.889 D/SystemServerInitThreadPool(  473): Started executing WebViewFactoryPreparation
-12-24 22:37:08.889 I/SystemServer(  473): WebViewFactoryPreparation
-12-24 22:37:08.889 D/SystemServerTimingAsync(  473): WebViewFactoryPreparation
-12-24 22:37:08.890 E/AppOps  (  473): 	at android.webkit.WebViewLibraryLoader.createRelroFile(WebViewLibraryLoader.java:126)
-12-24 22:37:08.890 E/AppOps  (  473): 	at android.webkit.WebViewLibraryLoader.createRelros(WebViewLibraryLoader.java:170)
-12-24 22:37:08.890 E/AppOps  (  473): 	at android.webkit.WebViewLibraryLoader.prepareNativeLibraries(WebViewLibraryLoader.java:152)
-12-24 22:37:08.890 E/AppOps  (  473): 	at android.webkit.WebViewFactory.onWebViewProviderChanged(WebViewFactory.java:555)
-12-24 22:37:08.890 E/AppOps  (  473): 	at com.android.server.webkit.SystemImpl.onWebViewProviderChanged(SystemImpl.java:174)
-12-24 22:37:08.890 E/AppOps  (  473): 	at com.android.server.webkit.WebViewUpdateServiceImpl.onWebViewProviderChanged(WebViewUpdateServiceImpl.java:351)
-12-24 22:37:08.890 E/AppOps  (  473): 	at com.android.server.webkit.WebViewUpdateServiceImpl.prepareWebViewInSystemServer(WebViewUpdateServiceImpl.java:182)
-12-24 22:37:08.890 E/AppOps  (  473): 	at com.android.server.webkit.WebViewUpdateService.prepareWebViewInSystemServer(WebViewUpdateService.java:129)
-12-24 22:37:08.895 I/ActivityManager(  473): Start proc 679:WebViewLoader-x86_64/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for 
-12-24 22:37:08.900 V/SystemServerTimingAsync(  473): WebViewFactoryPreparation took to complete: 11ms
-12-24 22:37:08.900 D/SystemServerInitThreadPool(  473): Finished executing WebViewFactoryPreparation
-12-24 22:37:08.900 V/SystemServerTimingAsync(  473): InitThreadPoolExec:WebViewFactoryPreparation took to complete: 11ms
-12-24 22:37:08.914 I/WebViewLoader-x(  679): Using CollectorTypeCC GC.
-12-24 22:37:08.915 W/WebViewLoader-x(  679): Unexpected CPU variant for x86: x86_64.
-12-24 22:37:08.915 W/WebViewLoader-x(  679): Known variants: atom, sandybridge, silvermont, kabylake, default
-12-24 22:37:08.938 D/SystemServerTiming(  473): OnBootPhase_600_com.android.server.webkit.WebViewUpdateService
-12-24 22:37:08.938 V/SystemServerTiming(  473): OnBootPhase_600_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:37:08.946 V/WebViewLibraryLoader(  679): RelroFileCreator (64bit = true), package: com.google.android.webview library: libmonochrome_64.so
-12-24 22:37:08.948 W/WebViewLoader-x(  679): Entry not found
-12-24 22:37:08.963 D/nativeloader(  679): Configuring classloader-namespace for other apk /data/app/~~12AxFBCHsCRjvNYB6Gvwfw==/com.google.android.trichromelibrary_541412337-uSYzez2m5q9Pys01ba6_NQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/lib/x86_64:/data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~12AxFBCHsCRjvNYB6Gvwfw==/com.google.android.trichromelibrary_541412337-uSYzez2m5q9Pys01ba6_NQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-24 22:37:09.029 D/nativeloader(  679): Configuring classloader-namespace for other apk /data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/lib/x86_64:/data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~12AxFBCHsCRjvNYB6Gvwfw==/com.google.android.trichromelibrary_541412337-uSYzez2m5q9Pys01ba6_NQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-24 22:37:09.128 D/SystemServerTiming(  473): ssm.onStartUser-0_com.android.server.webkit.WebViewUpdateService
-12-24 22:37:09.128 V/SystemServerTiming(  473): ssm.onStartUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:37:09.156 V/StorageManagerService(  473): Package com.google.android.overlay.googlewebview does not have legacy storage
-12-24 22:37:09.158 V/StorageManagerService(  473): Package com.google.android.webview does not have legacy storage
-12-24 22:37:09.211 V/StorageManagerService(  473): Package de.iswind.app does not have legacy storage
-12-24 22:37:09.288 D/Zygote  (  275): mbuffer starts with 14, nice name is webview_zygote, mEnd = 394, mNext = 165, mLinesLeft = 6, mFd = 6
-12-24 22:37:09.313 I/webview_zygote(  747): Using CollectorTypeCC GC.
-12-24 22:37:09.314 I/WebViewZygoteInit(  747): Starting WebViewZygoteInit
-12-24 22:37:09.327 I/WebViewLoader-x(  679): System.exit called, status: 0
-12-24 22:37:09.327 I/AndroidRuntime(  679): VM exiting with result code 0, cleanup skipped.
-12-24 22:37:09.361 I/WebViewZygoteInit(  747): Beginning application preload for com.google.android.webview
-12-24 22:37:09.374 W/webview_zygote(  747): Entry not found
-12-24 22:37:09.375 D/nativeloader(  747): Configuring classloader-namespace for other apk /data/app/~~12AxFBCHsCRjvNYB6Gvwfw==/com.google.android.trichromelibrary_541412337-uSYzez2m5q9Pys01ba6_NQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/lib/x86_64:/data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~12AxFBCHsCRjvNYB6Gvwfw==/com.google.android.trichromelibrary_541412337-uSYzez2m5q9Pys01ba6_NQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-24 22:37:09.387 D/nativeloader(  747): Configuring classloader-namespace for other apk /data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/lib/x86_64:/data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~12AxFBCHsCRjvNYB6Gvwfw==/com.google.android.trichromelibrary_541412337-uSYzez2m5q9Pys01ba6_NQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-24 22:37:09.447 I/WebViewZygoteInit(  747): Application preload done
-12-24 22:37:09.515 I/ActivityManager(  473): Process WebViewLoader-x86_64 (pid 679) has died: psvc PER 
-12-24 22:37:10.331 I/bt      (  718): bt_common::init_flags: Flags loaded: always_send_services_if_gatt_disc_done=trueasynchronously_start_l2cap_coc=truebtaa_hci=truebta_dm_clear_conn_id_on_client_close=truebtm_dm_flush_discovery_queue_on_search_cancel=falseclear_hidd_interrupt_cid_on_disconnect=truedelay_hidh_cleanup_until_hidh_ready_start=truefinite_att_timeout=truegatt_robust_caching_client=truegatt_robust_caching_server=falsegd_core=falsegd_l2cap=falsegd_link_policy=falsegd_rust=falsegd_security=falsehci_adapter=0irk_rotation=falseleaudio_targeted_announcement_reconnection_mode=falselogging_debug_enabled_for_all=falsepass_phy_update_callback=truequeue_l2cap_coc_while_encrypting=truesdp_serialization=truesdp_skip_rnr_if_known=truetrigger_advertising_callbacks_on_first_resume_after_pause=truelogging_debug_explicit_tag_settings={}
-12-24 22:37:10.519 D/NavigationModeController(  659):     /product/overlay/GoogleWebViewOverlay.apk
-12-24 22:37:10.744 D/AdapterProperties(  718): BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 16 mNumOfOffloadedScanFilterSupported = 16 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 262 mTotNumOfTrackableAdv = 16 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0 mIsLePeriodicAdvertisingSyncTransferSenderSupported = true mIsLeConnectedIsochronousStreamCentralSupported = false mIsLeIsochronousBroadcasterSupported = true mIsLePeriodicAdvertisingSyncTransferRecipientSupported = true
-12-24 22:37:11.011 D/TelephonyDebugService(  794): TelephonyDebugService()
-12-24 22:37:11.627 D/NetworkSecurityConfig( 1042): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:11.628 D/NetworkSecurityConfig( 1042): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:14.850 V/SystemUIBootTiming(  659): StartServices com.android.systemui.flags.FeatureFlagsDebugStartable took to complete: 1ms
-12-24 22:37:14.944 D/FsiDebug(  659): FsiChromeRepo start listening for FSI notifications
-12-24 22:37:14.945 D/FsiDebug(  659): FsiChromeView init
-12-24 22:37:14.947 D/FsiDebug(  659): FsiChromeView onFinishInflate
-12-24 22:37:14.947 D/FsiDebug(  659): FsiChromeViewBinder start 
-12-24 22:37:14.947 D/FsiDebug(  659): FsiChromeViewBinder start launch 
-12-24 22:37:14.947 D/FsiDebug(  659): FsiChromeViewBinder updateForViewModel viewModel is null, removing from window manager
-12-24 22:37:14.947 D/FsiDebug(  659): FsiChromeViewModelFactory start
-12-24 22:37:15.267 D/DebugModeFilterProvider(  659): Registered notif-filter command
-12-24 22:37:15.386 D/ActivityManagerTiming(  473): OnBootPhase_1000_com.android.server.webkit.WebViewUpdateService
-12-24 22:37:15.386 V/ActivityManagerTiming(  473): OnBootPhase_1000_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:37:15.397 W/AdbDebuggingManager(  473): Ignoring tag 'keyStore'. Not recognized.
-12-24 22:37:15.726 I/init    (    0): processing action (persist.dbg.keep_debugfs_mounted= && ro.product.debugfs_restrictions.enabled=true && sys.boot_completed=1) from (/system/etc/init/init-debug.rc:15)
-12-24 22:37:15.739 I/init    (    0): processing action (lmkd.reinit=0 && sys.boot_completed=1) from (/system/etc/init/lmkd.rc:14)
-12-24 22:37:15.789 E/selinux (    0): SELinux: Could not get canonical path for /sys/kernel/debug/tracing/instances/wifi restorecon: No such file or directory.
-12-24 22:37:15.601 D/SystemServerTimingAsync(  473): ssm.onUnlockingUser-0_com.android.server.webkit.WebViewUpdateService
-12-24 22:37:15.601 V/SystemServerTimingAsync(  473): ssm.onUnlockingUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:37:15.728 V/ContentProviderHelper(  473): Installing ContentProviderInfo{name=com.google.android.gms.findmydevice className=com.google.android.gms.findmydevice.spot.localstorage.DebugStateProvider}
-12-24 22:37:15.731 V/ContentProviderHelper(  473): Installing ContentProviderInfo{name=com.android.contacts.dumpfile className=com.android.providers.contacts.debug.DumpFileProvider}
-12-24 22:37:15.947 I/init    (    0): processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
-12-24 22:37:15.953 I/init    (    0): starting service 'exec 23 (/system/bin/lmkd --reinit)'...
-12-24 22:37:15.779 D/SystemServerTimingAsync(  473): ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService
-12-24 22:37:15.779 V/SystemServerTimingAsync(  473): ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:37:16.023 I/init    (    0): Command 'exec_background /system/bin/lmkd --reinit' action=lmkd.reinit=1 (/system/etc/init/lmkd.rc:11) took 70ms and succeeded
-12-24 22:37:15.835 I/lowmemorykiller(  124): lmkd data connection established
-12-24 22:37:15.984 I/lowmemorykiller(  124): Using psi monitors for memory pressure detection
-12-24 22:37:15.984 I/lowmemorykiller(  124): Properties reinitilized
-12-24 22:37:15.984 I/lowmemorykiller( 1406): lmkd updated properties successfully
-12-24 22:37:15.984 I/lowmemorykiller(  124): lmkd data connection dropped
-12-24 22:37:15.984 I/lowmemorykiller(  124): closing lmkd data connection
-12-24 22:37:16.185 I/init    (    0): Service 'exec 23 (/system/bin/lmkd --reinit)' (pid 1406) exited with status 0 oneshot service took 0.211000 seconds in background
-12-24 22:37:16.189 I/init    (    0): Sending signal 9 to service 'exec 23 (/system/bin/lmkd --reinit)' (pid 1406) process group...
-12-24 22:37:16.409 D/NetworkSecurityConfig( 1358): Using Network Security Config from resource network_security_config_aiai_mpm_sysimg_pixel6_sdk33 debugBuild: false
-12-24 22:37:16.411 D/NetworkSecurityConfig( 1477): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:16.411 D/NetworkSecurityConfig( 1477): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:16.415 D/NetworkSecurityConfig( 1358): Using Network Security Config from resource network_security_config_aiai_mpm_sysimg_pixel6_sdk33 debugBuild: false
-12-24 22:37:16.663 D/NetworkSecurityConfig( 1544): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:16.664 D/NetworkSecurityConfig( 1544): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:16.697 D/NetworkSecurityConfig( 1359): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:16.698 D/NetworkSecurityConfig( 1359): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:16.965 W/AdbDebuggingManager(  473): Read failed with count -1
-12-24 22:37:16.988 E/AdbDebuggingManager(  473): Caught an exception opening the socket: java.io.IOException: Connection refused
-12-24 22:37:17.559 D/NetworkSecurityConfig( 1563): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:17.580 D/NetworkSecurityConfig( 1563): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:17.708 I/AiAi    ( 1358): AiAi onCreate: process=com.google.android.as, isDebug=false
-12-24 22:37:17.940 D/NetworkSecurityConfig( 1562): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:17.944 D/NetworkSecurityConfig( 1562): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:20.169 W/LastMileLogger(  473): Failed to open free_buffer pseudo-file: /sys/kernel/debug/tracing/instances/wifi/free_buffer: open failed: ENOENT (No such file or directory)
-12-24 22:37:20.623 D/AugmentedAutofillService( 1358): handleOnConnected(): debug=true, verbose=false
-12-24 22:37:21.330 I/Launcher.IconCache( 1214): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{de.iswind.app/de.iswind.app.MainActivity}
-12-24 22:37:21.566 D/NetworkSecurityConfig( 1910): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:21.568 D/NetworkSecurityConfig( 1910): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:21.654 D/SystemServerTimingAsync(  473): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService
-12-24 22:37:21.654 V/SystemServerTimingAsync(  473): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:37:21.747 I/FA      ( 1562): To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
-12-24 22:37:21.747 I/FA      ( 1562): To enable faster debug mode event logging run:
-12-24 22:37:21.747 I/FA      ( 1562):   adb shell setprop debug.firebase.analytics.app com.google.android.apps.youtube.music
-12-24 22:37:23.385 I/ActivityManager(  473): Start proc 2244:com.android.chrome/u0a125 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
-12-24 22:37:24.601 I/AiAiAdaptiveAudio( 1358): AdaptiveAudio config updated, new config=AdaptiveAudioConfig{shouldEnableAdaptiveAudio=false, shouldBypassQprCheck=false, shouldLimitCalibration=true, shouldShowDebugNotification=false, userSettingDefaultValue=false, crashOnError=true, shouldShowPromoNotification=false, useSilenceDetectorStateBugFix=false}
-12-24 22:37:25.193 D/NetworkSecurityConfig( 2244): Using Network Security Config from resource 0_resource_name_obfuscated debugBuild: false
-12-24 22:37:25.194 D/NetworkSecurityConfig( 2244): Using Network Security Config from resource 0_resource_name_obfuscated debugBuild: false
-12-24 22:37:26.386 W/LastMileLogger(  473): Failed to stop event tracing: /sys/kernel/debug/tracing/instances/wifi/tracing_on: open failed: ENOENT (No such file or directory)
-12-24 22:37:27.906 W/.android.chrome( 2244): Long monitor contention with owner CrAsyncTask #1 (2402) at boolean JB0.g(java.lang.String)(chromium-TrichromeChromeGoogle6432.aab-stable-541412337:62) waiters=0 in boolean JB0.g(java.lang.String) for 720ms
-12-24 22:37:28.201 I/FA      ( 1563): To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
-12-24 22:37:28.202 I/FA      ( 1563): To enable faster debug mode event logging run:
-12-24 22:37:28.202 I/FA      ( 1563):   adb shell setprop debug.firebase.analytics.app com.google.android.youtube
-12-24 22:37:30.395 D/NavigationModeController(  659):     /product/overlay/GoogleWebViewOverlay.apk
-12-24 22:37:30.399 I/ContentCaptureHelper( 1214): Setting logging level to DEBUG
-12-24 22:37:30.941 D/NavigationModeController(  659):     /product/overlay/GoogleWebViewOverlay.apk
-12-24 22:37:31.158 I/ContentCaptureHelper( 1544): Setting logging level to DEBUG
-12-24 22:37:31.281 W/BroadcastQueue(  473): Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.android.chrome/org.chromium.chrome.browser.sharing.click_to_call.ClickToCallMessageHandler$PhoneUnlockedReceiver
-12-24 22:37:32.144 I/AppsFilter(  473): interaction: PackageSetting{b504cd6 de.iswind.app/10174} -> PackageSetting{c1e1b57 com.google.android.gm/10144} BLOCKED
-12-24 22:37:32.144 I/AppsFilter(  473): interaction: PackageSetting{b504cd6 de.iswind.app/10174} -> PackageSetting{1705644 com.google.android.contacts/10121} BLOCKED
-12-24 22:37:33.615 I/webview_zygote(  747): Background concurrent copying GC freed 749(115KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 1798KB/3597KB, paused 50us,14us total 107.608ms
-12-24 22:37:34.211 I/WebViewFactory( 1544): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
-12-24 22:37:34.221 D/nativeloader( 1544): Configuring classloader-namespace for other apk /data/app/~~12AxFBCHsCRjvNYB6Gvwfw==/com.google.android.trichromelibrary_541412337-uSYzez2m5q9Pys01ba6_NQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/lib/x86_64:/data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~12AxFBCHsCRjvNYB6Gvwfw==/com.google.android.trichromelibrary_541412337-uSYzez2m5q9Pys01ba6_NQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-24 22:37:34.224 D/nativeloader( 1544): Configuring classloader-namespace for other apk /data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/lib/x86_64:/data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~12AxFBCHsCRjvNYB6Gvwfw==/com.google.android.trichromelibrary_541412337-uSYzez2m5q9Pys01ba6_NQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-24 22:37:34.257 I/GmsDebugLogger( 1477): [73] 1801
-12-24 22:37:34.264 I/GmsDebugLogger( 1477): [30] [TfliteDynamiteDynamite.integ:264010405100800]
-12-24 22:37:34.294 I/GmsDebugLogger( 1477): [83] 1 [tflite_dynamite]
-12-24 22:37:34.370 I/cr_VariationsUtils( 1544): Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed_new"
-12-24 22:37:34.373 I/cr_VariationsUtils( 1544): Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed"
-12-24 22:37:35.892 D/NetworkSecurityConfig( 3174): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:35.892 D/NetworkSecurityConfig( 3174): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:38.545 D/NetworkSecurityConfig( 3385): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:38.546 D/NetworkSecurityConfig( 3385): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:39.823 I/cr_CronetUrlRequestContext( 1731): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@f9f5fdf
-12-24 22:37:43.119 I/ActivityManager(  473): Start proc 3814:de.iswind.app/u0a174 for broadcast {de.iswind.app/de.iswind.app.AlarmEmpfaenger}
-12-24 22:37:43.142 I/de.iswind.app( 3814): Late-enabling -Xcheck:jni
-12-24 22:37:43.412 I/de.iswind.app( 3814): Using CollectorTypeCC GC.
-12-24 22:37:43.413 W/de.iswind.app( 3814): Unexpected CPU variant for x86: x86_64.
-12-24 22:37:43.413 W/de.iswind.app( 3814): Known variants: atom, sandybridge, silvermont, kabylake, default
-12-24 22:37:43.516 W/ziparchive( 3814): Unable to open '/data/app/~~_q3bmhIs29nbAdXba4_I3A==/de.iswind.app-yNEgk_o4mVOpgILlQwv3Bg==/base.dm': No such file or directory
-12-24 22:37:43.516 W/ziparchive( 3814): Unable to open '/data/app/~~_q3bmhIs29nbAdXba4_I3A==/de.iswind.app-yNEgk_o4mVOpgILlQwv3Bg==/base.dm': No such file or directory
-12-24 22:37:43.520 D/nativeloader( 3814): Configuring classloader-namespace for other apk /data/app/~~_q3bmhIs29nbAdXba4_I3A==/de.iswind.app-yNEgk_o4mVOpgILlQwv3Bg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~_q3bmhIs29nbAdXba4_I3A==/de.iswind.app-yNEgk_o4mVOpgILlQwv3Bg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.iswind.app
-12-24 22:37:43.545 V/GraphicsEnvironment( 3814): ANGLE Developer option for 'de.iswind.app' set to: 'default'
-12-24 22:37:43.546 V/GraphicsEnvironment( 3814): ANGLE GameManagerService for de.iswind.app: false
-12-24 22:37:43.605 D/PrefCtrlListHelper(  795): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
-12-24 22:37:43.805 D/PrefCtrlListHelper(  795): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
-12-24 22:37:43.830 V/SettingsSearchProvider(  795): com.android.settings.development.WirelessDebuggingFragment$2@39ba9a8 tried to add an empty non-indexable key
-12-24 22:37:44.929 D/NetworkSecurityConfig( 3890): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:44.930 D/NetworkSecurityConfig( 3890): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:37:46.041 I/AppsFilter(  473): interaction: PackageSetting{b504cd6 de.iswind.app/10174} -> PackageSetting{5b00795 com.google.android.apps.docs/10122} BLOCKED
-12-24 22:37:46.596 W/IndexDataConverter( 3727): Skipping index for null-key item IndexData.Builder {title: Wireless debugging,package: com.android.settings}
+12-24 23:00:46.916 I/dyndbg  (    0): Ignore empty _ddebug table in a CONFIG_DYNAMIC_DEBUG_CORE build
+12-24 23:00:50.537 I/init    (    0): Setting property 'ro.build.fingerprint' to 'google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys'
+12-24 23:00:50.592 I/init    (    0): Parsing file /system/etc/init/atrace_userdebug.rc...
+12-24 23:00:50.599 I/init    (    0): Parsing file /system/etc/init/bootstat-debug.rc...
+12-24 23:00:50.630 I/init    (    0): Parsing file /system/etc/init/init-debug.rc...
+12-24 23:00:50.635 I/init    (    0): Parsing file /system/etc/init/llkd-debuggable.rc...
+12-24 23:00:50.638 I/init    (    0): Parsing file /system/etc/init/lmkd.rc...
+12-24 23:00:51.158 I/init    (    0): processing action (ro.product.debugfs_restrictions.enabled=true && early-init) from (/system/etc/init/init-debug.rc:10)
+12-24 23:00:51.332 I/init    (    0): starting service 'lmkd'...
+12-24 23:00:51.335 I/init    (    0): Created socket '/dev/socket/lmkd', mode 660, user 1000, group 1000
+12-24 23:00:51.385 I/init    (    0): processing action (ro.debuggable=1 && init) from (/system/etc/init/hw/init.rc:1283)
+12-24 23:00:51.566 I/init    (    0): processing action (post-fs) from (/system/etc/init/atrace_userdebug.rc:7)
+12-24 23:00:53.886 I/init    (    0): processing action (ro.debuggable=1 && post-fs-data) from (/system/etc/init/clean_scratch_files.rc:1)
+12-24 23:00:54.640 I/init    (    0): service 'lmkd' requested start, but it is already running (flags: 36)
+12-24 23:00:54.740 I/init    (    0): Command 'setprop debug.stagefright.ccodec ${ro.boot.debug.stagefright.ccodec}' action=boot (/vendor/etc/init/hw/init.ranchu.rc:93) took 0ms and failed: property 'ro.boot.debug.stagefright.ccodec' doesn't exist while expanding '${ro.boot.debug.stagefright.ccodec}'
+12-24 23:00:54.860 I/RenderEngine(  334): extensions: GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_alloc
+12-24 23:00:55.244 I/init    (    0): processing action (ro.debuggable=1) from (/system/etc/init/hw/init.rc:1272)
+12-24 23:00:55.383 I/init    (    0): processing action (ro.boot.debug.sf.nobootanimation=1) from (/vendor/etc/init/hw/init.ranchu.rc:134)
+12-24 23:00:55.588 I/init    (    0): processing action (ro.debuggable=1) from (/system/etc/init/llkd-debuggable.rc:1)
+12-24 23:00:55.599 I/init    (    0): processing action (ro.debuggable=*) from (/system/etc/init/llkd.rc:2)
+12-24 23:00:55.618 I/init    (    0): processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
+12-24 23:00:55.623 I/init    (    0): processing action (debug.atrace.user_initiated= && persist.traced.enable=1) from (/system/etc/init/perfetto.rc:47)
+12-24 23:00:57.508 I/SystemConfig(  478): Reading permissions from /system/etc/permissions/android.software.webview.xml
+12-24 23:00:58.376 W/PackageSettings(  478): Missing permission state for package com.google.android.overlay.googlewebview on user 0
+12-24 23:00:58.567 I/PackageManager(  478): getCompressedFiles[/product/app/WebViewGoogle-Stub]: [/product/app/WebViewGoogle/WebViewGoogle.apk.gz]
+12-24 23:00:58.568 W/PackageManager(  478): Failed to scan /product/app/WebViewGoogle-Stub: Package com.google.android.webview at /product/app/WebViewGoogle-Stub ignored: updated version 541412337 better than this 541412337
+12-24 23:00:58.570 W/PackageManager(  478): Failed to parse /product/app/WebViewGoogle: Missing base APK in /product/app/WebViewGoogle
+12-24 23:00:58.654 W/PackageManager(  478): Relax SCAN_REQUIRE_KNOWN requirement for package com.google.android.webview
+12-24 23:00:58.707 I/lowmemorykiller(  123): lmkd data connection established
+12-24 23:00:58.707 I/ActivityManager(  478): Connection with lmkd established
+12-24 23:00:58.892 D/SystemServerTiming(  478): StartWebViewUpdateService
+12-24 23:00:58.892 I/SystemServiceManager(  478): Starting com.android.server.webkit.WebViewUpdateService
+12-24 23:00:58.892 V/SystemServerTiming(  478): StartWebViewUpdateService took to complete: 0ms
+12-24 23:00:58.960 D/SystemServerTiming(  478): OnBootPhase_200_com.android.server.webkit.WebViewUpdateService
+12-24 23:00:58.960 V/SystemServerTiming(  478): OnBootPhase_200_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 23:00:59.107 I/ContentCaptureHelper(  478): Setting logging level to DEBUG
+12-24 23:00:59.502 D/AutofillManagerService(  478): setLogLevelFromSettings(): level=2, debug=true, verbose=false
+12-24 23:00:59.509 D/SystemServerTiming(  478): OnBootPhase_480_com.android.server.webkit.WebViewUpdateService
+12-24 23:00:59.509 V/SystemServerTiming(  478): OnBootPhase_480_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 23:00:59.525 D/SystemServerTiming(  478): OnBootPhase_500_com.android.server.webkit.WebViewUpdateService
+12-24 23:00:59.525 V/SystemServerTiming(  478): OnBootPhase_500_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 23:00:59.562 E/SupplicantStaIfaceHalAidlImpl(  478): Can't call setDebugParams, ISupplicant is null
+12-24 23:00:59.644 D/SystemServerTiming(  478): OnBootPhase_520_com.android.server.webkit.WebViewUpdateService
+12-24 23:00:59.644 V/SystemServerTiming(  478): OnBootPhase_520_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 23:00:59.703 D/SystemServerTiming(  478): OnBootPhase_550_com.android.server.webkit.WebViewUpdateService
+12-24 23:00:59.703 V/SystemServerTiming(  478): OnBootPhase_550_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 23:00:59.805 D/SystemServerTimingAsync(  478): InitThreadPoolExec:WebViewFactoryPreparation
+12-24 23:00:59.805 D/SystemServerInitThreadPool(  478): Started executing WebViewFactoryPreparation
+12-24 23:00:59.805 I/SystemServer(  478): WebViewFactoryPreparation
+12-24 23:00:59.805 D/SystemServerTimingAsync(  478): WebViewFactoryPreparation
+12-24 23:00:59.806 E/AppOps  (  478): 	at android.webkit.WebViewLibraryLoader.createRelroFile(WebViewLibraryLoader.java:126)
+12-24 23:00:59.806 E/AppOps  (  478): 	at android.webkit.WebViewLibraryLoader.createRelros(WebViewLibraryLoader.java:170)
+12-24 23:00:59.806 E/AppOps  (  478): 	at android.webkit.WebViewLibraryLoader.prepareNativeLibraries(WebViewLibraryLoader.java:152)
+12-24 23:00:59.806 E/AppOps  (  478): 	at android.webkit.WebViewFactory.onWebViewProviderChanged(WebViewFactory.java:555)
+12-24 23:00:59.806 E/AppOps  (  478): 	at com.android.server.webkit.SystemImpl.onWebViewProviderChanged(SystemImpl.java:174)
+12-24 23:00:59.806 E/AppOps  (  478): 	at com.android.server.webkit.WebViewUpdateServiceImpl.onWebViewProviderChanged(WebViewUpdateServiceImpl.java:351)
+12-24 23:00:59.806 E/AppOps  (  478): 	at com.android.server.webkit.WebViewUpdateServiceImpl.prepareWebViewInSystemServer(WebViewUpdateServiceImpl.java:182)
+12-24 23:00:59.806 E/AppOps  (  478): 	at com.android.server.webkit.WebViewUpdateService.prepareWebViewInSystemServer(WebViewUpdateService.java:129)
+12-24 23:00:59.807 V/SystemServerTimingAsync(  478): WebViewFactoryPreparation took to complete: 2ms
+12-24 23:00:59.813 D/SystemServerInitThreadPool(  478): Finished executing WebViewFactoryPreparation
+12-24 23:00:59.813 V/SystemServerTimingAsync(  478): InitThreadPoolExec:WebViewFactoryPreparation took to complete: 8ms
+12-24 23:00:59.813 I/ActivityManager(  478): Start proc 707:WebViewLoader-x86_64/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for 
+12-24 23:00:59.828 I/WebViewLoader-x(  707): Using CollectorTypeCC GC.
+12-24 23:00:59.829 W/WebViewLoader-x(  707): Unexpected CPU variant for x86: x86_64.
+12-24 23:00:59.829 W/WebViewLoader-x(  707): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-24 23:00:59.843 D/SystemServerTiming(  478): OnBootPhase_600_com.android.server.webkit.WebViewUpdateService
+12-24 23:00:59.843 V/SystemServerTiming(  478): OnBootPhase_600_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 23:00:59.855 V/WebViewLibraryLoader(  707): RelroFileCreator (64bit = true), package: com.google.android.webview library: libmonochrome_64.so
+12-24 23:00:59.859 W/WebViewLoader-x(  707): Entry not found
+12-24 23:00:59.860 D/nativeloader(  707): Configuring classloader-namespace for other apk /data/app/~~b3Co9niAR9PNMODo_NeZgA==/com.google.android.trichromelibrary_541412337-VHVYseFk_T1O7PqokoEebA==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/lib/x86_64:/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~b3Co9niAR9PNMODo_NeZgA==/com.google.android.trichromelibrary_541412337-VHVYseFk_T1O7PqokoEebA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 23:00:59.867 D/nativeloader(  707): Configuring classloader-namespace for other apk /data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/lib/x86_64:/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~b3Co9niAR9PNMODo_NeZgA==/com.google.android.trichromelibrary_541412337-VHVYseFk_T1O7PqokoEebA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 23:00:59.977 D/SystemServerTiming(  478): ssm.onStartUser-0_com.android.server.webkit.WebViewUpdateService
+12-24 23:00:59.977 V/SystemServerTiming(  478): ssm.onStartUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 23:00:59.986 D/Zygote  (  278): mbuffer starts with 14, nice name is webview_zygote, mEnd = 394, mNext = 165, mLinesLeft = 6, mFd = 6
+12-24 23:01:00.015 V/StorageManagerService(  478): Package com.google.android.overlay.googlewebview does not have legacy storage
+12-24 23:01:00.018 I/webview_zygote(  748): Using CollectorTypeCC GC.
+12-24 23:01:00.018 I/WebViewZygoteInit(  748): Starting WebViewZygoteInit
+12-24 23:01:00.019 I/WebViewLoader-x(  707): System.exit called, status: 0
+12-24 23:01:00.019 I/AndroidRuntime(  707): VM exiting with result code 0, cleanup skipped.
+12-24 23:01:00.020 V/StorageManagerService(  478): Package com.google.android.webview does not have legacy storage
+12-24 23:01:00.022 V/StorageManagerService(  478): Package de.iswind.app does not have legacy storage
+12-24 23:01:00.063 I/WebViewZygoteInit(  748): Beginning application preload for com.google.android.webview
+12-24 23:01:00.064 W/webview_zygote(  748): Entry not found
+12-24 23:01:00.064 D/nativeloader(  748): Configuring classloader-namespace for other apk /data/app/~~b3Co9niAR9PNMODo_NeZgA==/com.google.android.trichromelibrary_541412337-VHVYseFk_T1O7PqokoEebA==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/lib/x86_64:/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~b3Co9niAR9PNMODo_NeZgA==/com.google.android.trichromelibrary_541412337-VHVYseFk_T1O7PqokoEebA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 23:01:00.065 D/nativeloader(  748): Configuring classloader-namespace for other apk /data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/lib/x86_64:/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~b3Co9niAR9PNMODo_NeZgA==/com.google.android.trichromelibrary_541412337-VHVYseFk_T1O7PqokoEebA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 23:01:00.091 I/WebViewZygoteInit(  748): Application preload done
+12-24 23:01:00.194 I/ActivityManager(  478): Process WebViewLoader-x86_64 (pid 707) has died: psvc PER 
+12-24 23:01:00.644 I/bt      (  740): bt_common::init_flags: Flags loaded: always_send_services_if_gatt_disc_done=trueasynchronously_start_l2cap_coc=truebtaa_hci=truebta_dm_clear_conn_id_on_client_close=truebtm_dm_flush_discovery_queue_on_search_cancel=falseclear_hidd_interrupt_cid_on_disconnect=truedelay_hidh_cleanup_until_hidh_ready_start=truefinite_att_timeout=truegatt_robust_caching_client=truegatt_robust_caching_server=falsegd_core=falsegd_l2cap=falsegd_link_policy=falsegd_rust=falsegd_security=falsehci_adapter=0irk_rotation=falseleaudio_targeted_announcement_reconnection_mode=falselogging_debug_enabled_for_all=falsepass_phy_update_callback=truequeue_l2cap_coc_while_encrypting=truesdp_serialization=truesdp_skip_rnr_if_known=truetrigger_advertising_callbacks_on_first_resume_after_pause=truelogging_debug_explicit_tag_settings={}
+12-24 23:01:00.907 D/NavigationModeController(  684):     /product/overlay/GoogleWebViewOverlay.apk
+12-24 23:01:00.969 D/AdapterProperties(  740): BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 16 mNumOfOffloadedScanFilterSupported = 16 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 262 mTotNumOfTrackableAdv = 16 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0 mIsLePeriodicAdvertisingSyncTransferSenderSupported = true mIsLeConnectedIsochronousStreamCentralSupported = false mIsLeIsochronousBroadcasterSupported = true mIsLePeriodicAdvertisingSyncTransferRecipientSupported = true
+12-24 23:01:01.464 D/TelephonyDebugService(  812): TelephonyDebugService()
+12-24 23:01:01.832 D/NetworkSecurityConfig( 1048): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:01.833 D/NetworkSecurityConfig( 1048): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:04.444 V/SystemUIBootTiming(  684): StartServices com.android.systemui.flags.FeatureFlagsDebugStartable took to complete: 8ms
+12-24 23:01:04.719 D/FsiDebug(  684): FsiChromeRepo start listening for FSI notifications
+12-24 23:01:04.720 D/FsiDebug(  684): FsiChromeView init
+12-24 23:01:04.721 D/FsiDebug(  684): FsiChromeView onFinishInflate
+12-24 23:01:04.721 D/FsiDebug(  684): FsiChromeViewBinder start 
+12-24 23:01:04.722 D/FsiDebug(  684): FsiChromeViewBinder start launch 
+12-24 23:01:04.722 D/FsiDebug(  684): FsiChromeViewBinder updateForViewModel viewModel is null, removing from window manager
+12-24 23:01:04.722 D/FsiDebug(  684): FsiChromeViewModelFactory start
+12-24 23:01:05.371 D/DebugModeFilterProvider(  684): Registered notif-filter command
+12-24 23:01:07.760 D/NavigationModeController(  684):     /product/overlay/GoogleWebViewOverlay.apk
+12-24 23:01:08.082 D/NavigationModeController(  684):     /product/overlay/GoogleWebViewOverlay.apk
+12-24 23:01:09.094 D/ActivityManagerTiming(  478): OnBootPhase_1000_com.android.server.webkit.WebViewUpdateService
+12-24 23:01:09.094 V/ActivityManagerTiming(  478): OnBootPhase_1000_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 23:01:09.102 W/AdbDebuggingManager(  478): Ignoring tag 'keyStore'. Not recognized.
+12-24 23:01:09.397 I/init    (    0): processing action (persist.dbg.keep_debugfs_mounted= && ro.product.debugfs_restrictions.enabled=true && sys.boot_completed=1) from (/system/etc/init/init-debug.rc:15)
+12-24 23:01:09.403 I/init    (    0): processing action (lmkd.reinit=0 && sys.boot_completed=1) from (/system/etc/init/lmkd.rc:14)
+12-24 23:01:09.212 D/SystemServerTimingAsync(  478): ssm.onUnlockingUser-0_com.android.server.webkit.WebViewUpdateService
+12-24 23:01:09.212 V/SystemServerTimingAsync(  478): ssm.onUnlockingUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 23:01:09.446 E/selinux (    0): SELinux: Could not get canonical path for /sys/kernel/debug/tracing/instances/wifi restorecon: No such file or directory.
+12-24 23:01:09.297 V/ContentProviderHelper(  478): Installing ContentProviderInfo{name=com.google.android.gms.findmydevice className=com.google.android.gms.findmydevice.spot.localstorage.DebugStateProvider}
+12-24 23:01:09.304 V/ContentProviderHelper(  478): Installing ContentProviderInfo{name=com.android.contacts.dumpfile className=com.android.providers.contacts.debug.DumpFileProvider}
+12-24 23:01:09.619 I/init    (    0): processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-24 23:01:09.623 I/init    (    0): starting service 'exec 23 (/system/bin/lmkd --reinit)'...
+12-24 23:01:09.424 D/SystemServerTimingAsync(  478): ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService
+12-24 23:01:09.424 V/SystemServerTimingAsync(  478): ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 23:01:09.469 I/lowmemorykiller(  123): lmkd data connection established
+12-24 23:01:09.507 I/lowmemorykiller(  123): Using psi monitors for memory pressure detection
+12-24 23:01:09.507 I/lowmemorykiller(  123): Properties reinitilized
+12-24 23:01:09.509 I/lowmemorykiller( 1463): lmkd updated properties successfully
+12-24 23:01:09.509 I/lowmemorykiller(  123): lmkd data connection dropped
+12-24 23:01:09.509 I/lowmemorykiller(  123): closing lmkd data connection
+12-24 23:01:09.725 I/init    (    0): Service 'exec 23 (/system/bin/lmkd --reinit)' (pid 1463) exited with status 0 oneshot service took 0.099000 seconds in background
+12-24 23:01:09.733 I/init    (    0): Sending signal 9 to service 'exec 23 (/system/bin/lmkd --reinit)' (pid 1463) process group...
+12-24 23:01:09.712 D/NetworkSecurityConfig( 1387): Using Network Security Config from resource network_security_config_aiai_mpm_sysimg_pixel6_sdk33 debugBuild: false
+12-24 23:01:09.714 D/NetworkSecurityConfig( 1387): Using Network Security Config from resource network_security_config_aiai_mpm_sysimg_pixel6_sdk33 debugBuild: false
+12-24 23:01:09.826 D/NetworkSecurityConfig( 1486): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:09.826 D/NetworkSecurityConfig( 1486): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:09.864 D/NetworkSecurityConfig( 1390): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:09.867 D/NetworkSecurityConfig( 1390): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:10.205 I/AiAi    ( 1387): AiAi onCreate: process=com.google.android.as, isDebug=false
+12-24 23:01:10.334 D/NetworkSecurityConfig( 1622): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:10.335 D/NetworkSecurityConfig( 1622): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:10.519 D/NetworkSecurityConfig( 1714): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:10.603 D/NetworkSecurityConfig( 1714): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:10.712 D/NetworkSecurityConfig( 1700): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:10.717 D/NetworkSecurityConfig( 1700): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:10.779 W/AdbDebuggingManager(  478): Read failed with count -1
+12-24 23:01:10.779 E/AdbDebuggingManager(  478): Caught an exception opening the socket: java.io.IOException: Connection refused
+12-24 23:01:10.975 D/AugmentedAutofillService( 1387): handleOnConnected(): debug=true, verbose=false
+12-24 23:01:11.174 D/NetworkSecurityConfig( 1715): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:11.177 D/NetworkSecurityConfig( 1715): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:12.389 I/ActivityManager(  478): Start proc 2058:com.android.chrome/u0a126 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-24 23:01:13.172 D/NetworkSecurityConfig( 2058): Using Network Security Config from resource 0_resource_name_obfuscated debugBuild: false
+12-24 23:01:13.173 D/NetworkSecurityConfig( 2058): Using Network Security Config from resource 0_resource_name_obfuscated debugBuild: false
+12-24 23:01:13.183 I/Launcher.IconCache( 1175): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{de.iswind.app/de.iswind.app.MainActivity}
+12-24 23:01:14.074 W/LastMileLogger(  478): Failed to open free_buffer pseudo-file: /sys/kernel/debug/tracing/instances/wifi/free_buffer: open failed: ENOENT (No such file or directory)
+12-24 23:01:14.594 D/SystemServerTimingAsync(  478): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService
+12-24 23:01:14.642 V/SystemServerTimingAsync(  478): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 23:01:14.729 I/FA      ( 1714): To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-24 23:01:14.729 I/FA      ( 1714): To enable faster debug mode event logging run:
+12-24 23:01:14.729 I/FA      ( 1714):   adb shell setprop debug.firebase.analytics.app com.google.android.apps.youtube.music
+12-24 23:01:15.145 I/AiAiAdaptiveAudio( 1387): AdaptiveAudio config updated, new config=AdaptiveAudioConfig{shouldEnableAdaptiveAudio=false, shouldBypassQprCheck=false, shouldLimitCalibration=true, shouldShowDebugNotification=false, userSettingDefaultValue=false, crashOnError=true, shouldShowPromoNotification=false, useSilenceDetectorStateBugFix=false}
+12-24 23:01:15.221 W/.android.chrome( 2058): Long monitor contention with owner CrAsyncTask #1 (2211) at boolean JB0.g(java.lang.String)(chromium-TrichromeChromeGoogle6432.aab-stable-541412337:62) waiters=0 in boolean JB0.g(java.lang.String) for 786ms
+12-24 23:01:18.671 D/NavigationModeController(  684):     /product/overlay/GoogleWebViewOverlay.apk
+12-24 23:01:18.875 W/LastMileLogger(  478): Failed to stop event tracing: /sys/kernel/debug/tracing/instances/wifi/tracing_on: open failed: ENOENT (No such file or directory)
+12-24 23:01:19.110 I/FA      ( 1715): To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-24 23:01:19.111 I/FA      ( 1715): To enable faster debug mode event logging run:
+12-24 23:01:19.111 I/FA      ( 1715):   adb shell setprop debug.firebase.analytics.app com.google.android.youtube
+12-24 23:01:19.431 I/ContentCaptureHelper( 1175): Setting logging level to DEBUG
+12-24 23:01:19.899 I/ContentCaptureHelper( 1622): Setting logging level to DEBUG
+12-24 23:01:19.937 D/NavigationModeController(  684):     /product/overlay/GoogleWebViewOverlay.apk
+12-24 23:01:21.799 I/AppsFilter(  478): interaction: PackageSetting{a385b04 de.iswind.app/10174} -> PackageSetting{ed228ed com.google.android.gm/10144} BLOCKED
+12-24 23:01:21.799 I/AppsFilter(  478): interaction: PackageSetting{a385b04 de.iswind.app/10174} -> PackageSetting{c41d322 com.google.android.contacts/10122} BLOCKED
+12-24 23:01:21.799 I/AppsFilter(  478): interaction: PackageSetting{a385b04 de.iswind.app/10174} -> PackageSetting{4a771b3 com.google.android.apps.youtube.music/10121} BLOCKED
+12-24 23:01:22.451 I/GmsDebugLogger( 1486): [73] 1801
+12-24 23:01:22.456 I/GmsDebugLogger( 1486): [30] [TfliteDynamiteDynamite.integ:264010405100800]
+12-24 23:01:22.470 I/GmsDebugLogger( 1486): [83] 1 [tflite_dynamite]
+12-24 23:01:22.871 I/WebViewFactory( 1622): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+12-24 23:01:22.875 D/nativeloader( 1622): Configuring classloader-namespace for other apk /data/app/~~b3Co9niAR9PNMODo_NeZgA==/com.google.android.trichromelibrary_541412337-VHVYseFk_T1O7PqokoEebA==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/lib/x86_64:/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~b3Co9niAR9PNMODo_NeZgA==/com.google.android.trichromelibrary_541412337-VHVYseFk_T1O7PqokoEebA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 23:01:22.878 D/nativeloader( 1622): Configuring classloader-namespace for other apk /data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/lib/x86_64:/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~b3Co9niAR9PNMODo_NeZgA==/com.google.android.trichromelibrary_541412337-VHVYseFk_T1O7PqokoEebA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 23:01:23.209 I/cr_VariationsUtils( 1622): Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed_new"
+12-24 23:01:23.209 I/cr_VariationsUtils( 1622): Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed"
+12-24 23:01:23.517 D/NetworkSecurityConfig( 3280): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:23.517 D/NetworkSecurityConfig( 3280): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): Volley request failed for type apyv
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): dlj: java.lang.IllegalStateException: DefaultAccountIdResolver could not resolve pseudonymous, pseudonymous
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at wfa.b(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at wfa.run(PG:24)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at vvz.run(PG:11)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at java.lang.Thread.run(Thread.java:1012)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): Caused by: java.lang.IllegalStateException: DefaultAccountIdResolver could not resolve pseudonymous, pseudonymous
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at ucg.a(PG:7)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at xsd.a(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at xtk.G(PG:5)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at xtk.d(PG:2)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at wfa.a(PG:15)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at wfa.run(PG:21)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	... 4 more
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): Caused by: java.util.concurrent.ExecutionException: aiwk: account of type pseudonymous is not enabled
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.o(PG:6)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.get(PG:20)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmq.get(PG:2)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at ucg.a(PG:4)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	... 9 more
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): Caused by: aiwk: account of type pseudonymous is not enabled
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at aixz.apply(PG:6)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at ajls.apply(PG:2)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmy.c(PG:2)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmz.run(PG:9)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akod.execute(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.m(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.i(PG:12)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.setFuture(PG:5)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akpf.run(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akod.execute(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.m(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.i(PG:12)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.setFuture(PG:5)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmx.d(PG:2)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmz.run(PG:12)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akod.execute(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.m(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.i(PG:12)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.setFuture(PG:5)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at aizz.setFuture(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at aizv.run(PG:4)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akod.execute(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.m(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.i(PG:12)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.set(PG:2)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akoa.c(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akob.e(PG:2)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akpo.run(PG:8)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akod.execute(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akob.f(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akoc.m(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at aknc.f(PG:6)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akna.run(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akod.execute(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.m(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.i(PG:12)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.setFuture(PG:5)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmx.d(PG:2)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmz.run(PG:12)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akod.execute(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.m(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.i(PG:12)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.setFuture(PG:5)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akpf.run(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akod.execute(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.m(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.i(PG:12)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.setFuture(PG:5)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmx.d(PG:2)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmz.run(PG:12)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akod.execute(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.m(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.i(PG:12)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akmv.setFuture(PG:5)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at aknz.c(PG:2)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akob.e(PG:2)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at akpo.run(PG:8)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at qiq.run(PG:1)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at qhq.run(PG:2)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	at qic.run(PG:4)
+12-24 23:01:26.393 E/GEL_DELAYED_EVENT_DEBUG( 1714): 	... 1 more
+12-24 23:01:27.095 I/ActivityManager(  478): Start proc 3817:de.iswind.app/u0a174 for broadcast {de.iswind.app/de.iswind.app.AlarmEmpfaenger}
+12-24 23:01:27.135 I/de.iswind.app( 3817): Late-enabling -Xcheck:jni
+12-24 23:01:27.320 V/SettingsSearchProvider(  816): com.android.settings.development.WirelessDebuggingFragment$2@4308512 tried to add an empty non-indexable key
+12-24 23:01:27.325 I/de.iswind.app( 3817): Using CollectorTypeCC GC.
+12-24 23:01:27.326 W/de.iswind.app( 3817): Unexpected CPU variant for x86: x86_64.
+12-24 23:01:27.326 W/de.iswind.app( 3817): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-24 23:01:27.349 D/PrefCtrlListHelper(  816): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
+12-24 23:01:27.400 W/ziparchive( 3817): Unable to open '/data/app/~~YaxeeX9HYvFikfalRYosXw==/de.iswind.app-UJHnCUkgq7EXYbTGyvmNnQ==/base.dm': No such file or directory
+12-24 23:01:27.400 W/ziparchive( 3817): Unable to open '/data/app/~~YaxeeX9HYvFikfalRYosXw==/de.iswind.app-UJHnCUkgq7EXYbTGyvmNnQ==/base.dm': No such file or directory
+12-24 23:01:27.408 D/nativeloader( 3817): Configuring classloader-namespace for other apk /data/app/~~YaxeeX9HYvFikfalRYosXw==/de.iswind.app-UJHnCUkgq7EXYbTGyvmNnQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~YaxeeX9HYvFikfalRYosXw==/de.iswind.app-UJHnCUkgq7EXYbTGyvmNnQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.iswind.app
+12-24 23:01:27.427 V/GraphicsEnvironment( 3817): ANGLE Developer option for 'de.iswind.app' set to: 'default'
+12-24 23:01:27.427 V/GraphicsEnvironment( 3817): ANGLE GameManagerService for de.iswind.app: false
+12-24 23:01:27.731 D/NetworkSecurityConfig( 3862): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:27.731 D/NetworkSecurityConfig( 3862): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:28.125 D/PrefCtrlListHelper(  816): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
+12-24 23:01:28.406 I/cr_CronetUrlRequestContext( 1704): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@d04a2f9
+12-24 23:01:28.587 D/NetworkSecurityConfig( 3966): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:28.587 D/NetworkSecurityConfig( 3966): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:29.937 W/IndexDataConverter( 3737): Skipping index for null-key item IndexData.Builder {title: Wireless debugging,package: com.android.settings}
+12-24 23:01:32.637 I/GmsDebugLogger( 1486): [73] 1801
+12-24 23:01:32.642 I/GmsDebugLogger( 1486): [30] [MapsCoreDynamite.integ:264320701100800]
+12-24 23:01:32.647 I/GmsDebugLogger( 1486): [83] 1 [maps_core]
+12-24 23:01:33.254 I/PeopleInitIntentOp( 1486): Not initializing debuggability [CONTEXT service_id=5 ]
+12-24 23:01:33.339 I/GmsDebugLogger( 1486): [73] 1801
+12-24 23:01:33.345 I/GmsDebugLogger( 1486): [30] [VisionBarcode.optional:231818100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitBarcodeUi.optional:231818100000]
+12-24 23:01:33.353 I/GmsDebugLogger( 1486): [83] 1 [mlkit.barcode.ui]
+12-24 23:01:33.632 I/AppsFilter(  478): interaction: PackageSetting{a385b04 de.iswind.app/10174} -> PackageSetting{d30f0f com.google.android.apps.docs/10124} BLOCKED
+12-24 23:01:34.055 I/GmsDebugLogger( 1486): [73] 1801
+12-24 23:01:34.056 I/GmsDebugLogger( 1486): [30] [TfliteDynamiteDynamite.integ:264010405100800]
+12-24 23:01:34.057 I/GmsDebugLogger( 1486): [83] 1 [tflite_dynamite]
+12-24 23:01:34.758 I/GmsDebugLogger( 1486): [73] 1801
+12-24 23:01:34.788 I/GmsDebugLogger( 1486): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 23:01:34.798 I/GmsDebugLogger( 1486): [83] 1 [vision.ocr]
+12-24 23:01:36.544 I/AndroidRuntime( 3406): VM exiting with result code 0, cleanup skipped.
+12-24 23:01:36.990 I/AndroidRuntime( 4257): VM exiting with result code 0, cleanup skipped.
+12-24 23:01:37.059 I/AndroidRuntime( 4276): VM exiting with result code 0, cleanup skipped.
+12-24 23:01:37.109 I/AndroidRuntime( 4294): VM exiting with result code 0, cleanup skipped.
+12-24 23:01:37.167 I/AndroidRuntime( 4312): VM exiting with result code 0, cleanup skipped.
+12-24 23:01:39.354 D/NetworkSecurityConfig( 4341): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:39.355 D/NetworkSecurityConfig( 4341): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:01:40.664 I/GmsDebugLogger( 1486): [73] 1801
+12-24 23:01:40.666 I/GmsDebugLogger( 1486): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 23:01:40.715 I/GmsDebugLogger( 1486): [83] 1 [vision.ocr]

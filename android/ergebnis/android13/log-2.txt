@@ -1,96 +1,120 @@
-12-24 22:35:06.717 I/de.iswind.app( 7641): Compiler allocated 4355KB to compile void android.view.ViewRootImpl.performTraversals()
-12-24 22:35:07.100 W/ActivityTaskManager(  480): Activity top resumed state loss timeout for ActivityRecord{e795e35 u0 de.iswind.app/.MainActivity} t11}
-12-24 22:35:10.294 I/AndroidRuntime( 4377): VM exiting with result code 0, cleanup skipped.
-12-24 22:35:14.628 W/YouTubeMusic( 1903): 	at org.chromium.net.impl.CronetUrlRequest.onError(PG:4)
-12-24 22:35:18.740 I/GmsDebugLogger( 7217): [73] 1801
-12-24 22:35:18.741 I/GmsDebugLogger( 7217): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
-12-24 22:35:18.745 I/GmsDebugLogger( 7217): [83] 1 [vision.ocr]
-12-24 22:35:35.248 W/YouTubeMusic( 1903): 	at org.chromium.net.impl.CronetUrlRequest.onError(PG:4)
-12-24 22:36:00.016 I/ActivityManager(  480): Background started FGS: Allowed [callingPackage: de.iswind.app; callingUid: 10174; uidState: RCVR; intent: Intent { cmp=de.iswind.app/.PruefDienst (has extras) }; code:ALARM_MANAGER_WHILE_IDLE; tempAllowListReason:<broadcast:u0a174:de.iswind.app.PRUEFEN,reason:,reasonCode:ALARM_MANAGER_WHILE_IDLE,duration:10000,callingUid:10174>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null]
-12-24 22:36:00.034 W/ActivityManager(  480): Foreground service started from background can not have location/camera/microphone access: service de.iswind.app/.PruefDienst
-12-24 22:36:00.706 E/chromium( 8260): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
-12-24 22:36:00.707 E/chromium( 8260): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
-12-24 22:36:01.194 E/chromium( 8260): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
-12-24 22:36:01.194 E/chromium( 8260): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
-12-24 22:36:01.446 E/chromium( 8260): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
-12-24 22:36:01.447 E/chromium( 8260): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
-12-24 22:36:01.452 I/IsWind  ( 7641): Prüfung 22:36, Versuch 1: 0 Meldungen, Vorhersage fehlt
-12-24 22:36:03.870 I/bt      ( 8933): bt_common::init_flags: Flags loaded: always_send_services_if_gatt_disc_done=trueasynchronously_start_l2cap_coc=truebtaa_hci=truebta_dm_clear_conn_id_on_client_close=truebtm_dm_flush_discovery_queue_on_search_cancel=falseclear_hidd_interrupt_cid_on_disconnect=truedelay_hidh_cleanup_until_hidh_ready_start=truefinite_att_timeout=truegatt_robust_caching_client=truegatt_robust_caching_server=falsegd_core=falsegd_l2cap=falsegd_link_policy=falsegd_rust=falsegd_security=falsehci_adapter=0irk_rotation=falseleaudio_targeted_announcement_reconnection_mode=falselogging_debug_enabled_for_all=falsepass_phy_update_callback=truequeue_l2cap_coc_while_encrypting=truesdp_serialization=truesdp_skip_rnr_if_known=truetrigger_advertising_callbacks_on_first_resume_after_pause=truelogging_debug_explicit_tag_settings={}
-12-24 22:36:03.991 D/AdapterProperties( 8933): BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 16 mNumOfOffloadedScanFilterSupported = 16 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 262 mTotNumOfTrackableAdv = 16 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0 mIsLePeriodicAdvertisingSyncTransferSenderSupported = true mIsLeConnectedIsochronousStreamCentralSupported = false mIsLeIsochronousBroadcasterSupported = true mIsLePeriodicAdvertisingSyncTransferRecipientSupported = true
-12-24 22:36:07.508 W/LastMileLogger(  480): Failed to open free_buffer pseudo-file: /sys/kernel/debug/tracing/instances/wifi/free_buffer: open failed: ENOENT (No such file or directory)
-12-24 22:36:07.753 W/LastMileLogger(  480): Failed to stop event tracing: /sys/kernel/debug/tracing/instances/wifi/tracing_on: open failed: ENOENT (No such file or directory)
-12-24 22:46:21.008 I/ActivityManager(  480): Background started FGS: Allowed [callingPackage: de.iswind.app; callingUid: 10174; uidState: RCVR; intent: Intent { cmp=de.iswind.app/.PruefDienst (has extras) }; code:TIME_CHANGED; tempAllowListReason:<broadcast:1000:android.intent.action.TIME_SET,reason:,reasonCode:TIME_CHANGED,duration:20000,callingUid:1000>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null]
-12-24 22:46:21.013 W/ActivityManager(  480): Foreground service started from background can not have location/camera/microphone access: service de.iswind.app/.PruefDienst
-12-24 22:46:22.264 E/chromium( 8260): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
-12-24 22:46:22.267 E/chromium( 8260): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
-12-24 22:46:22.962 E/chromium( 8260): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
-12-24 22:46:22.962 E/chromium( 8260): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
-12-24 22:46:23.113 I/IsWind  ( 7641): Prüfung 22:36, Versuch 2: 1 Meldungen
-12-24 22:36:19.915 I/GmsDebugLogger( 7217): [73] 1801
-12-24 22:36:19.917 I/GmsDebugLogger( 7217): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
-12-24 22:36:19.921 I/GmsDebugLogger( 7217): [83] 1 [vision.ocr]
-12-24 22:36:20.205 I/RescueParty(  480): Starting to observe: [android], updated namespace: lmkd_native
-12-24 22:36:20.274 I/init    (    0): processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
-12-24 22:36:20.279 I/init    (    0): processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
-12-24 22:36:20.284 I/init    (    0): starting service 'exec 25 (/system/bin/lmkd --reinit)'...
-12-24 22:36:20.230 I/lowmemorykiller(  124): lmkd data connection established
-12-24 22:36:20.254 I/lowmemorykiller(  124): Using psi monitors for memory pressure detection
-12-24 22:36:20.254 I/lowmemorykiller(  124): Properties reinitilized
-12-24 22:36:20.254 I/lowmemorykiller( 9179): lmkd updated properties successfully
-12-24 22:36:20.254 I/lowmemorykiller(  124): lmkd data connection dropped
-12-24 22:36:20.254 I/lowmemorykiller(  124): closing lmkd data connection
-12-24 22:36:20.321 I/init    (    0): Service 'exec 25 (/system/bin/lmkd --reinit)' (pid 9179) exited with status 0 oneshot service took 0.031000 seconds in background
-12-24 22:36:20.325 I/init    (    0): Sending signal 9 to service 'exec 25 (/system/bin/lmkd --reinit)' (pid 9179) process group...
-12-24 22:36:20.277 D/AugmentedAutofillService( 1696): handleOnConnected(): debug=true, verbose=false
-12-24 22:36:20.282 I/lowmemorykiller(  124): Kill 'com.android.printspooler' (1801), uid 10089, oom_score_adj 999 to free 29972kB rss, 29812kB swap; reason: device is not responding
-12-24 22:36:20.283 E/lowmemorykiller(  124): process_mrelease 1801 failed: No such process
-12-24 22:36:21.484 I/ActivityManager(  480): Killing 7641:de.iswind.app/u0a174 (adj 700): permissions revoked
-12-24 22:36:21.501 I/WindowManager(  480): WIN DEATH: Window{1a2a730 u0 de.iswind.app/de.iswind.app.MainActivity}
-12-24 22:36:21.502 I/ActivityManager(  480): Killing 8260:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0a174i4 (adj 0): isolated not needed
-12-24 22:36:21.504 W/InputManager-JNI(  480): Input channel object '1a2a730 de.iswind.app/de.iswind.app.MainActivity (client)' was disposed without first being removed with the input manager!
-12-24 22:36:21.517 V/ActivityManager(  480): Got obituary of 7641:de.iswind.app
-12-24 22:36:21.517 W/UsageStatsService(  480): Unexpected activity event reported! (de.iswind.app/de.iswind.app.MainActivity event : 23 instanceId : 102856812)
-12-24 22:36:23.052 I/ActivityTaskManager(  480): START u0 {flg=0x10000000 cmp=de.iswind.app/.MainActivity} from uid 0
-12-24 22:36:23.101 D/CoreBackPreview(  480): Window{35e5e4c u0 Splash Screen de.iswind.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e627baa, mPriority=0}
-12-24 22:36:23.104 I/ActivityManager(  480): Start proc 9210:de.iswind.app/u0a174 for next-top-activity {de.iswind.app/de.iswind.app.MainActivity}
-12-24 22:36:23.126 I/de.iswind.app( 9210): Late-enabling -Xcheck:jni
-12-24 22:36:23.545 I/de.iswind.app( 9210): Using CollectorTypeCC GC.
-12-24 22:36:23.553 W/de.iswind.app( 9210): Unexpected CPU variant for x86: x86_64.
-12-24 22:36:23.553 W/de.iswind.app( 9210): Known variants: atom, sandybridge, silvermont, kabylake, default
-12-24 22:36:23.775 W/ziparchive( 9210): Unable to open '/data/app/~~_q3bmhIs29nbAdXba4_I3A==/de.iswind.app-yNEgk_o4mVOpgILlQwv3Bg==/base.dm': No such file or directory
-12-24 22:36:23.775 W/ziparchive( 9210): Unable to open '/data/app/~~_q3bmhIs29nbAdXba4_I3A==/de.iswind.app-yNEgk_o4mVOpgILlQwv3Bg==/base.dm': No such file or directory
-12-24 22:36:23.778 D/nativeloader( 9210): Configuring classloader-namespace for other apk /data/app/~~_q3bmhIs29nbAdXba4_I3A==/de.iswind.app-yNEgk_o4mVOpgILlQwv3Bg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~_q3bmhIs29nbAdXba4_I3A==/de.iswind.app-yNEgk_o4mVOpgILlQwv3Bg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.iswind.app
-12-24 22:36:23.821 V/GraphicsEnvironment( 9210): ANGLE Developer option for 'de.iswind.app' set to: 'default'
-12-24 22:36:23.822 V/GraphicsEnvironment( 9210): ANGLE GameManagerService for de.iswind.app: false
-12-24 22:36:23.877 I/WebViewFactory( 9210): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
-12-24 22:36:23.880 W/de.iswind.app( 9210): Entry not found
-12-24 22:36:23.882 D/nativeloader( 9210): Configuring classloader-namespace for other apk /data/app/~~12AxFBCHsCRjvNYB6Gvwfw==/com.google.android.trichromelibrary_541412337-uSYzez2m5q9Pys01ba6_NQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/lib/x86_64:/data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~12AxFBCHsCRjvNYB6Gvwfw==/com.google.android.trichromelibrary_541412337-uSYzez2m5q9Pys01ba6_NQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-24 22:36:23.884 D/nativeloader( 9210): Configuring classloader-namespace for other apk /data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/lib/x86_64:/data/app/~~K3G0jq9zXGj8cjB_R1WNNQ==/com.google.android.webview-MCN7I_NiwX0dWJlC8oEJVg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~12AxFBCHsCRjvNYB6Gvwfw==/com.google.android.trichromelibrary_541412337-uSYzez2m5q9Pys01ba6_NQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-24 22:36:23.915 W/de.iswind.app( 9210): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
-12-24 22:36:23.915 W/de.iswind.app( 9210): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
-12-24 22:36:23.915 W/de.iswind.app( 9210): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
-12-24 22:36:23.915 W/de.iswind.app( 9210): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
-12-24 22:36:23.915 W/de.iswind.app( 9210): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
-12-24 22:36:23.930 I/cr_VariationsUtils( 9210): Failed reading seed file "/data/user/0/de.iswind.app/app_webview/variations_seed_new"
-12-24 22:36:23.951 I/ActivityManager(  480): Start proc 9240:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i5 for  {de.iswind.app/org.chromium.content.app.SandboxedProcessService0:0}
-12-24 22:36:24.000 I/cr_WebViewApkApp( 9240): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-12-24 22:36:24.008 W/chromium( 9210): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
-12-24 22:36:24.042 E/chromium( 9210): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/de.iswind.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
-12-24 22:36:24.042 E/chromium( 9210): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
-12-24 22:36:24.078 W/de.iswind.app( 9210): Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
-12-24 22:36:24.129 D/CoreBackPreview(  480): Window{465594b u0 de.iswind.app/de.iswind.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9ad441, mPriority=0}
-12-24 22:36:24.868 W/ziparchive(  480): Unable to open '/data/app/~~_q3bmhIs29nbAdXba4_I3A==/de.iswind.app-yNEgk_o4mVOpgILlQwv3Bg==/base.dm': No such file or directory
-12-24 22:36:24.877 D/CoreBackPreview(  480): Window{35e5e4c u0 Splash Screen de.iswind.app EXITING}: Setting back callback null
-12-24 22:36:24.878 I/ActivityTaskManager(  480): Displayed de.iswind.app/.MainActivity: +1s811ms
-12-24 22:36:24.885 W/InputManager-JNI(  480): Input channel object '35e5e4c Splash Screen de.iswind.app (client)' was disposed without first being removed with the input manager!
-12-24 22:36:25.038 I/GoogleInputMethodService( 1536): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=de.iswind.app fieldId=-1 fieldName=null extras=null}, false)
-12-24 22:36:25.110 W/de.iswind.app( 9210): Long monitor contention with owner Thread-4 (9279) at boolean de.iswind.app.Seitenlager.hole(android.content.Context)(Seitenlager.java:78) waiters=0 in java.io.File de.iswind.app.Seitenlager.ordner(android.content.Context) for 941ms
-12-24 22:36:25.227 I/ContentCaptureHelper( 1068): Setting logging level to DEBUG
-12-24 22:36:38.120 I/GoogleInputMethodService( 1536): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=de.iswind.app fieldId=-1 fieldName=null extras=null}, false)
-12-24 22:36:38.350 D/ContentCapturePerUserService(  480): Notified activity assist data for activity: Token{621786c ActivityRecord{e795e35 u0 de.iswind.app/.MainActivity} t11}} without a session Id
-12-24 22:36:38.357 D/ContentCapturePerUserService(  480): Notified activity assist data for activity: Token{621786c ActivityRecord{e795e35 u0 de.iswind.app/.MainActivity} t11}} without a session Id
-12-24 22:36:38.688 D/NetworkSecurityConfig( 9410): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:36:38.689 D/NetworkSecurityConfig( 9410): Using Network Security Config from resource network_security_config debugBuild: false
-12-24 22:36:46.096 I/GoogleInputMethodService( 1536): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=de.iswind.app fieldId=-1 fieldName=null extras=null}, false)
-12-24 22:36:46.532 D/ContentCapturePerUserService(  480): Notified activity assist data for activity: Token{621786c ActivityRecord{e795e35 u0 de.iswind.app/.MainActivity} t11}} without a session Id
-12-24 22:36:46.535 D/ContentCapturePerUserService(  480): Notified activity assist data for activity: Token{621786c ActivityRecord{e795e35 u0 de.iswind.app/.MainActivity} t11}} without a session Id
+12-24 22:58:05.544 I/ActivityManager(  481): Killing 8226:de.iswind.app/u0a174 (adj 700): kill background
+12-24 22:58:05.556 I/ActivityManager(  481): Killing 8253:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i3 (adj 0): isolated not needed
+12-24 22:58:05.558 W/UsageStatsService(  481): Unexpected activity event reported! (de.iswind.app/de.iswind.app.MainActivity event : 23 instanceId : 260146310)
+12-24 22:58:05.641 I/WindowManager(  481): WIN DEATH: Window{a00a01 u0 de.iswind.app/de.iswind.app.MainActivity}
+12-24 22:58:05.641 W/InputManager-JNI(  481): Input channel object 'a00a01 de.iswind.app/de.iswind.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 22:58:05.657 V/ActivityManager(  481): Got obituary of 8226:de.iswind.app
+12-24 22:58:06.848 I/AndroidRuntime( 4634): VM exiting with result code 0, cleanup skipped.
+12-24 22:58:44.521 I/GmsDebugLogger( 7100): [73] 1801
+12-24 22:58:44.522 I/GmsDebugLogger( 7100): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 22:58:44.524 I/GmsDebugLogger( 7100): [83] 1 [vision.ocr]
+12-24 22:59:00.007 I/ActivityManager(  481): Start proc 8962:de.iswind.app/u0a174 for broadcast {de.iswind.app/de.iswind.app.AlarmEmpfaenger}
+12-24 22:59:00.011 I/de.iswind.app( 8962): Late-enabling -Xcheck:jni
+12-24 22:59:00.069 I/de.iswind.app( 8962): Using CollectorTypeCC GC.
+12-24 22:59:00.071 W/de.iswind.app( 8962): Unexpected CPU variant for x86: x86_64.
+12-24 22:59:00.071 W/de.iswind.app( 8962): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-24 22:59:00.105 W/ziparchive( 8962): Unable to open '/data/app/~~YaxeeX9HYvFikfalRYosXw==/de.iswind.app-UJHnCUkgq7EXYbTGyvmNnQ==/base.dm': No such file or directory
+12-24 22:59:00.105 W/ziparchive( 8962): Unable to open '/data/app/~~YaxeeX9HYvFikfalRYosXw==/de.iswind.app-UJHnCUkgq7EXYbTGyvmNnQ==/base.dm': No such file or directory
+12-24 22:59:00.106 D/nativeloader( 8962): Configuring classloader-namespace for other apk /data/app/~~YaxeeX9HYvFikfalRYosXw==/de.iswind.app-UJHnCUkgq7EXYbTGyvmNnQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~YaxeeX9HYvFikfalRYosXw==/de.iswind.app-UJHnCUkgq7EXYbTGyvmNnQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.iswind.app
+12-24 22:59:00.110 V/GraphicsEnvironment( 8962): ANGLE Developer option for 'de.iswind.app' set to: 'default'
+12-24 22:59:00.110 V/GraphicsEnvironment( 8962): ANGLE GameManagerService for de.iswind.app: false
+12-24 22:59:00.119 I/ActivityManager(  481): Background started FGS: Allowed [callingPackage: de.iswind.app; callingUid: 10174; uidState: RCVR; intent: Intent { cmp=de.iswind.app/.PruefDienst (has extras) }; code:ALARM_MANAGER_WHILE_IDLE; tempAllowListReason:<broadcast:u0a174:de.iswind.app.PRUEFEN,reason:,reasonCode:ALARM_MANAGER_WHILE_IDLE,duration:10000,callingUid:10174>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null]
+12-24 22:59:00.123 W/ActivityManager(  481): Foreground service started from background can not have location/camera/microphone access: service de.iswind.app/.PruefDienst
+12-24 22:59:00.130 I/WebViewFactory( 8962): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+12-24 22:59:00.132 W/de.iswind.app( 8962): Entry not found
+12-24 22:59:00.132 D/nativeloader( 8962): Configuring classloader-namespace for other apk /data/app/~~b3Co9niAR9PNMODo_NeZgA==/com.google.android.trichromelibrary_541412337-VHVYseFk_T1O7PqokoEebA==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/lib/x86_64:/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~b3Co9niAR9PNMODo_NeZgA==/com.google.android.trichromelibrary_541412337-VHVYseFk_T1O7PqokoEebA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 22:59:00.134 D/nativeloader( 8962): Configuring classloader-namespace for other apk /data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/lib/x86_64:/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~b3Co9niAR9PNMODo_NeZgA==/com.google.android.trichromelibrary_541412337-VHVYseFk_T1O7PqokoEebA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 22:59:00.150 W/de.iswind.app( 8962): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-24 22:59:00.151 W/de.iswind.app( 8962): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-24 22:59:00.151 W/de.iswind.app( 8962): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-24 22:59:00.151 W/de.iswind.app( 8962): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-24 22:59:00.151 W/de.iswind.app( 8962): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-24 22:59:00.171 I/cr_VariationsUtils( 8962): Failed reading seed file "/data/user/0/de.iswind.app/app_webview/variations_seed_new"
+12-24 22:59:00.202 I/ActivityManager(  481): Start proc 8986:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {de.iswind.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 22:59:00.223 I/cr_WebViewApkApp( 8986): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 22:59:00.233 W/chromium( 8962): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-24 22:59:00.306 W/de.iswind.app( 8962): Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
+12-24 22:59:00.685 E/chromium( 8986): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 22:59:00.685 E/chromium( 8986): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 22:59:00.690 I/IsWind  ( 8962): Prüfung 22:59, Versuch 1: 0 Meldungen, Vorhersage fehlt
+12-24 22:59:00.701 I/ActivityManager(  481): Killing 8986:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i4 (adj 0): isolated not needed
+12-24 22:59:03.392 I/bt      ( 9074): bt_common::init_flags: Flags loaded: always_send_services_if_gatt_disc_done=trueasynchronously_start_l2cap_coc=truebtaa_hci=truebta_dm_clear_conn_id_on_client_close=truebtm_dm_flush_discovery_queue_on_search_cancel=falseclear_hidd_interrupt_cid_on_disconnect=truedelay_hidh_cleanup_until_hidh_ready_start=truefinite_att_timeout=truegatt_robust_caching_client=truegatt_robust_caching_server=falsegd_core=falsegd_l2cap=falsegd_link_policy=falsegd_rust=falsegd_security=falsehci_adapter=0irk_rotation=falseleaudio_targeted_announcement_reconnection_mode=falselogging_debug_enabled_for_all=falsepass_phy_update_callback=truequeue_l2cap_coc_while_encrypting=truesdp_serialization=truesdp_skip_rnr_if_known=truetrigger_advertising_callbacks_on_first_resume_after_pause=truelogging_debug_explicit_tag_settings={}
+12-24 22:59:03.457 D/AdapterProperties( 9074): BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 16 mNumOfOffloadedScanFilterSupported = 16 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 262 mTotNumOfTrackableAdv = 16 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0 mIsLePeriodicAdvertisingSyncTransferSenderSupported = true mIsLeConnectedIsochronousStreamCentralSupported = false mIsLeIsochronousBroadcasterSupported = true mIsLePeriodicAdvertisingSyncTransferRecipientSupported = true
+12-24 22:59:07.126 W/LastMileLogger(  481): Failed to open free_buffer pseudo-file: /sys/kernel/debug/tracing/instances/wifi/free_buffer: open failed: ENOENT (No such file or directory)
+12-24 22:59:07.306 W/LastMileLogger(  481): Failed to stop event tracing: /sys/kernel/debug/tracing/instances/wifi/tracing_on: open failed: ENOENT (No such file or directory)
+12-24 23:09:20.549 I/ActivityManager(  481): Background started FGS: Allowed [callingPackage: de.iswind.app; callingUid: 10174; uidState: RCVR; intent: Intent { cmp=de.iswind.app/.PruefDienst (has extras) }; code:TIME_CHANGED; tempAllowListReason:<broadcast:1000:android.intent.action.TIME_SET,reason:,reasonCode:TIME_CHANGED,duration:20000,callingUid:1000>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null]
+12-24 23:09:20.552 W/ActivityManager(  481): Foreground service started from background can not have location/camera/microphone access: service de.iswind.app/.PruefDienst
+12-24 23:09:20.588 I/ActivityManager(  481): Start proc 9274:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i5 for  {de.iswind.app/org.chromium.content.app.SandboxedProcessService0:1}
+12-24 23:09:20.618 I/cr_WebViewApkApp( 9274): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1
+12-24 23:09:21.219 E/chromium( 9274): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 23:09:21.219 E/chromium( 9274): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 23:09:21.231 E/chromium( 9274): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 23:09:21.231 E/chromium( 9274): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 23:09:21.539 E/chromium( 9274): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 23:09:21.539 E/chromium( 9274): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 23:09:21.585 I/IsWind  ( 8962): Prüfung 22:59, Versuch 2: 0 Meldungen
+12-24 23:09:21.603 I/ActivityManager(  481): Killing 9274:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0a174i5 (adj 0): isolated not needed
+12-24 23:00:16.103 I/GmsDebugLogger( 7100): [73] 1801
+12-24 23:00:16.105 I/GmsDebugLogger( 7100): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 23:00:16.118 I/GmsDebugLogger( 7100): [83] 1 [vision.ocr]
+12-24 23:00:16.320 I/RescueParty(  481): Starting to observe: [android], updated namespace: lmkd_native
+12-24 23:10:21.522 I/init    (    0): processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
+12-24 23:10:21.526 I/init    (    0): processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-24 23:10:21.530 I/init    (    0): starting service 'exec 25 (/system/bin/lmkd --reinit)'...
+12-24 23:00:16.339 I/lowmemorykiller(  125): lmkd data connection established
+12-24 23:00:16.363 I/lowmemorykiller(  125): Using psi monitors for memory pressure detection
+12-24 23:00:16.363 I/lowmemorykiller(  125): Properties reinitilized
+12-24 23:00:16.363 I/lowmemorykiller( 9415): lmkd updated properties successfully
+12-24 23:00:16.363 I/lowmemorykiller(  125): lmkd data connection dropped
+12-24 23:00:16.363 I/lowmemorykiller(  125): closing lmkd data connection
+12-24 23:10:21.562 I/init    (    0): Service 'exec 25 (/system/bin/lmkd --reinit)' (pid 9415) exited with status 0 oneshot service took 0.030000 seconds in background
+12-24 23:10:21.567 I/init    (    0): Sending signal 9 to service 'exec 25 (/system/bin/lmkd --reinit)' (pid 9415) process group...
+12-24 23:00:16.378 D/AugmentedAutofillService( 1566): handleOnConnected(): debug=true, verbose=false
+12-24 23:00:16.470 I/lowmemorykiller(  125): Kill 'com.android.printspooler' (1938), uid 10094, oom_score_adj 999 to free 29148kB rss, 30676kB swap; reason: device is not responding
+12-24 23:00:16.471 E/lowmemorykiller(  125): process_mrelease 1938 failed: No such process
+12-24 23:00:18.017 I/ActivityManager(  481): Killing 8962:de.iswind.app/u0a174 (adj 915): permissions revoked
+12-24 23:00:18.024 V/ActivityManager(  481): Got obituary of 8962:de.iswind.app
+12-24 23:00:19.534 I/ActivityTaskManager(  481): START u0 {flg=0x10000000 cmp=de.iswind.app/.MainActivity} from uid 0
+12-24 23:00:19.565 I/ActivityManager(  481): Start proc 9438:de.iswind.app/u0a174 for next-top-activity {de.iswind.app/de.iswind.app.MainActivity}
+12-24 23:00:19.587 I/de.iswind.app( 9438): Late-enabling -Xcheck:jni
+12-24 23:00:19.621 D/CoreBackPreview(  481): Window{d5957e6 u0 Splash Screen de.iswind.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7ed7fd4, mPriority=0}
+12-24 23:00:19.838 I/de.iswind.app( 9438): Using CollectorTypeCC GC.
+12-24 23:00:19.840 W/de.iswind.app( 9438): Unexpected CPU variant for x86: x86_64.
+12-24 23:00:19.840 W/de.iswind.app( 9438): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-24 23:00:19.930 W/ziparchive( 9438): Unable to open '/data/app/~~YaxeeX9HYvFikfalRYosXw==/de.iswind.app-UJHnCUkgq7EXYbTGyvmNnQ==/base.dm': No such file or directory
+12-24 23:00:19.930 W/ziparchive( 9438): Unable to open '/data/app/~~YaxeeX9HYvFikfalRYosXw==/de.iswind.app-UJHnCUkgq7EXYbTGyvmNnQ==/base.dm': No such file or directory
+12-24 23:00:19.932 D/nativeloader( 9438): Configuring classloader-namespace for other apk /data/app/~~YaxeeX9HYvFikfalRYosXw==/de.iswind.app-UJHnCUkgq7EXYbTGyvmNnQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~YaxeeX9HYvFikfalRYosXw==/de.iswind.app-UJHnCUkgq7EXYbTGyvmNnQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.iswind.app
+12-24 23:00:19.937 V/GraphicsEnvironment( 9438): ANGLE Developer option for 'de.iswind.app' set to: 'default'
+12-24 23:00:19.937 V/GraphicsEnvironment( 9438): ANGLE GameManagerService for de.iswind.app: false
+12-24 23:00:19.954 I/WebViewFactory( 9438): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+12-24 23:00:19.956 W/de.iswind.app( 9438): Entry not found
+12-24 23:00:19.956 D/nativeloader( 9438): Configuring classloader-namespace for other apk /data/app/~~b3Co9niAR9PNMODo_NeZgA==/com.google.android.trichromelibrary_541412337-VHVYseFk_T1O7PqokoEebA==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/lib/x86_64:/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~b3Co9niAR9PNMODo_NeZgA==/com.google.android.trichromelibrary_541412337-VHVYseFk_T1O7PqokoEebA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 23:00:19.960 D/nativeloader( 9438): Configuring classloader-namespace for other apk /data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/lib/x86_64:/data/app/~~f3SspwQUTxIM6mbTgJTk-g==/com.google.android.webview-q1zuG-Zee6oN3I5G-ebhMw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~b3Co9niAR9PNMODo_NeZgA==/com.google.android.trichromelibrary_541412337-VHVYseFk_T1O7PqokoEebA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 23:00:19.977 W/de.iswind.app( 9438): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-24 23:00:19.977 W/de.iswind.app( 9438): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-24 23:00:19.977 W/de.iswind.app( 9438): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-24 23:00:19.977 W/de.iswind.app( 9438): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-24 23:00:19.977 W/de.iswind.app( 9438): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-24 23:00:19.986 I/cr_VariationsUtils( 9438): Failed reading seed file "/data/user/0/de.iswind.app/app_webview/variations_seed_new"
+12-24 23:00:20.000 I/ActivityManager(  481): Start proc 9464:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i6 for  {de.iswind.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:00:20.023 W/chromium( 9438): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-24 23:00:20.024 I/cr_WebViewApkApp( 9464): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 23:00:20.046 E/chromium( 9438): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-24 23:00:20.073 W/de.iswind.app( 9438): Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
+12-24 23:00:20.120 D/CoreBackPreview(  481): Window{b0bc118 u0 de.iswind.app/de.iswind.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f06b956, mPriority=0}
+12-24 23:00:20.397 W/ziparchive(  481): Unable to open '/data/app/~~YaxeeX9HYvFikfalRYosXw==/de.iswind.app-UJHnCUkgq7EXYbTGyvmNnQ==/base.dm': No such file or directory
+12-24 23:00:20.398 I/ActivityTaskManager(  481): Displayed de.iswind.app/.MainActivity: +834ms
+12-24 23:00:20.433 W/InputManager-JNI(  481): Input channel object 'd5957e6 Splash Screen de.iswind.app (client)' was disposed without first being removed with the input manager!
+12-24 23:00:20.435 D/CoreBackPreview(  481): Window{d5957e6 u0 Splash Screen de.iswind.app EXITING}: Setting back callback null
+12-24 23:00:20.455 I/GoogleInputMethodService( 1499): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=de.iswind.app fieldId=-1 fieldName=null extras=null}, false)
+12-24 23:00:20.573 I/ContentCaptureHelper(  979): Setting logging level to DEBUG
+12-24 23:00:20.793 W/de.iswind.app( 9438): Long monitor contention with owner Thread-4 (9510) at boolean de.iswind.app.Seitenlager.hole(android.content.Context)(Seitenlager.java:78) waiters=0 in java.io.File de.iswind.app.Seitenlager.ordner(android.content.Context) for 611ms
+12-24 23:00:31.063 I/GoogleInputMethodService( 1499): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=de.iswind.app fieldId=-1 fieldName=null extras=null}, false)
+12-24 23:00:31.332 D/ContentCapturePerUserService(  481): Notified activity assist data for activity: Token{f818486 ActivityRecord{62a7147 u0 de.iswind.app/.MainActivity} t12}} without a session Id
+12-24 23:00:31.336 D/ContentCapturePerUserService(  481): Notified activity assist data for activity: Token{f818486 ActivityRecord{62a7147 u0 de.iswind.app/.MainActivity} t12}} without a session Id
+12-24 23:00:31.515 D/NetworkSecurityConfig( 9606): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:00:31.515 D/NetworkSecurityConfig( 9606): Using Network Security Config from resource network_security_config debugBuild: false
+12-24 23:00:38.549 W/InputDispatcher(  481): Waiting because no window has focus but ActivityRecord{62a7147 u0 de.iswind.app/.MainActivity} t12} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-24 23:00:38.703 I/GoogleInputMethodService( 1499): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=de.iswind.app fieldId=-1 fieldName=null extras=null}, false)
+12-24 23:00:38.745 D/ContentCapturePerUserService(  481): Notified activity assist data for activity: Token{f818486 ActivityRecord{62a7147 u0 de.iswind.app/.MainActivity} t12}} without a session Id
+12-24 23:00:38.768 D/ContentCapturePerUserService(  481): Notified activity assist data for activity: Token{f818486 ActivityRecord{62a7147 u0 de.iswind.app/.MainActivity} t12}} without a session Id
