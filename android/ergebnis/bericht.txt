@@ -3,18 +3,19 @@ Starting: Intent { cmp=de.iswind.app/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: de.iswind.app/.MainActivity
-TotalTime: 4157
-WaitTime: 4164
+TotalTime: 2171
+WaitTime: 2193
 Complete
 {"url":"https://flyyfire.github.io/is-wind/","titel":"Is Wind?","laenge":293,"sw":false,"breite":393,"hoehe":782,"quer":393,"ua":"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36","dunkel":false}
 ok öffnet ohne Netz
 ok zeigt die mitgelieferte Fassung
 ## 2 Start mit Netz holt die neue Fassung
-{"url":"https://flyyfire.github.io/is-wind/","titel":"Is Wind?","laenge":380681,"sw":true,"breite":393,"hoehe":782,"quer":393,"fuss":"Frohe Weihnachten und immer guten Wind!\n×\nWind 12–19 Uhr in kn\ngeladen 02:14 Uhr\n0–6\n7–10\n11–15\n16–20\n21–26\n27–33\nab 34\nSpitze: wohin der Wind weht","ua":"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36","dunkel":false}
+{"url":"https://flyyfire.github.io/is-wind/","titel":"Is Wind?","laenge":380681,"sw":false,"breite":393,"hoehe":782,"quer":393,"fuss":"Frohe Weihnachten und immer guten Wind!\n×\nWind 12–19 Uhr in kn\ngeladen 02:18 Uhr\n0–6\n7–10\n11–15\n16–20\n21–26\n27–33\nab 34\nSpitze: wohin der Wind weht","ua":"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36","dunkel":false}
 ok gespeicherte Fassung = Internetadresse
 ok neue Fassung wird angezeigt
 ## 3 Spot, Zurück-Taste
-NICHT OK Zurück schließt den Spot (#stpeterording -> „#stpeterording“)
+ok kein Service Worker
+ok Zurück schließt den Spot (#stpeterording -> „“)
 ok App bleibt dabei offen
 ## 4 Datei speichern
 a;b
@@ -22,13 +23,26 @@ a;b
 x;y
 ok beide Wege speichern
 ## 5 äußerer Link
-topResumedActivity=ActivityRecord{f1bd5e6 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t10}
+topResumedActivity=ActivityRecord{55939cd u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t10}
 ok öffnet außerhalb der App
 ok App steht noch auf der Seite
 ## 6 danach wieder ohne Netz, dunkel, große Schrift
-{"url":"https://flyyfire.github.io/is-wind/","titel":"Is Wind?","laenge":380681,"sw":true,"breite":393,"hoehe":782,"quer":393,"fuss":"Frohe Weihnachten und immer guten Wind!\n×\nWind 12–19 Uhr in kn\ngeladen 02:14 Uhr\n0–6\n7–10\n11–15\n16–20\n21–26\n27–33\nab 34\nSpitze: wohin der Wind weht","ua":"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36","dunkel":false}
+{"url":"https://flyyfire.github.io/is-wind/","titel":"Is Wind?","laenge":380681,"sw":false,"breite":393,"hoehe":782,"quer":393,"fuss":"Frohe Weihnachten und immer guten Wind!\n×\nWind 12–19 Uhr in kn\ngeladen 02:18 Uhr\n0–6\n7–10\n11–15\n16–20\n21–26\n27–33\nab 34\nSpitze: wohin der Wind weht","ua":"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36","dunkel":false}
 NICHT OK dunkel erkannt
 ok kein Querscrollen
-FEHLER 6 danach wieder ohne Netz, dunkel, große Schrift Error: page.evaluate: Target page, context or browser has been closed
 ## 7 Symbol
-Abstürze: keine
+Abstürze: --------- beginning of crash
+12-24 01:18:08.483  1757  2248 F libc    : Fatal signal 4 (SIGILL), code 2 (ILL_ILLOPN), fault addr 0x778f025dc573 in tid 2248 (BG Thread #3), pid 1757 (earchbox:search)
+12-24 01:18:10.576  3073  3073 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-24 01:18:10.731  3073  3073 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+12-24 01:18:10.731  3073  3073 F DEBUG   : Revision: '0'
+12-24 01:18:10.731  3073  3073 F DEBUG   : ABI: 'x86_64'
+12-24 01:18:10.731  3073  3073 F DEBUG   : Timestamp: 2026-12-24 01:18:09.472139887+0000
+12-24 01:18:10.731  3073  3073 F DEBUG   : Process uptime: 10s
+12-24 01:18:10.731  3073  3073 F DEBUG   : Cmdline: com.google.android.googlequicksearchbox:search
+12-24 01:18:10.731  3073  3073 F DEBUG   : pid: 1757, tid: 2248, name: BG Thread #3  >>> com.google.android.googlequicksearchbox:search <<<
+12-24 01:18:10.731  3073  3073 F DEBUG   : uid: 10132
+12-24 01:18:10.732  3073  3073 F DEBUG   : signal 4 (SIGILL), code 2 (ILL_ILLOPN), fault addr 0x0000778f025dc573
+12-24 01:18:10.732  3073  3073 F DEBUG   :     rax 0000000000000000  rbx 0000000000000003  rcx 0dcfd39db750836c  rdx 0000000000000000
+12-24 01:18:10.732  3073  3073 F DEBUG   :     r8  ffffffffffffffff  r9  00007ffd71fad0a0  r10 00000000000045e4  r11 0000000000000217
+12-24 01:18:10.732  3073  3073 F DEBUG   :     r12 0000778eed7424aa  r13 0000778ef6682344  r14 0000779062663
