@@ -247,12 +247,23 @@ const BASE = 'https://api.open-meteo.com/v1/forecast?hourly=wind_speed_10m,wind_
 const VORRAT = new Map();
 const punkt = s => { const st = s.st[s.wahl] && STATION[s.st[s.wahl][0]]; return st ? [st.lat, st.lon] : [s.lat, s.lon]; };
 const adresse = s => BASE + '&models=' + MODELLE.map(m => m[0]).join(',') + '&latitude=' + punkt(s)[0] + '&longitude=' + punkt(s)[1];
+// Abruf mit 9 s Zeitgrenze und einer Wiederholung
+async function holen(url, noch = 1) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 9000);
+  try { const r = await fetch(url, {signal: c.signal}); if (!r.ok) throw Object.assign(new Error('Antwort ' + r.status), {dienst: true}); return await r.json(); }
+  catch (e) { if (noch) { clearTimeout(t); return holen(url, noch - 1); } throw e; } finally { clearTimeout(t); }
+}
 async function laden(s, neu) {
   const url = adresse(s), alt = VORRAT.get(url);
   if (alt && !neu && (alt.stand === 'laedt' || (alt.stand === 'da' && Date.now() - alt.zeit < 36e5 && alt.tag === datum(0)))) return;
   const v = {stand: 'laedt', zeit: Date.now(), tag: datum(0)}; VORRAT.set(url, v); if (OFFEN === s) zeigeSpot();
-  const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
-  try { const r = await fetch(url, {signal: c.signal}); if (!r.ok) { v.dienst = true; throw new Error('Antwort ' + r.status); } v.h = (await r.json()).hourly; const st = s.st.length && STATION[s.st[s.wahl][0]]; if (st && st.d2) { const q = await fetch(BASE + '&models=dwd_icon_d2_native,gfs_global&latitude=' + st.d2[0] + '&longitude=' + st.d2[1], {signal: c.signal}); if (!q.ok) { v.dienst = true; throw new Error('Antwort ' + q.status); } const h = (await q.json()).hourly; for (const k in h) if (k.endsWith('_native')) v.h[k] = h[k]; } v.stand = 'da'; v.zeit = Date.now(); } catch (e) { v.stand = 'fehler'; } finally { clearTimeout(t); }
+  const st = s.st.length && STATION[s.st[s.wahl][0]];
+  try {
+    const [a, q] = await Promise.allSettled([holen(url), st && st.d2 ? holen(BASE + '&models=dwd_icon_d2_native,gfs_global&latitude=' + st.d2[0] + '&longitude=' + st.d2[1]) : null]);
+    if (a.status === 'rejected') throw a.reason; v.h = a.value.hourly;
+    if (st && st.d2) for (const k of Object.keys(v.h)) if (k.endsWith('_native')) { if (q.value) v.h[k] = q.value.hourly[k]; else delete v.h[k]; }   // dort zählt nur der eigene Abrufpunkt
+    v.stand = 'da'; v.zeit = Date.now();
+  } catch (e) { v.dienst = !!e.dienst; v.stand = 'fehler'; }
   if (OFFEN === s) zeigeSpot();
 }
 const KARTENWIND = new Map();   // Punkt -> Stundenwerte des empfohlenen Modells
@@ -263,11 +274,17 @@ async function kartenwind(neu) {
   if (!neu && !KWZEIT) try { const a = JSON.parse(localStorage.getItem('iswindwind') || 'null'); if (a && a.tag === datum(0) && Date.now() - a.zeit < 36e5) { a.p.forEach(x => KARTENWIND.set(...x)); KARTENWIND.tag = a.tag; KWZEIT = a.zeit; KWSTAND = 'da'; fuss(); malen(); if (OFFEN) zeigeSpot(); return; } } catch (e) { /* dann laden */ }
   if (!neu && KWSTAND === 'da' && Date.now() - KWZEIT < 36e5 && KARTENWIND.tag === datum(0)) return;
   KWSTAND = 'laedt'; fuss(); const p = new Map(); for (const s of ALLE) { const k = kpunkt(s); p.set(k, k.split('|')); }
-  try {
-    await Promise.all(['dwd_icon_d2_native', 'ecmwf_ifs'].map(async om => { const l = [...p].filter(x => x[1][0] === om); if (!l.length) return; const r = await fetch(BASE + '&models=' + om + '&latitude=' + l.map(x => x[1][1]).join(',') + '&longitude=' + l.map(x => x[1][2]).join(','), {signal: AbortSignal.timeout ? AbortSignal.timeout(25000) : undefined}); if (!r.ok) throw new Error('Antwort ' + r.status); const a = [].concat(await r.json()); l.forEach((x, i) => KARTENWIND.set(x[0], a[i].hourly)); }));
-    KWZEIT = Date.now(); KWSTAND = 'da'; KARTENWIND.tag = datum(0); try { localStorage.setItem('iswindwind', JSON.stringify({tag: datum(0), zeit: KWZEIT, p: [...KARTENWIND]})); } catch (e) { /* ohne Speicher */ }
-  } catch (e) { KWSTAND = 'fehler'; if (KARTENWIND.tag !== datum(0) || Date.now() - KWZEIT > 216e5) KARTENWIND.clear(); }
-  fuss(); malen(); if (OFFEN) zeigeSpot();
+  if (KARTENWIND.tag !== datum(0) || Date.now() - KWZEIT > 216e5) KARTENWIND.clear();
+  const zeigen = () => { fuss(); malen(); if (OFFEN) zeigeSpot(); };
+  // jedes Modell für sich: Was da ist, erscheint sofort, ein Ausfall betrifft nur seine Spots
+  const arten = ['dwd_icon_d2_native', 'ecmwf_ifs'], gut = await Promise.all(arten.map(async om => {
+    const l = [...p].filter(x => x[1][0] === om);
+    try { const a = [].concat(await holen(BASE + '&models=' + om + '&latitude=' + l.map(x => x[1][1]).join(',') + '&longitude=' + l.map(x => x[1][2]).join(','))); l.forEach((x, i) => KARTENWIND.set(x[0], a[i].hourly)); KWZEIT = Date.now(); KARTENWIND.tag = datum(0); zeigen(); return true; } catch (e) { return false; }
+  }));
+  KWSTAND = gut.every(Boolean) ? 'da' : gut.some(Boolean) ? 'teils' : 'fehler';
+  if (KWSTAND === 'teils') for (const [k, x] of p) if (!gut[arten.indexOf(x[0])]) KARTENWIND.delete(k);   // keine alten Zahlen unter neuer Uhrzeit
+  if (KWSTAND === 'da') try { localStorage.setItem('iswindwind', JSON.stringify({tag: datum(0), zeit: KWZEIT, p: [...KARTENWIND]})); } catch (e) { /* ohne Speicher */ }
+  zeigen();
 }
 const kstunden = s => KARTENWIND.get(kpunkt(s));
 function kwert(s) { const h = kstunden(s), dat = datum(TAG), t = h && tagwerte(h, dat); return t ? empfehlen({[kmodell(s)]: t}, s.st.length ? STATION[s.st[s.wahl][0]] : null, +dat.slice(5, 7)) : null; }
@@ -508,7 +525,7 @@ const abWind = b => { if (!b) return 0; if (EIN.einheit === 'kmh') return BFT[b 
 // Fußzeile: Farbskala und Stand
 function fuss() {
   $('skalaT').textContent = (ART === 'g' ? 'Stärkste Böe' : 'Wind') + ' 12–19 Uhr in ' + ein();
-  $('skalaR').textContent = KWSTAND === 'laedt' ? 'wird geladen …' : KWSTAND === 'fehler' ? 'nicht geladen' : KWZEIT ? 'geladen ' + berlin({hour: '2-digit', minute: '2-digit'}).format(KWZEIT) + ' Uhr' : '';
+  $('skalaR').textContent = KWSTAND === 'laedt' && !KWZEIT ? 'lädt …' : KWSTAND === 'fehler' ? 'nicht geladen' : KWZEIT ? 'geladen ' + berlin({hour: '2-digit', minute: '2-digit'}).format(KWZEIT) + ' Uhr' : '';
   $('stufen').replaceChildren(...FARBE.map(([b, f], i) => { const v = abWind(b), x = el('i', b === 8 ? 'ab ' + v : v + '–' + (abWind(FARBE[i + 1][0]) - 1)); x.style.background = f; x.style.color = '#10242e'; return x; }));
   $('gruss').hidden = !WIDMUNG || !EIN.gruss;
 }
