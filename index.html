@@ -79,6 +79,8 @@ dialog > div { display: flex; flex-direction: column; gap: 10px; } .knopf { back
 .angaben td:first-child { color: var(--muted); padding-right: 12px; } .angaben td:last-child { text-align: left; } .angaben tr:first-child td { border-top: 0; }
 .rollbar { flex: none; overflow-x: auto; padding-bottom: 4px; } .rollbar .stunden { min-width: 660px; } .std { table-layout: fixed; } .std :is(th, td) { text-align: center; padding: 3px 2px; } .std th:first-child, .std td:first-child { text-align: left; width: 2.3em; white-space: nowrap; color: var(--muted); } .std td { border-top: 0; padding: 2px 2px; } .std th { vertical-align: bottom; } .std td b { display: block; border-radius: 4px; padding: 3px 0; color: #10242e; font-weight: 700; } .std td b.roh { font-weight: 400; font-style: italic; } .std td.ohne { color: var(--muted); } .std tr.jetzt td:first-child { color: var(--ink); font-weight: 700; } .std th small { display: block; font-size: .8rem; } .std th.best { color: var(--accent); font-weight: 700; } .stunden .jetzt small { color: var(--ink); font-weight: 700; text-decoration: underline; }
 .legende { display: flex; align-items: center; gap: 6px; } .legende i { width: 14px; height: 12px; background: var(--muted); } .legende .blass { opacity: .45; } .legende i { flex: none; }
+/* RUNDGANG */ #rund { position: fixed; z-index: 20; inset: 0; } #rundS { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; } #rundS path { fill: #000; fill-rule: evenodd; fill-opacity: .6; } #rundS .sperre { fill-opacity: 0; } #rundR { position: absolute; border: 3px solid #ffb000; border-radius: 12px; pointer-events: none; } #rundR.puls { animation: rundpuls 1.3s ease-in-out infinite; } @keyframes rundpuls { 50% { box-shadow: 0 0 0 7px #ffb00066; } } @media (prefers-reduced-motion: reduce) { #rundR.puls { animation: none; } }
+#rundT { position: absolute; width: min(calc(100vw - 20px), 400px); max-height: calc(100dvh - 20px); overflow: auto; background: var(--panel); border-radius: 14px; box-shadow: 0 2px 14px #0007; padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; outline: 0; } #rundT .jetzt { font-weight: 700; } #rundT .zeile { gap: 12px; } body.rund0 #skala, body.rund1 #gruss { display: none; } #rundT .knopf { white-space: nowrap; } #rundT .zeile .tun { min-height: 42px; } #rundT .fest { position: sticky; bottom: -14px; margin: 0 -16px -14px; padding: 6px 16px 14px; background: var(--panel); }
 </style>
 </head>
 <body>
@@ -860,9 +862,9 @@ function menue() {
     feld('Schriftgröße', 'schrift', [['klein', 'klein'], ['mittel', 'mittel'], ['gross', 'groß']], aussehen),
     feld('Helligkeit', 'farbe', [['auto', 'wie Handy'], ['hell', 'hell'], ['dunkel', 'dunkel']], aussehen),
     knopf('Einstellungen zurücksetzen', 'tun', () => { Object.assign(EIN, {einheit: 'kn', farbe: 'auto', schrift: 'mittel', zeigen: 'alle', start: 'kueste'}); sichern(); aussehen(); fuss(); if (OFFEN) zeigeSpot(); menue(); }),
-    mach('div', 'feld', el('h3', 'Erklärungen'), knopf('Karte lesen', 'tun', () => zeigeInfo('lesen')), knopf('Was die App selbst lädt und was fest eingebaut ist', 'tun', () => zeigeInfo('auto')), knopf('Begriffe: mittlerer Wind, Böe, Korrektur, typischer Fehler', 'tun', () => zeigeInfo('begriffe')), knopf('Windstärken nach Beaufort', 'tun', () => zeigeInfo('bft')), knopf('Welches Wettermodell verwendet wird', 'tun', () => zeigeInfo('beste')), knopf('Windfinder, Windguru, Windy im Vergleich', 'tun', () => zeigeInfo('anbieter')), knopf('Quellen und Rechenweg', 'tun', () => zeigeInfo('quellen'))),
+    Object.assign(mach('div', 'feld', el('h3', 'Erklärungen'), knopf('Rundgang durch die App', 'tun', rundgang), knopf('Karte lesen', 'tun', () => zeigeInfo('lesen')), knopf('Was die App selbst lädt und was fest eingebaut ist', 'tun', () => zeigeInfo('auto')), knopf('Begriffe: mittlerer Wind, Böe, Korrektur, typischer Fehler', 'tun', () => zeigeInfo('begriffe')), knopf('Windstärken nach Beaufort', 'tun', () => zeigeInfo('bft')), knopf('Welches Wettermodell verwendet wird', 'tun', () => zeigeInfo('beste')), knopf('Windfinder, Windguru, Windy im Vergleich', 'tun', () => zeigeInfo('anbieter')), knopf('Quellen und Rechenweg', 'tun', () => zeigeInfo('quellen'))), {id: 'erkl'}),
     el('p', 'Ohne Gewähr. Vor dem Kiten selbst nach Wind und Wetter sehen.', 'klein'),
-    el('p', 'Version der App: 24.12.2026, 14:58 Uhr', 'klein'));
+    el('p', 'Version der App: 24.12.2026, 15:03 Uhr', 'klein'));
 }
 const menueZu = () => { $('menue').hidden = true; $('menueAuf').focus(); };
 // kleinster angezeigter Wert, der zu einer Windstärke gehört
@@ -902,6 +904,82 @@ for (const [om, name, land] of MODELLE) INFO['m:' + om] = [name, 'Wettermodell, 
 function zeigeInfo(i) { $('info').classList.remove('breit'); const [t, ...p] = SEITEN[i] ? SEITEN[i]() : INFO[i]; $('infoT').textContent = t; $('infoP').replaceChildren(...p.map(x => typeof x === 'string' ? el('p', x) : x)); if (!$('info').open) $('info').showModal(); $('info').scrollTop = 0; }
 $('infoX').onclick = $('infoZu').onclick = () => $('info').close(); $('info').addEventListener('click', e => { if (e.target === $('info')) $('info').close(); });
 
+/* ===== RUNDGANG ANFANG: Begrüßung und Rundgang zum Mitmachen. Kommt beim ersten Öffnen, danach über Einstellungen → Erklärungen.
+   Ein Schritt mit tippen geht weiter, sobald sein Ergebnis eingetreten ist (fertig), einer ohne tippen mit dem Knopf „Weiter“. ===== */
+let RUND = null;   // {nr, tag, spot, alt, box, ring, svg}
+const kasten = (q, r = 5) => { const x = typeof q === 'string' ? document.querySelector(q) : q, b = x && x.getBoundingClientRect(); return b && b.width ? [b.x - r, b.y - r, b.width + 2 * r, b.height + 2 * r] : null; };
+const schnitt = (a, b) => { if (!a || !b) return null; const x = Math.max(a[0], b[0]), y = Math.max(a[1], b[1]), w = Math.min(a[0] + a[2], b[0] + b[2]) - x, h = Math.min(a[1] + a[3], b[1] + b[3]) - y; return w > 0 && h > 0 ? [x, y, w, h] : null; };
+// Teil des offenen Spots nach oben rollen, einmal je neu aufgebautem Element
+function rolle(x, feld, oben) { if (x && x !== RUND.alt) { RUND.alt = x; const f = $(feld); f.scrollTop += x.getBoundingClientRect().top - f.getBoundingClientRect().top - oben; } return x; }
+function rundSpot() { // gut erreichbarer Kreis mit Wetterstation, möglichst Nordstrand (Beispiel der Begrüßung)
+  const p = platz(), l = RANG.filter(s => sichtbar().includes(s) && s.ab <= V.k && s.st.length).filter(s => { const [x, y] = px(s.x, s.y); return x > 40 && x < W - 40 && y > p.o + 30 && y < $('fuss').getBoundingClientRect().top - 35; });
+  return l.find(s => s.name.startsWith('Nordstrand')) || l[0] || null;
+}
+const RUNDGANG = [
+  {titel: 'Was diese App besser macht', knopf: 'Rundgang starten', oben: true, text: () => {
+    const so = istSommer(+datum(0).slice(5, 7)), d = (so ? D : WINTER.D).str;
+    return [mach('p', '', el('b', 'Die Vorhersage ist mit Messungen korrigiert. '), 'Wettermodelle liegen an vielen Orten regelmäßig daneben. Beispiel Nordstrand: Dort wehte es ' + (so ? 'von Mai bis September' : 'von Oktober bis April') + ' an Tagen ab 10 Knoten durchschnittlich ' + komma(d.auf) + ' Knoten stärker, als ICON-D2 vom Deutschen Wetterdienst vorhergesagt hatte. Für ' + Object.keys(so ? D : WINTER.D).length + ' Wetterstationen ist dieser Unterschied ausgewertet und schon eingerechnet.'),
+      mach('p', '', el('b', 'Sie ist dadurch nachweislich genauer. '), 'An 16 deutschen Wetterstationen sank der typische Fehler einer Stunde im Durchschnitt von ' + (so ? '3,3' : '3,2') + ' auf 2,3 Knoten.'),
+      mach('p', '', el('b', 'Mehrere Wettermodelle stehen nebeneinander. '), 'Die „Vorhersage“ von Windfinder beruht auf einem einzigen, GFS.'),
+      el('p', 'Spots ohne Wetterstation in der Nähe zeigen die Vorhersage ohne Korrektur.', 'klein')]; },
+    zeig: () => ({nur: [kasten('#gruss', 0)]})},
+  {titel: 'Karte', text: () => ['Jeder Kreis ist ein Kitespot. Die Zahl ist der mittlere Wind ' + (TAG ? 'morgen' : 'heute') + ' von 12 bis 19 Uhr in ' + (EIN.einheit === 'kn' ? 'Knoten (kn)' : ein()) + ', die Farbe die Windstärke. Die Spitze zeigt, wohin der Wind weht. Dicker Rand: Die Vorhersage ist korrigiert.'],
+    tippen: () => 'Tippe jetzt auf den markierten Kreis: ' + RUND.spot.name + '.', fertig: () => OFFEN,
+    zeig: () => { const [x, y] = px(RUND.spot.x, RUND.spot.y), r = 27 * REM(); return {ring: [x - r, y - r, 2 * r, 2 * r]}; }},
+  {titel: 'Wind Stunde für Stunde', text: () => ['Untere Zahl: mittlerer Wind. Obere Zahl: stärkste Böe. Darunter Windrichtung und Uhrzeit. An Spots mit Wetterstation ist die Korrektur ab 4 kn Vorhersage schon eingerechnet.'],
+    fertig: () => !OFFEN, zeig: () => { const x = rolle(document.querySelector('#inhalt .stunden'), 'inhalt', 10); return {ring: x ? schnitt(kasten(x, 6), kasten('#blatt', 0)) : kasten('#inhalt', 0), fest: true}; }},
+  {titel: 'Wettermodelle im Vergleich', text: () => ['Jede Spalte ist ein Wettermodell, jede Zeile eine Stunde. Liegen die Zahlen einer Zeile nah beieinander, sind sich die Modelle einig.' + (/Wind.?finder/.test((document.querySelector('#inhalt .std thead') || {}).textContent) ? ' Auf GFS beruht die „Vorhersage“ von Windfinder.' : ''), 'Darunter folgen der Durchschnitt von 12 bis 19 Uhr, alle Modelle mit ihrem typischen Fehler und Angaben zur Wetterstation.'],
+    fertig: () => !OFFEN, zeig: () => { const x = rolle(document.querySelector('#inhalt .std thead'), 'inhalt', breit() ? 10 : Math.max(10, RUND.box.offsetHeight + 28 - $('inhalt').getBoundingClientRect().top)); return {ring: schnitt(x ? kasten(x.parentNode, 6) : kasten('#inhalt', 0), kasten('#inhalt', 0)), fest: true}; }},
+  {titel: 'Merken und schließen', text: () => ['Der Stern merkt sich diesen Spot. Gemerkte Spots stehen in der Suche und in den Einstellungen ganz oben.'], tippen: () => 'Tippe jetzt auf das × zum Schließen.', fertig: () => !OFFEN, zeig: () => ({ring: kasten('#zu', 0), auch: [kasten('#stern', 0)]})},
+  {titel: 'Heute oder morgen', text: () => ['Links wechselst du den Tag, rechts daneben zwischen mittlerem Wind und stärkster Böe.'], tippen: () => 'Tippe jetzt auf „' + (RUND.tag ? 'Heute' : 'Morgen') + '“.', fertig: () => TAG !== RUND.tag, zeig: () => ({ring: kasten($('tage').children[RUND.tag ? 0 : 1], 4), nur: [kasten('#tage', 0), kasten('#art', 0)]})},
+  {titel: 'Suche', text: () => ['Hier findest du alle ' + ALLE.length + ' Spots, auch bei Tippfehlern.'], tippen: () => 'Tippe jetzt auf das Suchfeld.', fertig: () => !$('treffer').hidden, zeig: () => ({ring: kasten('.oben label', 4)})},
+  {titel: 'Alle Spots', text: () => ['Namen oben eintippen oder einen Spot in der Liste antippen.'], tippen: () => 'Tippe jetzt auf das Zahnrad.', fertig: () => !$('menue').hidden, unten: true, zeig: () => ({ring: kasten('#menueAuf', 4), nur: [kasten('.oben label', 0), kasten('#treffer', 0)]})},
+  {titel: 'Einstellungen und Erklärungen', knopf: 'Fertig', text: () => ['Oben: Einheit, Schriftgröße und Helligkeit ändern. Markiert: Erklärungen zu allen Zahlen und Begriffen. Dort startest du auch diesen Rundgang noch einmal.'], fertig: () => $('menue').hidden, zeig: () => { const x = rolle($('erkl'), 'menueInhalt', innerHeight); return {ring: schnitt(kasten(x, 6), kasten('#menueInhalt', 0)), nur: [kasten('#menueInhalt', 0)], fest: true}; }}
+];
+function rundgang() {
+  if (RUND) return; $('menue').hidden = true; $('treffer').hidden = true; if (OFFEN) zuKlick();
+  const svg = document.createElementNS(SVGN, 'svg'), box = el('section'), ring = el('div'), r = el('div'); r.id = 'rund'; svg.id = 'rundS'; ring.id = 'rundR'; box.id = 'rundT'; box.tabIndex = -1; box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'rundH');
+  svg.append(document.createElementNS(SVGN, 'path'), document.createElementNS(SVGN, 'path')); svg.lastChild.setAttribute('class', 'sperre'); r.append(svg, ring, box); r.style.pointerEvents = 'none'; svg.style.pointerEvents = 'none'; for (const p of svg.children) p.style.pointerEvents = 'fill'; box.style.pointerEvents = 'auto'; document.body.append(r);
+  RUND = {nr: -1, tag: TAG, box, ring, svg, r}; $('suche').inputMode = 'none';   // während des Rundgangs verdeckt keine Bildschirmtastatur die Liste
+  rundSchritt(0); rundBild();
+}
+function rundEnde() {
+  if (!RUND) return; const {r, tag, zeigen} = RUND; RUND = null; if (zeigen) { EIN.zeigen = zeigen; malen(); } r.remove(); $('suche').removeAttribute('inputmode'); $('suche').blur(); $('treffer').hidden = true; $('menue').hidden = true;
+  if (TAG !== tag) { TAG = tag; tage(); fuss(); malen(); if (OFFEN) zeigeSpot(); }   // wieder der Tag wie vor dem Rundgang
+  document.body.classList.remove('rund0', 'rund1'); EIN.rundgang = true; sichern();
+}
+function rundSchritt(nr) {
+  if (nr >= RUNDGANG.length) return rundEnde();
+  document.body.classList.toggle('rund0', !nr); document.body.classList.toggle('rund1', !!nr);
+  if (nr === 1 && !(RUND.spot = rundSpot())) { // Karte steht woanders: zur Küste, sonst ohne Spot weiter
+    if (!RUND.geflogen) { RUND.geflogen = true; if (EIN.zeigen === 'meine') { RUND.zeigen = 'meine'; EIN.zeigen = 'alle'; } Object.assign(V, startsicht()); zeichne(); return rundSchritt(1); }
+    nr = 5;
+  }
+  const s = RUNDGANG[nr], letzter = RUNDGANG.length - 1; RUND.nr = nr; RUND.alt = null;
+  const h = el('h3', s.titel); h.id = 'rundH'; RUND.box.replaceChildren(...(nr ? [mach('div', 'zeile', h, el('span', nr + ' von ' + letzter, 'klein eng'))] : [h]), ...s.text().map(t => typeof t === 'string' ? el('p', t) : t), ...(s.tippen ? [el('p', s.tippen(), 'jetzt')] : []),
+    mach('div', 'zeile fest', nr === letzter ? el('span') : knopf(nr ? 'Rundgang beenden' : 'Überspringen', 'tun', rundEnde), s.tippen ? null : knopf(s.knopf || 'Weiter', 'knopf', () => rundSchritt(nr + 1))));
+  RUND.box.scrollTop = 0; RUND.box.focus({preventScroll: true});
+}
+function rundBild() { // jedes Bild: Schritt erledigt? Aussparungen, Rahmen und Text folgen dem markierten Element
+  if (!RUND) return; requestAnimationFrame(rundBild);
+  let s = RUNDGANG[RUND.nr]; if (s.fertig && s.fertig()) { rundSchritt(RUND.nr + 1); if (!RUND) return; s = RUNDGANG[RUND.nr]; }
+  const z = s.zeig(), ring = z.ring, nur = (z.nur || []).filter(Boolean), offen = [...(ring && !z.fest ? [ring] : []), ...(z.auch || []).filter(Boolean)], w = innerWidth, h = innerHeight, box = RUND.box;
+  const eck = ([x, y, b, t]) => { const e = Math.min(12, b / 2, t / 2), a = 'a' + e + ' ' + e + ' 0 0 1 '; return 'M' + (x + e) + ' ' + y + 'h' + (b - 2 * e) + a + e + ' ' + e + 'v' + (t - 2 * e) + a + -e + ' ' + e + 'h' + (2 * e - b) + a + -e + ' ' + -e + 'v' + (2 * e - t) + a + e + ' ' + -e + 'z'; }, voll = 'M0 0H' + w + 'V' + h + 'H0z';
+  // evenodd: überlappende Flächen würden wieder dunkel, deshalb zählt der Rahmen nur, wenn er in keiner anderen Fläche liegt
+  const hell = [...nur, ...offen, ...(ring && z.fest ? [ring] : [])].filter((a, i, l) => !l.some((b, j) => j !== i && a[0] >= b[0] - 6 && a[1] >= b[1] - 6 && a[0] + a[2] <= b[0] + b[2] + 6 && a[1] + a[3] <= b[1] + b[3] + 6 && (a[2] * a[3] < b[2] * b[3] || i > j)));
+  RUND.svg.firstChild.setAttribute('d', voll + hell.map(eck).join('')); RUND.svg.lastChild.setAttribute('d', voll + offen.map(eck).join(''));
+  RUND.ring.hidden = !ring; RUND.ring.className = s.tippen ? 'puls' : ''; if (ring) Object.assign(RUND.ring.style, {left: ring[0] + 'px', top: ring[1] + 'px', width: ring[2] + 'px', height: ring[3] + 'px'});
+  // Text dorthin, wo er das Markierte nicht verdeckt
+  const bw = box.offsetWidth, bh = box.offsetHeight, mx = x => Math.max(10, Math.min(w - bw - 10, x)), my = y => Math.max(10, Math.min(h - bh - 10, y)); let x = (w - bw) / 2, y;
+  if (s.oben) y = nur[0] ? Math.max(10, (nur[0][1] - bh) / 2) : my((h - bh) / 2);
+  else if (s.unten) { y = h - bh - 14; if (breit()) x = 480; }
+  else { const [a, b, c, d] = ring || [0, 0, w, 0], l = [[a + c / 2 - bw / 2, b + d + 12], [a + c / 2 - bw / 2, b - bh - 12], [a + c + 12, b], [a - bw - 12, b]].map(([p, q], i) => i < 2 ? [mx(p), q] : [p, my(q)]), gut = l.find(([p, q]) => p >= 8 && q >= 8 && p + bw <= w - 8 && q + bh <= h - 8); if (gut) [x, y] = gut; else if (RUND.nr === 1) {   // kleiner Bildschirm, große Schrift: Karte so weit schieben, dass der Kreis unter dem Text liegt
+      x = 10; y = 10; V.y -= (b - bh - 24) / V.k; malen(); } else { x = mx(a + c / 2 - bw / 2); y = b > h - b - d ? 10 : h - bh - 10; } }
+  box.style.left = mx(x) + 'px'; box.style.top = my(y) + 'px';
+}
+addEventListener('keydown', e => { if (RUND && e.key === 'Escape') { e.stopPropagation(); rundEnde(); } }, true);
+/* ===== RUNDGANG ENDE ===== */
+
 // ----- Start -----
 $('widmung').replaceChildren(WIDMUNG, schafreihe()); tage(); fuss();
 dunkel.addEventListener('change', aussehen); addEventListener('resize', groesse);
@@ -935,11 +1013,13 @@ function wechseln() {
 addEventListener('online', () => { if (KWSTAND === 'fehler') KWSTAND = ''; kartenwind(); if (OFFEN) laden(OFFEN); });
 addEventListener('pagehide', () => { EIN.ort = [V.x, V.y, V.k]; sichern(); });
 if (document.fonts) document.fonts.ready.then(malen);
-aussehen(); groesse(); { const [, a, b, c, d] = GEBIET.kueste, p = platz(), k = Math.min((W - p.l - p.r) / (c - a), (H - p.o - p.u) / (my(d) - my(b))); Object.assign(V, {k, x: (a + c) / 2 - (p.l - p.r) / 2 / k, y: (my(b) + my(d)) / 2 + (p.o - p.u) / 2 / k}); if (EIN.start === 'zuletzt' && EIN.ort) [V.x, V.y, V.k] = EIN.ort; malen(); }
+function startsicht() { const [, a, b, c, d] = GEBIET.kueste, p = platz(), k = Math.min((W - p.l - p.r) / (c - a), (H - p.o - p.u) / (my(d) - my(b))); return {k, x: (a + c) / 2 - (p.l - p.r) / 2 / k, y: (my(b) + my(d)) / 2 + (p.o - p.u) / 2 / k}; }
+aussehen(); groesse(); { Object.assign(V, startsicht()); if (EIN.start === 'zuletzt' && EIN.ort) [V.x, V.y, V.k] = EIN.ort; malen(); }
 let ORT = null; try { ORT = JSON.parse(sessionStorage.getItem('iswindort')); sessionStorage.removeItem('iswindort'); } catch (e) { /* dann Startansicht */ }
 if (ORT) { [V.x, V.y, V.k] = ORT; malen(); }   // nach dem Wechsel auf eine neue Fassung bleibt der Ausschnitt
 kartenwind();
 { const s = ALLE.find(s => '#' + s.id === location.hash); if (s) { history.replaceState(null, '', location.pathname + location.search); oeffne(s, false, !ORT); } else if (location.hash) history.replaceState(null, '', location.pathname + location.search); }
+if (!EIN.rundgang && !OFFEN) rundgang();
 </script>
 </body>
 </html>
