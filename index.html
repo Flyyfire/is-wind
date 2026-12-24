@@ -318,17 +318,17 @@ async function alleModelle(s) {
   return h;
 }
 const standText = () => { const tag = z => new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Berlin'}).format(z), d = tag(KWZEIT); return ' Gezeigt wird die Vorhersage von ' + (d === datum(0) ? 'heute' : d === datum(-1) ? 'gestern' : berlin({day: 'numeric', month: 'numeric'}).format(KWZEIT)) + ', ' + berlin({hour: '2-digit', minute: '2-digit'}).format(KWZEIT) + ' Uhr.'; };
-async function laden(s, neu) {
+async function laden(s, neu, still) {   // still: die alten Werte bleiben stehen, bis die neuen da sind
   const url = adresse(s), alt = VORRAT.get(url);
   if (alt && !neu && (alt.stand === 'laedt' || (alt.stand === 'da' && Date.now() - alt.zeit < 36e5 && alt.tag === datum(0)))) return;
-  const v = {stand: 'laedt', zeit: Date.now(), tag: datum(0)}; VORRAT.set(url, v); if (OFFEN === s) zeigeSpot();
+  const v = {stand: 'laedt', zeit: Date.now(), tag: datum(0)}; if (still) alt.versuch = Date.now(); else { VORRAT.set(url, v); if (OFFEN === s) zeigeSpot(); }
   const st = s.st.length && STATION[s.st[s.wahl][0]];
   try {
     const [a, q] = await Promise.allSettled([alleModelle(s), st && st.d2 ? holen(BASE + zonen([zone(s)]) + '&models=dwd_icon_d2_native,gfs_global&latitude=' + st.d2[0] + '&longitude=' + st.d2[1]) : null]);
     if (a.status === 'rejected') throw a.reason; v.h = a.value; VORRAT.set(adresse(s), v);
     if (st && st.d2) for (const k of Object.keys(v.h)) if (k.endsWith('_native')) { if (q.value) v.h[k] = q.value.hourly[k]; else delete v.h[k]; }   // dort zählt nur der eigene Abrufpunkt
     v.stand = 'da'; v.zeit = Date.now();
-  } catch (e) { v.dienst = !!e.dienst; v.stand = 'fehler'; }
+  } catch (e) { if (still) return; v.dienst = !!e.dienst; v.stand = 'fehler'; }
   if (OFFEN === s) zeigeSpot();
   if (AUS.size) kartenwind();
 }
@@ -765,17 +765,41 @@ $('infoX').onclick = $('infoZu').onclick = () => $('info').close(); $('info').ad
 // ----- Start -----
 $('widmung').textContent = WIDMUNG; tage(); fuss();
 dunkel.addEventListener('change', aussehen); addEventListener('resize', groesse);
-document.addEventListener('visibilitychange', () => { if (document.hidden) { EIN.ort = [V.x, V.y, V.k]; sichern(); return; } neuerTag(); kartenwind(); if (OFFEN) { zeigeSpot(); laden(OFFEN); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { EIN.ort = [V.x, V.y, V.k]; sichern(); return; } neuerTag(); kartenwind(); if (OFFEN) { zeigeSpot(); laden(OFFEN); } if (Date.now() - BERUEHRT > 18e5) neueFassung(); });
 // Bleibt die App über Mitternacht offen: wieder „Heute“ und neue Vorhersage. Kommt das Netz zurück: nachladen
 let TAGDATUM = datum(0);
 function neuerTag() { if (TAGDATUM === datum(0)) return false; TAGDATUM = datum(0); TAG = stunde() >= 19 ? 1 : 0; tage(); fuss(); malen(); return true; }
-setInterval(() => { if (!document.hidden && neuerTag()) { kartenwind(); if (OFFEN) { zeigeSpot(); laden(OFFEN); } } }, 3e4);
+// Solange die App offen ist: Windwerte stündlich neu, nach einem Fehlschlag frühestens nach 10 Minuten wieder
+function auffrischen() {
+  if (document.hidden) return; if (neuerTag()) { kartenwind(); if (OFFEN) { zeigeSpot(); laden(OFFEN); } return; }
+  if (navigator.onLine === false) return; const jetzt = Date.now(), v = OFFEN && VORRAT.get(adresse(OFFEN));
+  if (jetzt - KWVERSUCH > 6e5 && (KWSTAND === 'da' ? jetzt - KWZEIT >= 36e5 : KWSTAND !== 'laedt')) kartenwind();
+  if (v && jetzt - (v.versuch || v.zeit) > 6e5) { if (v.stand === 'fehler') laden(OFFEN); else if (v.stand === 'da' && jetzt - v.zeit >= 36e5) laden(OFFEN, true, true); }
+  if (jetzt - GEPRUEFT > 36e5) neueFassung(); else if (jetzt - BERUEHRT > 18e5) wechseln();
+}
+setInterval(auffrischen, 3e4);
+// Neue Fassung der App: beim Öffnen kommt sie von selbst. Bleibt die Seite im Browser offen, wird nach neuen Fassungen gesehen und
+// nur gewechselt, wenn niemand dabei ist (30 Minuten nicht berührt oder weggelegt). Die Android-App holt sie selbst.
+let BERUEHRT = Date.now(), GEPRUEFT = Date.now(), NEUER = '';
+for (const a of ['pointerdown', 'keydown', 'wheel']) addEventListener(a, () => { BERUEHRT = Date.now(); }, {capture: true, passive: true});
+async function neueFassung() {
+  if (!/^http/.test(location.protocol) || window.IsWindApp) return; GEPRUEFT = Date.now();
+  try { const r = await fetch(location.pathname, {method: 'HEAD', cache: 'no-store'}), z = r.ok && Date.parse(r.headers.get('last-modified')); if (z > Date.parse(document.lastModified) + 1000 && sessionStorage.getItem('iswindfassung') !== String(z)) NEUER = String(z); } catch (e) { return; }
+  if (Date.now() - BERUEHRT > 18e5) wechseln();
+}
+function wechseln() {
+  if (!NEUER || document.hidden || navigator.onLine === false || $('info').open || !$('menue').hidden) return;
+  try { sessionStorage.setItem('iswindfassung', NEUER); sessionStorage.setItem('iswindort', JSON.stringify([V.x, V.y, V.k])); } catch (e) { return; }   // ohne Speicher nicht wechseln, sonst droht eine Schleife
+  location.reload();
+}
 addEventListener('online', () => { if (KWSTAND === 'fehler') KWSTAND = ''; kartenwind(); if (OFFEN) laden(OFFEN); });
 addEventListener('pagehide', () => { EIN.ort = [V.x, V.y, V.k]; sichern(); });
 if (document.fonts) document.fonts.ready.then(malen);
 aussehen(); groesse(); { const [, a, b, c, d] = GEBIET.kueste, p = platz(), k = Math.min((W - p.l - p.r) / (c - a), (H - p.o - p.u) / (my(d) - my(b))); Object.assign(V, {k, x: (a + c) / 2 - (p.l - p.r) / 2 / k, y: (my(b) + my(d)) / 2 + (p.o - p.u) / 2 / k}); if (EIN.start === 'zuletzt' && EIN.ort) [V.x, V.y, V.k] = EIN.ort; malen(); }
+let ORT = null; try { ORT = JSON.parse(sessionStorage.getItem('iswindort')); sessionStorage.removeItem('iswindort'); } catch (e) { /* dann Startansicht */ }
+if (ORT) { [V.x, V.y, V.k] = ORT; malen(); }   // nach dem Wechsel auf eine neue Fassung bleibt der Ausschnitt
 kartenwind();
-{ const s = ALLE.find(s => '#' + s.id === location.hash); if (s) { history.replaceState(null, '', location.pathname + location.search); oeffne(s, false, true); } else if (location.hash) history.replaceState(null, '', location.pathname + location.search); }
+{ const s = ALLE.find(s => '#' + s.id === location.hash); if (s) { history.replaceState(null, '', location.pathname + location.search); oeffne(s, false, !ORT); } else if (location.hash) history.replaceState(null, '', location.pathname + location.search); }
 </script>
 </body>
 </html>
