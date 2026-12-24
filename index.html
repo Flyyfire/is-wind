@@ -729,7 +729,8 @@ function menue() {
     feld('Helligkeit', 'farbe', [['auto', 'wie Handy'], ['hell', 'hell'], ['dunkel', 'dunkel']], aussehen),
     knopf('Einstellungen zurücksetzen', 'tun', () => { Object.assign(EIN, {einheit: 'kn', farbe: 'auto', schrift: 'mittel', zeigen: 'alle', start: 'kueste'}); sichern(); aussehen(); fuss(); if (OFFEN) zeigeSpot(); menue(); }),
     mach('div', 'feld', el('h3', 'Erklärungen'), knopf('Karte lesen', 'tun', () => zeigeInfo('lesen')), knopf('Begriffe: mittlerer Wind, Böe, Korrektur, typischer Fehler', 'tun', () => zeigeInfo('begriffe')), knopf('Windstärken nach Beaufort', 'tun', () => zeigeInfo('bft')), knopf('Welches Wettermodell verwendet wird', 'tun', () => zeigeInfo('beste')), knopf('Windfinder, Windguru, Windy im Vergleich', 'tun', () => zeigeInfo('anbieter')), knopf('Quellen und Rechenweg', 'tun', () => zeigeInfo('quellen'))),
-    el('p', 'Ohne Gewähr. Vor dem Kiten selbst nach Wind und Wetter sehen.', 'klein'));
+    el('p', 'Ohne Gewähr. Vor dem Kiten selbst nach Wind und Wetter sehen.', 'klein'),
+    el('p', 'Version der App: 24.12.2026, 13:22 Uhr', 'klein'));
 }
 const menueZu = () => { $('menue').hidden = true; $('menueAuf').focus(); };
 // kleinster angezeigter Wert, der zu einer Windstärke gehört
