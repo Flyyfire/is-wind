@@ -691,15 +691,15 @@ function wschaf(g, lehn, art) {
   m('path', strich(`M31 30Q${36 + 6 * g} ${36 - 10 * g} ${40 + 7 * g} ${38 - 11 * g}`, haut, 5));
   m('ellipse', {cx: 24, cy: 36, rx: 10, ry: 13, fill: haut, transform: 'rotate(18 24 36)'});
   if (art === 'schlaf') { m('path', strich('M17.5 33q3 2.4 6 0', '#fff', 1.5)); m('path', strich('M17 43.5h4.5', '#fff', 1.3)); }
-  else if (fest) { m('path', strich('M17 30l6 3-6 3', '#fff', 1.7)); m('path', strich('M14.5 42.5l2 2 2-2 2 2 2-2 2 2', '#fff', 1.4)); m('path', strich('M27 27l5-3', '#fff', 1.4)); }
-  else if (g < .75) { m('circle', {cx: 21, cy: 33, r: 2.8, fill: '#fff'}); m('circle', {cx: 20.4, cy: 33.4, r: 1.3, fill: '#111'}); m('path', strich('M16 43q3 2.5 6 .5', '#fff', 1.3)); }
-  else { m('path', strich('M18 31l5 2.5-5 2.5', '#fff', 1.6)); m('path', strich('M16 44q3-2 6 0', '#fff', 1.3)); }
+  else { // je mehr Wind, desto fröhlicher: Lächeln wird breiter, ab viel Wind lachende Augen, am Busch offener lachender Mund
+    if (g < .6) { m('circle', {cx: 21, cy: 33, r: 2.8, fill: '#fff'}); m('circle', {cx: 20.4, cy: 33.4, r: 1.3, fill: '#111'}); } else m('path', strich('M17 34q3.2-4.2 6.4 0', '#fff', 1.7));
+    if (fest) m('path', {d: 'M16.5 39h8.5q-.9 6.4-4.25 6.4t-4.25-6.4z', fill: '#fff'}); else m('path', strich(`M${(17.5 - g).toFixed(1)} 41q${(3 + g).toFixed(1)} ${(2 + 3.5 * g).toFixed(1)} ${(6 + 2 * g).toFixed(1)} 0`, '#fff', 1.4));
+  }
   if (fest) { const [a, b] = ort(39, 55), [c, d] = ort(45, 57); m('path', strich(`M${a.toFixed(1)} ${b.toFixed(1)}L15 57L10 52M${c.toFixed(1)} ${d.toFixed(1)}L13 65L8 61`, haut, 4.5), s); }   // Vorderbeine um den Stamm, vor dem Rumpf gezeichnet
   if (art === 'schlaf') for (const [x, y, k] of [[30, 16, 13], [42, 8, 17], [57, -1, 22]]) { const t = m('text', {x, y, 'font-size': k, 'font-weight': 700, fill: luft, 'font-family': 'sans-serif'}, s); t.textContent = 'z'; }
-  if (fest) for (const [x, y] of [[50, 12], [60, 6]]) m('path', {d: `M${x} ${y}q-3 5 0 6.5q3-1.5 0-6.5`, fill: luft}, s);
   return s;
 }
-const schafreihe = () => { const d = el('div', null, 'schafreihe'); d.append(wschaf(1, 0, 'fest'), wschaf(1, 22), wschaf(.7, 14), wschaf(.35, 7), wschaf(0, 0, 'schlaf')); d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'Fünf Schafe, der Wind kommt von links: Das linke hat keine Locken mehr und klammert sich an einem Busch fest, die nächsten stemmen sich schräg gegen den Wind, das rechte schläft lockig im Stehen'); return d; };
+const schafreihe = () => { const d = el('div', null, 'schafreihe'); d.append(wschaf(1, 0, 'fest'), wschaf(1, 22), wschaf(.7, 14), wschaf(.35, 7), wschaf(0, 0, 'schlaf')); d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'Fünf Schafe, der Wind kommt von links: Das linke hat keine Locken mehr, klammert sich an einem Busch fest und lacht, die nächsten stemmen sich schräg gegen den Wind, das rechte schläft lockig im Stehen'); return d; };
 // ----- Stunde für Stunde -----
 /* Korrigierter Wind eines Modells zu einer vollen Stunde. Die Korrektur ist die des Tages (Windrichtung des Durchschnitts von 12 bis 19 Uhr), der Anteil richtet sich nach dem Wind der Stunde.
    null: für diese Stunde keine Korrektur (Tag nicht korrigiert, Station ohne Auswertung für schwachen Wind, Modell hier nicht verglichen, unter 4 kn) */
@@ -842,7 +842,7 @@ function menue() {
     knopf('Einstellungen zurücksetzen', 'tun', () => { Object.assign(EIN, {einheit: 'kn', farbe: 'auto', schrift: 'mittel', zeigen: 'alle', start: 'kueste'}); sichern(); aussehen(); fuss(); if (OFFEN) zeigeSpot(); menue(); }),
     mach('div', 'feld', el('h3', 'Erklärungen'), knopf('Karte lesen', 'tun', () => zeigeInfo('lesen')), knopf('Was die App selbst lädt und was fest eingebaut ist', 'tun', () => zeigeInfo('auto')), knopf('Begriffe: mittlerer Wind, Böe, Korrektur, typischer Fehler', 'tun', () => zeigeInfo('begriffe')), knopf('Windstärken nach Beaufort', 'tun', () => zeigeInfo('bft')), knopf('Welches Wettermodell verwendet wird', 'tun', () => zeigeInfo('beste')), knopf('Windfinder, Windguru, Windy im Vergleich', 'tun', () => zeigeInfo('anbieter')), knopf('Quellen und Rechenweg', 'tun', () => zeigeInfo('quellen'))),
     el('p', 'Ohne Gewähr. Vor dem Kiten selbst nach Wind und Wetter sehen.', 'klein'),
-    el('p', 'Version der App: 24.12.2026, 14:10 Uhr', 'klein'));
+    el('p', 'Version der App: 24.12.2026, 14:24 Uhr', 'klein'));
 }
 const menueZu = () => { $('menue').hidden = true; $('menueAuf').focus(); };
 // kleinster angezeigter Wert, der zu einer Windstärke gehört
