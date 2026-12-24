@@ -294,7 +294,7 @@ const adresse = s => BASE + zonen([zone(s)]) + '&models=' + MODELLE.map(m => m[0
 async function holen(url, noch = 1) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), 9000);
   try { const r = await fetch(url, {signal: c.signal}); if (!r.ok) throw Object.assign(new Error('Antwort ' + r.status), {dienst: true}); return await r.json(); }
-  catch (e) { if (noch) { clearTimeout(t); return holen(url, noch - 1); } throw e; } finally { clearTimeout(t); }
+  catch (e) { if (noch && !e.dienst) { clearTimeout(t); return holen(url, noch - 1); } throw e; } finally { clearTimeout(t); }
 }
 async function laden(s, neu) {
   const url = adresse(s), alt = VORRAT.get(url);
@@ -310,25 +310,29 @@ async function laden(s, neu) {
   if (OFFEN === s) zeigeSpot();
 }
 const KARTENWIND = new Map();   // Punkt -> Stundenwerte des empfohlenen Modells
-let KWZEIT = 0, KWSTAND = '', KWDIENST = false;
+let KWZEIT = 0, KWSTAND = '', KWDIENST = false, KWVERSUCH = 0;
 const kmodell = (s, tag = TAG) => s.st.length ? modellVon(STATION[s.st[s.wahl][0]], +datum(tag).slice(5, 7)) : s.om || 'dwd_icon_d2_native', kpunkt = (s, tag) => { const om = kmodell(s, tag); return dpunkt(s, om); };
 const dpunkt = (s, om) => om + '|' + ((om === 'dwd_icon_d2_native' && s.st.length && STATION[s.st[s.wahl][0]].d2) || punkt(s)).join('|'), dreiFuer = s => { const m = s.st.length && MORGEN[istSommer(+datum(1).slice(5, 7)) ? 's' : 'w'][s.st[s.wahl][0]]; return m && m[5] != null; };
 async function kartenwind(neu) {
   if (KWSTAND === 'laedt') return;
-  if (!neu && !KWZEIT) try { const a = JSON.parse(localStorage.getItem('iswindwind') || 'null'); if (a && a.tag === datum(0) && Date.now() - a.zeit < 36e5) { a.p.forEach(x => KARTENWIND.set(...x)); KARTENWIND.tag = a.tag; KWZEIT = a.zeit; KWSTAND = 'da'; fuss(); malen(); if (OFFEN) zeigeSpot(); return; } } catch (e) { /* dann laden */ }
-  if (!neu && KWSTAND === 'da' && Date.now() - KWZEIT < 36e5 && KARTENWIND.tag === datum(0)) return;
-  KWSTAND = 'laedt'; fuss(); const p = new Map(); for (const s of ALLE) { for (const tag of [0, 1]) { const k = kpunkt(s, tag); p.set(k, [...k.split('|'), zone(s)]); } if (dreiFuer(s)) for (const om of DREI) p.set(dpunkt(s, om), [...dpunkt(s, om).split('|'), zone(s)]); }
+  if (!neu && !KWZEIT) try { const a = JSON.parse(localStorage.getItem('iswindwind') || 'null'); if (a && a.tag === datum(0) && Date.now() - a.zeit < 36e5) { a.p.forEach(x => KARTENWIND.set(...x)); KARTENWIND.tag = a.tag; KWZEIT = a.zeit; KWSTAND = 'da'; fuss(); malen(); if (OFFEN) zeigeSpot(); } } catch (e) { /* dann laden */ }
+  // Jeder Ort zählt beim Dienst als ein Abruf: nach einer Ablehnung eine Minute warten, die Modelle für das Mittel erst laden, wenn „Morgen“ gewählt ist
+  if (KWDIENST && Date.now() - KWVERSUCH < 6e4) return;
+  const frisch = (KWSTAND === 'da' || KWSTAND === 'teils') && Date.now() - KWZEIT < 36e5 && KARTENWIND.tag === datum(0);
+  const p = new Map(); for (const s of ALLE) { for (const tag of [0, 1]) { const k = kpunkt(s, tag); p.set(k, [...k.split('|'), zone(s)]); } if (TAG && dreiFuer(s)) for (const om of DREI) p.set(dpunkt(s, om), [...dpunkt(s, om).split('|'), zone(s)]); }
+  if (frisch && !neu) for (const k of [...p.keys()]) if (KARTENWIND.has(k)) p.delete(k);
+  if (!p.size) return; const teil = frisch && !neu; KWSTAND = 'laedt'; KWVERSUCH = Date.now(); KWDIENST = false; fuss();
   if (KARTENWIND.tag !== datum(0) || Date.now() - KWZEIT > 216e5) KARTENWIND.clear();
   const zeigen = () => { fuss(); malen(); if (OFFEN) zeigeSpot(); };
   // jedes Modell für sich: Was da ist, erscheint sofort, ein Ausfall betrifft nur seine Spots
   const arten = [...new Set([...p.values()].map(x => x[0]))], gut = await Promise.all(arten.map(async om => {
     const l = [...p].filter(x => x[1][0] === om);
-    try { const a = [].concat(await holen(BASE + zonen(l.map(x => x[1][3])) + '&models=' + om + '&latitude=' + l.map(x => x[1][1]).join(',') + '&longitude=' + l.map(x => x[1][2]).join(','))); l.forEach((x, i) => KARTENWIND.set(x[0], a[i].hourly)); KWZEIT = Date.now(); KARTENWIND.tag = datum(0); zeigen(); return true; } catch (e) { KWDIENST = !!e.dienst; return false; }
+    try { const a = [].concat(await holen(BASE + zonen(l.map(x => x[1][3])) + '&models=' + om + '&latitude=' + l.map(x => x[1][1]).join(',') + '&longitude=' + l.map(x => x[1][2]).join(','))); l.forEach((x, i) => KARTENWIND.set(x[0], a[i].hourly)); if (!teil) KWZEIT = Date.now(); KARTENWIND.tag = datum(0); zeigen(); return true; } catch (e) { KWDIENST = KWDIENST || !!e.dienst; return false; }
   }));
-  KWSTAND = gut.every(Boolean) ? 'da' : gut.some(Boolean) ? 'teils' : 'fehler';
+  KWSTAND = gut.every(Boolean) ? 'da' : gut.some(Boolean) || teil ? 'teils' : 'fehler';
   if (KWSTAND === 'teils') for (const [k, x] of p) if (!gut[arten.indexOf(x[0])]) KARTENWIND.delete(k);   // keine alten Zahlen unter neuer Uhrzeit
   if (KWSTAND === 'da') try { localStorage.setItem('iswindwind', JSON.stringify({tag: datum(0), zeit: KWZEIT, p: [...KARTENWIND]})); } catch (e) { /* ohne Speicher */ }
-  zeigen();
+  zeigen(); if (KWSTAND === 'da' && TAG) kartenwind();   // „Morgen“ während des Ladens gewählt
 }
 const kstunden = s => KARTENWIND.get(kpunkt(s));
 // Tageswerte aus dem Kartenabruf, für morgen auch die beiden anderen Modelle des Mittels
@@ -406,7 +410,7 @@ cv.addEventListener('keydown', e => { const s = 60 / V.k, t = {ArrowLeft: [-s, 0
 // ----- Spot öffnen -----
 let OFFEN = null, TAG = stunde() >= 19 ? 1 : 0, ART = 'w';   // ART: Zahl auf der Karte, w = mittlerer Wind, g = stärkste Böe
 const kartenzahl = e => ART === 'g' ? e.g : e.w;
-function tage() { $('tage').replaceChildren(...umschalter([[0, 'Heute'], [1, 'Morgen']], TAG, w => { TAG = w; tage(); fuss(); malen(); if (OFFEN) zeigeSpot(); }).children); $('art').replaceChildren(...umschalter([['w', 'mittlerer Wind'], ['g', 'stärkste Böe']], ART, w => { ART = w; tage(); fuss(); malen(); }).children); }
+function tage() { $('tage').replaceChildren(...umschalter([[0, 'Heute'], [1, 'Morgen']], TAG, w => { TAG = w; tage(); fuss(); malen(); if (OFFEN) zeigeSpot(); if (w) kartenwind(); }).children); $('art').replaceChildren(...umschalter([['w', 'mittlerer Wind'], ['g', 'stärkste Böe']], ART, w => { ART = w; tage(); fuss(); malen(); }).children); }
 function oeffne(s, vomVerlauf, hin) {
   const war = OFFEN; OFFEN = s; $('treffer').hidden = true; $('suche').blur(); $('blatt').classList.add('auf'); zeigeSpot(); $('inhalt').scrollTop = 0; $('name').focus({preventScroll: true});
   if (!vomVerlauf) history[war ? 'replaceState' : 'pushState']({spot: s.id}, '', '#' + s.id);
@@ -704,7 +708,7 @@ const menueZu = () => { $('menue').hidden = true; $('menueAuf').focus(); };
 const abWind = b => { if (!b) return 0; if (EIN.einheit === 'kmh') return BFT[b - 1] + (b > 1 ? 1 : 0); let k = 0; while (bft(k) < b) k++; return Math.round(k * EINHEIT[EIN.einheit][2]); };
 // Fußzeile: Farbskala und Stand
 function fuss() {
-  $('netz').hidden = KWSTAND !== 'fehler'; $('netzT').textContent = (navigator.onLine === false || !KWDIENST ? 'Keine Internetverbindung.' : 'Vorhersagedienst gestört.') + (KARTENWIND.size ? ' Die Windwerte sind nicht aktuell.' : ' Deshalb zeigt die Karte keine Windwerte.');
+  $('netz').hidden = KWSTAND !== 'fehler'; $('netzT').textContent = (navigator.onLine === false || !KWDIENST ? 'Keine Internetverbindung.' : 'Vorhersagedienst gestört. In einer Minute noch einmal versuchen.') + (KARTENWIND.size ? ' Die Windwerte sind nicht aktuell.' : ' Deshalb zeigt die Karte keine Windwerte.');
   $('skalaT').textContent = (ART === 'g' ? 'Stärkste Böe' : 'Mittlerer Wind') + ' ' + (TAG ? 'morgen' : 'heute') + ', 12 bis 19 Uhr, in ' + ein();
   $('skalaR').textContent = KWSTAND === 'laedt' && !KWZEIT ? 'Vorhersage lädt …' : KWSTAND === 'fehler' ? '' : KWZEIT ? 'Geladen um ' + berlin({hour: '2-digit', minute: '2-digit'}).format(KWZEIT) + ' Uhr.' : '';
   $('stufen').replaceChildren(...FARBE.map(([b, f], i) => { const v = abWind(b), x = el('i', b === 8 ? 'ab ' + v : v + '–' + (abWind(FARBE[i + 1][0]) - 1)); x.style.background = f; x.style.color = '#10242e'; return x; }));
