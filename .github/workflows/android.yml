@@ -3,7 +3,7 @@ name: Android-App bauen und prüfen
 # Ergebnis (unsignierte APK, Bericht, Bilder) landet auf dem Zweig, der den Lauf ausgelöst hat, unter android/ergebnis/.
 on:
   push:
-    branches: [ 'claude/project-thread-3hmvy1' ]
+    branches: [ 'claude/project-thread-y53qgz' ]
     paths: [ 'android/**', '.github/workflows/android.yml', '!android/ergebnis/**' ]
 permissions:
   contents: write
@@ -27,14 +27,25 @@ jobs:
           cd android
           gradle --no-daemon assembleDebug -Pseite=/tmp/alt
           cp app/build/outputs/apk/debug/app-debug.apk /tmp/test.apk
-          mkdir -p /tmp/neu && cp ../*.png ../manifest.webmanifest /tmp/neu/ && curl -sSf https://flyyfire.github.io/is-wind/ -o /tmp/neu/index.html
+          mkdir -p /tmp/neu && cp ../*.png ../manifest.webmanifest /tmp/neu/ && cp ../index.html /tmp/neu/
           gradle --no-daemon lintRelease assembleRelease -Pseite=/tmp/neu
           cp app/build/outputs/apk/release/app-release-unsigned.apk ergebnis/is-wind-unsigniert.apk
       - name: KVM freigeben
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - name: Emulator
+      - name: Emulator Android 13
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_4
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          disable-animations: true
+          script: bash android/test/lauf.sh /tmp/test.apk android/ergebnis/android13
+      - name: Emulator Android 14
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -44,9 +55,7 @@ jobs:
           profile: pixel_4
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           disable-animations: true
-          script: |
-            adb install /tmp/test.apk
-            mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i playwright >/dev/null && cp $GITHUB_WORKSPACE/android/test/pruefe.mjs . && timeout 400 node pruefe.mjs $GITHUB_WORKSPACE/android/ergebnis 2>&1 | tee $GITHUB_WORKSPACE/android/ergebnis/lauf.txt
+          script: bash android/test/lauf.sh /tmp/test.apk android/ergebnis/android14
       - name: Ergebnis ablegen
         if: always()
         run: |

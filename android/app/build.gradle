@@ -7,9 +7,13 @@ android {
     applicationId 'de.iswind.app'
     minSdk 29
     targetSdk 34        // ab 35 liegt die Seite unter der Statusleiste
-    versionCode 1       // bei jeder neuen APK erhöhen, sonst installiert Android sie nicht über die alte
-    versionName '1.0'
+    versionCode 2       // bei jeder neuen APK erhöhen, sonst installiert Android sie nicht über die alte
+    versionName '2.0'
+    buildConfigField 'String', 'QUELLE', '"https://flyyfire.github.io/is-wind/"'
   }
+  buildFeatures { buildConfig true }
+  // Die Test-APK holt die Seite vom Arbeitszweig, damit sie vor dem Veröffentlichen geprüft werden kann
+  buildTypes { debug { buildConfigField 'String', 'QUELLE', '"https://raw.githubusercontent.com/Flyyfire/is-wind/claude/project-thread-y53qgz/index.html"' } }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
   // Die mitgelieferte Fassung für den ersten Start ohne Netz: -Pseite=<Ordner>, sonst die Seite aus diesem Repository
   sourceSets { main.assets.srcDirs = [layout.buildDirectory.dir('seite').get().asFile] }

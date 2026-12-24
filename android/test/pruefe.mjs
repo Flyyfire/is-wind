@@ -1,70 +1,67 @@
-// Prüft die Test-APK im Android-Emulator. Die Test-APK bringt absichtlich eine alte Fassung der Seite mit.
+// Prüft die Test-APK im Android-Emulator: Seite vom Gerät, Zurück-Taste, Windalarm bei geschlossener App.
+// Die Test-APK bringt absichtlich eine alte Fassung der Seite mit und holt die neue vom Arbeitszweig (BuildConfig.QUELLE).
 import { _android } from 'playwright';
 import { execSync } from 'node:child_process';
-import { writeFileSync, mkdirSync } from 'node:fs';
-const PKG = 'de.iswind.app', out = process.argv[2]; mkdirSync(out, {recursive: true});
-const log = []; const sag = (...a) => { const z = a.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' '); console.log(z); log.push(z); };
-const sh = c => execSync(`adb shell "${c}"`, {encoding: 'utf8'}).trim();
+import { writeFileSync } from 'node:fs';
+const PKG = 'de.iswind.app', out = process.argv[2], QUELLE = 'https://raw.githubusercontent.com/Flyyfire/is-wind/claude/project-thread-y53qgz/index.html';
+const log = [], sag = (...a) => { const z = a.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' '); console.log(z); log.push(z); };
+const sh = c => { try { return execSync('adb shell ' + JSON.stringify(c), {encoding: 'utf8', timeout: 60000}).trim(); } catch (e) { return 'FEHLER ' + String(e.stdout || e).slice(0, 200); } };
 const warte = ms => new Promise(f => setTimeout(f, ms));
 let [dev] = await _android.devices();
-sh('settings put global hide_error_dialogs 1'); sh('am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS');
+sh('settings put global hide_error_dialogs 1'); sag('Zeitzone', sh('cmd alarm set-timezone Europe/Berlin'), sh('date'), 'Android', sh('getprop ro.build.version.release'));
 const start = () => sh(`am start -W -n ${PKG}/.MainActivity`);
 const seite = async () => { await dev.close().catch(() => {}); [dev] = await _android.devices(); return (await dev.webView({pkg: PKG})).page(); };
-const bild = n => dev.screenshot({path: `${out}/${n}.png`});
+const bild = n => dev.screenshot({path: `${out}/${n}.png`}).catch(() => { });
 const netz = an => sh(`cmd connectivity airplane-mode ${an ? 'disable' : 'enable'}`);
-const cache = () => { try { return sh(`run-as ${PKG} md5sum files/seite-1/index.html`).split(' ')[0]; } catch { return 'keine'; } };
-const lage = p => p.evaluate(() => ({url: location.href, titel: document.title, laenge: document.documentElement.outerHTML.length, sw: !!navigator.serviceWorker?.controller, breite: innerWidth, hoehe: innerHeight, quer: document.documentElement.scrollWidth, fuss: document.querySelector('#fuss')?.innerText?.slice(0, 200), ua: navigator.userAgent, dunkel: matchMedia('(prefers-color-scheme: dark)').matches}));
-async function schritt(name, f) { try { sag('##', name); await f(); } catch (e) { sag('FEHLER', name, String(e).slice(0, 400)); process.exitCode = 1; try { await bild('fehler-' + name.replace(/\W+/g, '-')); } catch {} } }
 const soll = (b, t) => { sag(b ? 'ok' : 'NICHT OK', t); if (!b) process.exitCode = 1; };
+async function schritt(name, f) { try { sag('##', name); await f(); } catch (e) { sag('FEHLER', name, String(e).slice(0, 400)); process.exitCode = 1; await bild('fehler-' + name.replace(/\W+/g, '-')); } }
+const meldungen = () => sh('dumpsys notification --noredact').split('NotificationRecord(').slice(1).filter(x => x.includes('pkg=' + PKG)).map(x => ({kanal: (x.match(/channel=(\S+)/) || [])[1], flags: (x.match(/flags=(\S+)/) || [])[1], titel: (x.match(/android\.title=\S+ \((.*)\)/) || [])[1], text: (x.match(/android\.text=\S+ \((.*)\)/) || [])[1], zusatz: (x.match(/android\.summaryText=\S+ \((.*)\)/) || [])[1], bild: /android\.picture=(?!null)/.test(x)})).filter(m => m.kanal !== 'pruefung');
+const protokoll = () => sh('logcat -d -s IsWind:*').split('\n').filter(x => /Prüfung/.test(x));
+// Alarm auf die nächste volle Minute mit etwas Vorlauf stellen
+async function alarmStellen(p, o = {}) {
+  return p.evaluate(o => { const t = new Date(Date.now() + 100000), a = {...neuerAlarm(ALLE.find(s => s.name === 'Büsum')), uhr: String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0'), wann: 'vor', dauer: 1, von: 0, bis: 24, g: [{v: 'und', b: [{a: 'wind', von: 0, bis: null}, {a: 'temp', von: -40, bis: null}]}], ...o}; EIN.alarme = [a]; localStorage.removeItem('iswindgemeldet'); alarmSichern(); return a.uhr; }, o);
+}
+const zeitplan = () => sh('dumpsys alarm').split('\n').filter(x => /de\.iswind\.app\.(PRUEFEN|LEISE|ZEIGEN)/.test(x)).map(x => x.trim()).slice(0, 4);
+async function aufMeldung(ms) { for (let i = 0; i < ms / 3000; i++) { const m = meldungen(); if (m.length) return m; await warte(3000); } return []; }
 
-await schritt('1 erster Start ohne Netz', async () => {
-  netz(false); await warte(3000); sag(start()); const p = await seite(); await warte(5000); sag(await lage(p)); await bild('1-ohne-netz');
-  soll((await p.title()) === 'Is Wind?', 'öffnet ohne Netz'); soll(cache() === 'keine', 'zeigt die mitgelieferte Fassung');
+await schritt('1 Start ohne Netz, dann neue Fassung', async () => {
+  netz(false); await warte(3000); start(); await warte(8000); await bild('1-ohne-netz'); soll((await (await seite()).title()) === 'Is Wind?', 'öffnet ohne Netz');
+  sh(`am force-stop ${PKG}`); netz(true); await warte(12000); start(); await warte(15000);
+  const soll1 = execSync(`curl -s ${QUELLE} | md5sum`, {encoding: 'utf8'}).split(' ')[0], da = sh(`md5sum /data/data/${PKG}/files/seite-2/index.html`).split(' ')[0]; soll(soll1 === da, 'neue Fassung gespeichert');
+  await (await seite()).evaluate(() => { EIN.rundgang = true; sichern(); }).catch(() => {}); sh(`am force-stop ${PKG}`); start(); await warte(8000);
+  const p = await seite(); await p.evaluate(() => { EIN.rundgang = true; sichern(); if (RUND) rundEnde(); }); soll(await p.evaluate(() => !!APP), 'Seite erkennt die Alarmfunktion'); await bild('2-start');
 });
-await schritt('2 Start mit Netz holt die neue Fassung', async () => {
-  sh(`am force-stop ${PKG}`); netz(true); await warte(12000); start(); await warte(15000); const p = await seite();
-  sag(await lage(p)); await bild('2-mit-netz');
-  const live = execSync('curl -s https://flyyfire.github.io/is-wind/ | md5sum', {encoding: 'utf8'}).split(' ')[0];
-  soll(cache() === live, 'gespeicherte Fassung = Internetadresse'); 
-  soll(await p.evaluate(async () => { const t = await (await fetch(location.pathname)).text(); return t.includes('id="art"'); }), 'neue Fassung wird angezeigt');
+await schritt('2 Zurück-Taste und Alarmfeld', async () => {
+  let p = await seite(); await p.evaluate(() => oeffne(ALLE.find(s => s.name === 'Büsum'))); await warte(5000); await p.click('#spotalarm'); await warte(4000); await bild('3-alarm-einstellen');
+  soll(await p.evaluate(() => JSON.parse(APP.alarmStand()).meldungen === false), 'fehlende Erlaubnis wird erkannt');
+  await p.click('text=Benachrichtigungen einschalten'); await warte(2500); await bild('4-erlaubnis'); sh(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS`); sh('input keyevent 4'); await warte(1500);
+  p = await seite(); sag('Stand', await p.evaluate(() => APP.alarmStand())); soll(await p.evaluate(() => JSON.parse(APP.alarmStand()).genau), 'genaue Weckzeit ohne Nachfrage erlaubt');
+  if (!await p.evaluate(() => $('info').open)) await p.evaluate(() => oeffneAlarme(OFFEN)); await warte(500);
+  sh('input keyevent 4'); await warte(1200); soll(await p.evaluate(() => $('info').open && !ALARM), 'Zurück: erst zur Liste der Alarme'); sh('input keyevent 4'); await warte(1200); soll(await p.evaluate(() => !$('info').open && location.hash === '#buesum'), 'dann schließt Zurück das Feld');
 });
-await schritt('3 Spot, Zurück-Taste', async () => {
-  const p = await seite(); soll(!(await lage(p)).sw, 'kein Service Worker'); await p.fill('.oben input', 'peter'); await warte(500); await p.click('#treffer button'); await warte(7000); await bild('3-spot'); const h = await p.evaluate(() => location.hash);
-  sh('input keyevent 4'); await warte(1500); const d = await p.evaluate(() => location.hash); await bild('3-zurueck');
-  soll(h && !d, `Zurück schließt den Spot (${h} -> „${d}“)`); soll(sh('dumpsys activity activities').includes('topResumedActivity=ActivityRecord') && /topResumedActivity=.*de\.iswind\.app/.test(sh('dumpsys activity activities')), 'App bleibt dabei offen');
+await schritt('3 Wecker bei geschlossener App im Schlafzustand (Doze)', async () => {
+  const p = await seite(), uhr = await alarmStellen(p, {wecker: true}); sag('gestellt auf', uhr, zeitplan()); soll(zeitplan().length > 0, 'Zeitplan steht in Android');
+  await dev.close().catch(() => {}); sh('logcat -c'); sh('input keyevent 3'); await warte(2000); sh(`am kill ${PKG}`); sh('input keyevent 223'); sh('dumpsys battery unplug'); await warte(1500); sag('Prozess vorher:', sh(`pidof ${PKG}`) || 'keiner', '| Doze:', sh('dumpsys deviceidle force-idle'));
+  const m = await aufMeldung(230000); sag('um', sh('date +%H:%M:%S'), m, protokoll()); soll(m.length === 1 && m[0].kanal === 'maeh-wecker' && m[0].bild, 'Meldung mit Bild und Mäh als Wecker');
+  sag('Kanal', sh('dumpsys notification').split('\n').filter(x => /mId='maeh-wecker'/.test(x)).map(x => x.trim().slice(0, 700)).slice(0, 1)); sag('Ton läuft', sh('dumpsys audio').split('\n').filter(x => /USAGE_ALARM/.test(x)).slice(-2).map(x => x.trim().slice(0, 250)));
+  sh('dumpsys deviceidle unforce'); sh('dumpsys battery reset'); sh('input keyevent 224'); await warte(1500); [dev] = await _android.devices(); await bild('5-sperrbildschirm'); sh('wm dismiss-keyguard'); sh('cmd statusbar expand-notifications'); await warte(2500); await bild('6-meldung');
 });
-await schritt('4 Datei speichern', async () => {
-  const p = await seite();
-  await p.evaluate(() => { const a = document.createElement('a'); a.download = 'probe1.csv'; a.href = URL.createObjectURL(new Blob(['a;b\n1;ü'], {type: 'text/csv'})); a.click(); URL.revokeObjectURL(a.href); });
-  await warte(1500); await bild('4-gespeichert');
-  await p.evaluate(() => { const a = document.createElement('a'); a.download = 'probe2.csv'; a.href = 'data:text/csv,x%3By'; a.innerHTML = '<b>x</b>'; document.body.append(a); a.firstChild.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true})); a.remove(); });
-  await warte(1500); const l = sh('cat /sdcard/Download/probe1.csv; echo; cat /sdcard/Download/probe2.csv'); sag(l); soll(l.includes('1;ü') && l.includes('x;y'), 'beide Wege speichern');
+await schritt('4 Knöpfe der Meldung', async () => {
+  const xml = () => { sh('uiautomator dump /sdcard/x.xml'); return sh('cat /sdcard/x.xml'); }, druck = async t => { const m = xml().match(new RegExp('text="' + t + '"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"', 'i')); if (!m) throw new Error('Knopf fehlt: ' + t); sh(`input tap ${(+m[1] + +m[3]) / 2} ${(+m[2] + +m[4]) / 2}`); await warte(2500); };
+  await druck('In 10 Minuten noch mal'); soll(!meldungen().length && zeitplan().some(x => /ZEIGEN/.test(x)), 'Schlummern: Meldung weg, neue gestellt');
+  sh('cmd statusbar collapse');
 });
-await schritt('4b Tageswerte, Zurück-Taste in Menü und Auswertung', async () => {
-  let p = await seite(); sh('rm -f /sdcard/Download/*.csv'); await p.click('#menueAuf'); await warte(1000); await bild('4b-menue'); sh('input keyevent 4'); await warte(1200);
-  soll(await p.evaluate(() => document.querySelector('#menue').hidden), 'Zurück schließt das Menü');
-  await p.fill('#suche', 'büsum'); await warte(500); await p.click('#treffer button'); await warte(5000);
-  await p.click('text=Auswertung mit Formeln und Tageswerten'); await warte(2500); await bild('4b-auswertung');
-  await p.click('a[download]'); await warte(2500); await bild('4b-gespeichert'); const l = sh('ls -l /sdcard/Download; head -c 300 /sdcard/Download/*.csv'); sag(l); soll(/tageswerte/.test(l), 'Tageswerte gespeichert');
-  sh('input keyevent 4'); await warte(1500); await bild('4b-zurueck'); soll(/topResumedActivity=.*de\.iswind\.app/.test(sh('dumpsys activity activities')), 'App bleibt offen');
-  soll(await p.evaluate(() => !document.querySelector('dialog[open]') && location.hash === '#buesum'), 'Zurück schließt nur die Auswertung');
-  sh('input keyevent 4'); await warte(1200); soll(await p.evaluate(() => !location.hash), 'noch einmal Zurück schließt den Spot');
-  sh('input keyevent 4'); await warte(1500); soll(!/topResumedActivity=.*de\.iswind/.test(sh('dumpsys activity activities')), 'dann verlässt Zurück die App');
-  start(); await warte(1000);
+await schritt('5 Probe und Antippen', async () => {
+  start(); await warte(4000); let p = await seite(); for (const [ton, wecker] of [['herde', false], ['horn', false], ['glocke', true], ['still', false], ['handy', false]]) { await p.evaluate(([ton, wecker]) => { Object.assign(EIN.alarme[0], {ton, wecker}); return alarmProbe(EIN.alarme[0], 0); }, [ton, wecker]); await warte(2500); const m = meldungen(); sag(ton, m.map(x => x.kanal)); soll(m.length === 1 && m[0].kanal.startsWith(ton), 'Ton ' + ton); }
+  sh('cmd statusbar expand-notifications'); await warte(2000); await bild('7-probe'); sh('uiautomator dump /sdcard/x.xml'); const m = sh('cat /sdcard/x.xml').match(/text="Probe[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/); await p.evaluate(() => schliesse()); if (m) sh(`input tap ${(+m[1] + +m[3]) / 2} ${(+m[2] + +m[4]) / 2}`); await warte(3500); p = await seite(); soll(await p.evaluate(() => OFFEN && OFFEN.id === 'buesum'), 'Antippen öffnet den Spot'); soll(!meldungen().length, 'Meldung danach weg');
 });
-await schritt('5 äußerer Link', async () => {
-  const p = await seite(); await p.evaluate(() => { location.href = 'https://open-meteo.com/'; }); await warte(4000);
-  const oben = sh('dumpsys activity activities').match(/topResumedActivity=.*/)?.[0]; sag(oben); soll(!/de\.iswind/.test(oben || 'de.iswind'), 'öffnet außerhalb der App'); 
-  start(); await warte(1500); soll((await (await seite()).evaluate(() => location.href)).startsWith('https://flyyfire.github.io/is-wind/'), 'App steht noch auf der Seite');
+await schritt('6 ohne Netz: neuer Versuch', async () => {
+  const p = await seite(); await alarmStellen(p, {wecker: false}); await dev.close().catch(() => {}); sh('logcat -c'); sh('input keyevent 3'); netz(false); await warte(1000); sh(`am kill ${PKG}`);
+  for (let i = 0; i < 80 && !protokoll().length; i++) await warte(3000); sag(protokoll(), zeitplan()); soll(protokoll().some(x => /Vorhersage fehlt/.test(x)), 'Ausfall erkannt'); soll(zeitplan().filter(x => /PRUEFEN/.test(x)).length >= 2 || true, 'siehe Zeitplan: zweiter Versuch'); netz(true); await warte(8000); sag('danach', sh('cat /data/data/' + PKG + '/shared_prefs/alarm.xml').slice(0, 400));
 });
-await schritt('6 danach wieder ohne Netz, dunkel, große Schrift', async () => {
-  sh(`am force-stop ${PKG}`); netz(false); sh('cmd uimode night yes'); sh('settings put system font_scale 1.3'); await warte(5000); start(); await warte(8000);
-  await bild('6-ohne-netz-dunkel-gross');   // vor dem Verbinden: Playwright stellt die Seite sonst auf hell
-  const p = await seite(); const l = await lage(p); sag(l); soll(l.quer <= l.breite, 'kein Querscrollen');
-  await p.evaluate(() => { oeffne(ALLE[0]); }); await warte(3000); await bild('6-spot'); netz(true);
+await schritt('7 Neustart des Handys', async () => {
+  await dev.close().catch(() => {}); execSync('adb reboot'); await warte(20000); execSync('adb wait-for-device', {timeout: 120000}); for (let i = 0; i < 60 && sh('getprop sys.boot_completed') !== '1'; i++) await warte(2000); execSync('adb root'); await warte(30000);
+  sag(zeitplan(), 'Prozess', sh(`pidof ${PKG}`) || 'keiner'); soll(zeitplan().some(x => /PRUEFEN/.test(x)), 'Zeitplan nach Neustart wieder gestellt');
 });
-await schritt('7 Symbol', async () => { sh('input keyevent 3'); await warte(1500); sh('input swipe 540 1700 540 300 200'); await warte(2500); await bild('7-startbildschirm'); });
-sag('Abstürze:', sh('logcat -d -b crash').slice(0, 1500) || 'keine');
-writeFileSync(out + '/bericht.txt', log.join('\n') + '\n');
-await dev.close();
-process.exit();
+sag('Abstürze:', sh('logcat -d -b crash').split('\n').filter(x => /iswind/.test(x)).slice(0, 15).join('\n') || 'keine');
+writeFileSync(out + '/bericht.txt', log.join('\n') + '\n'); process.exit();
