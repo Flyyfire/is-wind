@@ -1,260 +1,123 @@
-12-24 22:24:13.813 I/dyndbg  (    0): Ignore empty _ddebug table in a CONFIG_DYNAMIC_DEBUG_CORE build
-12-24 22:24:15.577 W/        (    0): Kernel module BTF mismatch detected, BTF debug info may be unavailable for some modules
-12-24 22:24:18.086 I/init    (    0): Setting property 'ro.build.fingerprint' to 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
-12-24 22:24:18.122 I/init    (    0): Parsing file /system/etc/init/atrace_userdebug.rc...
-12-24 22:24:18.126 I/init    (    0): Parsing file /system/etc/init/bootstat-debug.rc...
-12-24 22:24:18.149 I/init    (    0): Parsing file /system/etc/init/init-debug.rc...
-12-24 22:24:18.154 I/init    (    0): Parsing file /system/etc/init/llkd-debuggable.rc...
-12-24 22:24:18.156 I/init    (    0): Parsing file /system/etc/init/lmkd.rc...
-12-24 22:24:18.546 I/init    (    0): Command 'setprop debug.stagefright.ccodec ${ro.boot.debug.stagefright.ccodec}' action=early-init (/vendor/etc/init/hw/init.ranchu.rc:22) took 0ms and failed: property 'ro.boot.debug.stagefright.ccodec' doesn't exist while expanding '${ro.boot.debug.stagefright.ccodec}'
-12-24 22:24:18.585 I/init    (    0): processing action (ro.product.debugfs_restrictions.enabled=true && early-init) from (/system/etc/init/init-debug.rc:10)
-12-24 22:24:18.789 I/init    (    0): starting service 'lmkd'...
-12-24 22:24:18.793 I/init    (    0): Created socket '/dev/socket/lmkd', mode 660, user 1000, group 1000
-12-24 22:24:18.809 I/init    (    0): ... started service 'lmkd' has pid 133
-12-24 22:24:18.861 I/init    (    0): processing action (ro.debuggable=1 && init) from (/system/etc/init/hw/init.rc:1315)
-12-24 22:24:18.995 I/init    (    0): processing action (post-fs) from (/system/etc/init/atrace_userdebug.rc:7)
-12-24 22:24:20.531 I/init    (    0): processing action (ro.debuggable=1 && post-fs-data) from (/system/etc/init/clean_scratch_files.rc:1)
-12-24 22:24:21.428 I/init    (    0): service 'lmkd' requested start, but it is already running (flags: 36)
-12-24 22:24:21.607 I/init    (    0): processing action (ro.debuggable=1) from (/system/etc/init/hw/init.rc:1304)
-12-24 22:24:21.837 I/init    (    0): processing action (ro.debuggable=1) from (/system/etc/init/llkd-debuggable.rc:1)
-12-24 22:24:21.844 I/init    (    0): processing action (ro.debuggable=*) from (/system/etc/init/llkd.rc:2)
-12-24 22:24:21.848 I/init    (    0): processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
-12-24 22:24:21.858 I/init    (    0): processing action (debug.atrace.user_initiated= && persist.traced.enable=1) from (/system/etc/init/perfetto.rc:47)
-12-24 22:24:23.001 D/nativeloader(  330): InitDefaultPublicLibraries for_preload=0: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libclang_rt.hwasan-aarch64-android.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-24 22:24:23.649 E/system_server(  516): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:24.108 I/SystemConfig(  516): Reading permissions from /system/etc/permissions/android.software.webview.xml
-12-24 22:24:24.336 W/PackageSettings(  516): Missing permission state for package com.google.android.overlay.googlewebview on user 0
-12-24 22:24:24.485 I/PackageManager(  516): getCompressedFiles[/product/app/WebViewGoogle-Stub]: [/product/app/WebViewGoogle/WebViewGoogle.apk.gz]
-12-24 22:24:24.485 W/PackageManager(  516): Failed to scan /product/app/WebViewGoogle-Stub: Package com.google.android.webview at /product/app/WebViewGoogle-Stub ignored: updated version 567263637 better than this 567263637
-12-24 22:24:24.488 W/PackageManager(  516): Failed to parse /product/app/WebViewGoogle: Missing base APK in /product/app/WebViewGoogle
-12-24 22:24:24.538 W/PackageManager(  516): Relax SCAN_REQUIRE_KNOWN requirement for package com.google.android.webview
-12-24 22:24:24.617 I/lowmemorykiller(  133): lmkd data connection established
-12-24 22:24:24.619 I/ActivityManager(  516): Connection with lmkd established
-12-24 22:24:24.794 D/SystemServerTiming(  516): StartWebViewUpdateService
-12-24 22:24:24.794 I/SystemServiceManager(  516): Starting com.android.server.webkit.WebViewUpdateService
-12-24 22:24:24.795 V/SystemServerTiming(  516): StartWebViewUpdateService took to complete: 1ms
-12-24 22:24:24.804 I/CpuMonitorService(  516): Starting debug monitoring
-12-24 22:24:24.868 D/SystemServerTiming(  516): OnBootPhase_200_com.android.server.webkit.WebViewUpdateService
-12-24 22:24:24.868 V/SystemServerTiming(  516): OnBootPhase_200_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:24:25.018 I/ContentCaptureHelper(  516): Setting logging level to DEBUG
-12-24 22:24:25.389 D/AutofillManagerService(  516): setLogLevelFromSettings(): level=2, debug=true, verbose=false
-12-24 22:24:25.421 D/SystemServerTiming(  516): OnBootPhase_480_com.android.server.webkit.WebViewUpdateService
-12-24 22:24:25.421 V/SystemServerTiming(  516): OnBootPhase_480_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:24:25.462 D/SystemServerTiming(  516): OnBootPhase_500_com.android.server.webkit.WebViewUpdateService
-12-24 22:24:25.462 V/SystemServerTiming(  516): OnBootPhase_500_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:24:25.502 E/SupplicantStaIfaceHalAidlImpl(  516): Can't call setDebugParams, ISupplicant is null
-12-24 22:24:25.652 D/SystemServerTiming(  516): OnBootPhase_520_com.android.server.webkit.WebViewUpdateService
-12-24 22:24:25.652 V/SystemServerTiming(  516): OnBootPhase_520_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:24:25.683 D/SystemServerTimingAsync(  516): InitThreadPoolExec:Update app-ops uidState in case package de.iswind.app changed
-12-24 22:24:25.684 D/SystemServerInitThreadPool(  516): Started executing Update app-ops uidState in case package de.iswind.app changed
-12-24 22:24:25.684 D/SystemServerInitThreadPool(  516): Finished executing Update app-ops uidState in case package de.iswind.app changed
-12-24 22:24:25.684 V/SystemServerTimingAsync(  516): InitThreadPoolExec:Update app-ops uidState in case package de.iswind.app changed took to complete: 1ms
-12-24 22:24:25.693 D/SystemServerTimingAsync(  516): InitThreadPoolExec:Update app-ops uidState in case package com.google.android.webview changed
-12-24 22:24:25.693 D/SystemServerInitThreadPool(  516): Started executing Update app-ops uidState in case package com.google.android.webview changed
-12-24 22:24:25.693 D/SystemServerInitThreadPool(  516): Finished executing Update app-ops uidState in case package com.google.android.webview changed
-12-24 22:24:25.693 V/SystemServerTimingAsync(  516): InitThreadPoolExec:Update app-ops uidState in case package com.google.android.webview changed took to complete: 1ms
-12-24 22:24:25.701 D/SystemServerTimingAsync(  516): InitThreadPoolExec:Update app-ops uidState in case package com.google.android.overlay.googlewebview changed
-12-24 22:24:25.701 D/SystemServerInitThreadPool(  516): Started executing Update app-ops uidState in case package com.google.android.overlay.googlewebview changed
-12-24 22:24:25.701 D/SystemServerInitThreadPool(  516): Finished executing Update app-ops uidState in case package com.google.android.overlay.googlewebview changed
-12-24 22:24:25.701 V/SystemServerTimingAsync(  516): InitThreadPoolExec:Update app-ops uidState in case package com.google.android.overlay.googlewebview changed took to complete: 0ms
-12-24 22:24:25.711 D/SystemServerTiming(  516): OnBootPhase_550_com.android.server.webkit.WebViewUpdateService
-12-24 22:24:25.711 V/SystemServerTiming(  516): OnBootPhase_550_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:24:25.967 D/SystemServerTimingAsync(  516): InitThreadPoolExec:WebViewFactoryPreparation
-12-24 22:24:25.968 D/SystemServerInitThreadPool(  516): Started executing WebViewFactoryPreparation
-12-24 22:24:25.968 I/SystemServer(  516): WebViewFactoryPreparation
-12-24 22:24:25.968 D/SystemServerTimingAsync(  516): WebViewFactoryPreparation
-12-24 22:24:25.975 E/AppOps  (  516): 	at android.webkit.WebViewLibraryLoader.createRelroFile(WebViewLibraryLoader.java:126)
-12-24 22:24:25.975 E/AppOps  (  516): 	at android.webkit.WebViewLibraryLoader.createRelros(WebViewLibraryLoader.java:170)
-12-24 22:24:25.975 E/AppOps  (  516): 	at android.webkit.WebViewLibraryLoader.prepareNativeLibraries(WebViewLibraryLoader.java:152)
-12-24 22:24:25.975 E/AppOps  (  516): 	at android.webkit.WebViewFactory.onWebViewProviderChanged(WebViewFactory.java:555)
-12-24 22:24:25.975 E/AppOps  (  516): 	at com.android.server.webkit.SystemImpl.onWebViewProviderChanged(SystemImpl.java:174)
-12-24 22:24:25.975 E/AppOps  (  516): 	at com.android.server.webkit.WebViewUpdateServiceImpl.onWebViewProviderChanged(WebViewUpdateServiceImpl.java:351)
-12-24 22:24:25.975 E/AppOps  (  516): 	at com.android.server.webkit.WebViewUpdateServiceImpl.prepareWebViewInSystemServer(WebViewUpdateServiceImpl.java:182)
-12-24 22:24:25.975 E/AppOps  (  516): 	at com.android.server.webkit.WebViewUpdateService.prepareWebViewInSystemServer(WebViewUpdateService.java:129)
-12-24 22:24:25.980 I/ActivityManager(  516): Start proc 739:WebViewLoader-x86_64/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for 
-12-24 22:24:25.982 V/SystemServerTimingAsync(  516): WebViewFactoryPreparation took to complete: 14ms
-12-24 22:24:25.983 D/SystemServerInitThreadPool(  516): Finished executing WebViewFactoryPreparation
-12-24 22:24:25.983 V/SystemServerTimingAsync(  516): InitThreadPoolExec:WebViewFactoryPreparation took to complete: 16ms
-12-24 22:24:26.014 I/WebViewLoader-x(  739): Using CollectorTypeCC GC.
-12-24 22:24:26.014 W/WebViewLoader-x(  739): Unexpected CPU variant for x86: x86_64.
-12-24 22:24:26.014 W/WebViewLoader-x(  739): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-24 22:24:26.015 E/WebViewLoader-x(  739): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:26.033 D/SystemServerTiming(  516): OnBootPhase_600_com.android.server.webkit.WebViewUpdateService
-12-24 22:24:26.033 V/SystemServerTiming(  516): OnBootPhase_600_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:24:26.060 V/WebViewLibraryLoader(  739): RelroFileCreator (64bit = true), package: com.google.android.webview library: libmonochrome_64.so
-12-24 22:24:26.088 W/WebViewLoader-x(  739): Entry not found
-12-24 22:24:26.092 D/nativeloader(  739): Configuring clns-6 for other apk /data/app/~~MoGF9mSMaM71uVt4EkIe2w==/com.google.android.trichromelibrary_567263637-ft-rLncCX3pB5sCm3ZbjGA==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~SbBdADE_1PgAnkT5Gvf3Hg==/com.google.android.webview-LjqX0B3ioBYwU2GkVLFu_g==/lib/x86_64:/data/app/~~SbBdADE_1PgAnkT5Gvf3Hg==/com.google.android.webview-LjqX0B3ioBYwU2GkVLFu_g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~MoGF9mSMaM71uVt4EkIe2w==/com.google.android.trichromelibrary_567263637-ft-rLncCX3pB5sCm3ZbjGA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-24 22:24:26.139 D/nativeloader(  739): Configuring clns-7 for other apk /data/app/~~SbBdADE_1PgAnkT5Gvf3Hg==/com.google.android.webview-LjqX0B3ioBYwU2GkVLFu_g==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~SbBdADE_1PgAnkT5Gvf3Hg==/com.google.android.webview-LjqX0B3ioBYwU2GkVLFu_g==/lib/x86_64:/data/app/~~SbBdADE_1PgAnkT5Gvf3Hg==/com.google.android.webview-LjqX0B3ioBYwU2GkVLFu_g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~MoGF9mSMaM71uVt4EkIe2w==/com.google.android.trichromelibrary_567263637-ft-rLncCX3pB5sCm3ZbjGA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-24 22:24:26.179 W/LocationTZDetector(  516): onProviderStateChange: Ignoring provider state change because both providers have not yet completed initialization. providerState=ProviderState{stateEnum=Perm failure (5), event=null, currentUserConfiguration=null, mStateEntryTimeMillis=12804, mDebugInfo=Failed to initialize: onInitialize() returned false}
-12-24 22:24:26.265 E/rkstack.process(  788): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:26.357 D/SystemServerTimingAsync(  516): ssm.onStartUser-0_com.android.server.webkit.WebViewUpdateService
-12-24 22:24:26.357 V/SystemServerTimingAsync(  516): ssm.onStartUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:24:26.375 V/StorageManagerService(  516): Package com.google.android.overlay.googlewebview does not have legacy storage
-12-24 22:24:26.376 V/StorageManagerService(  516): Package com.google.android.webview does not have legacy storage
-12-24 22:24:26.377 V/StorageManagerService(  516): Package de.iswind.app does not have legacy storage
-12-24 22:24:26.395 D/Zygote  (  330): mbuffer starts with 14, nice name is webview_zygote, mEnd = 404, mNext = 165, mLinesLeft = 6, mFd = 6
-12-24 22:24:26.401 E/com.android.se(  814): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:26.404 E/droid.bluetooth(  812): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:26.408 I/WebViewLoader-x(  739): System.exit called, status: 0
-12-24 22:24:26.409 I/AndroidRuntime(  739): VM exiting with result code 0, cleanup skipped.
-12-24 22:24:26.423 I/webview_zygote(  844): Using CollectorTypeCC GC.
-12-24 22:24:26.423 I/WebViewZygoteInit(  844): Starting WebViewZygoteInit
-12-24 22:24:26.479 I/WebViewZygoteInit(  844): Beginning application preload for com.google.android.webview
-12-24 22:24:26.481 I/ActivityManager(  516): Process WebViewLoader-x86_64 (pid 739) has died: psvc PER 
-12-24 22:24:26.512 W/webview_zygote(  844): Entry not found
-12-24 22:24:26.517 D/nativeloader(  844): Configuring clns-6 for other apk /data/app/~~MoGF9mSMaM71uVt4EkIe2w==/com.google.android.trichromelibrary_567263637-ft-rLncCX3pB5sCm3ZbjGA==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~SbBdADE_1PgAnkT5Gvf3Hg==/com.google.android.webview-LjqX0B3ioBYwU2GkVLFu_g==/lib/x86_64:/data/app/~~SbBdADE_1PgAnkT5Gvf3Hg==/com.google.android.webview-LjqX0B3ioBYwU2GkVLFu_g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~MoGF9mSMaM71uVt4EkIe2w==/com.google.android.trichromelibrary_567263637-ft-rLncCX3pB5sCm3ZbjGA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-24 22:24:26.521 D/nativeloader(  844): Configuring clns-7 for other apk /data/app/~~SbBdADE_1PgAnkT5Gvf3Hg==/com.google.android.webview-LjqX0B3ioBYwU2GkVLFu_g==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~SbBdADE_1PgAnkT5Gvf3Hg==/com.google.android.webview-LjqX0B3ioBYwU2GkVLFu_g==/lib/x86_64:/data/app/~~SbBdADE_1PgAnkT5Gvf3Hg==/com.google.android.webview-LjqX0B3ioBYwU2GkVLFu_g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~MoGF9mSMaM71uVt4EkIe2w==/com.google.android.trichromelibrary_567263637-ft-rLncCX3pB5sCm3ZbjGA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-24 22:24:26.535 E/ndroid.settings(  860): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:26.597 E/m.android.phone(  857): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:26.606 I/WebViewZygoteInit(  844): Application preload done
-12-24 22:24:26.824 E/id.ext.services(  923): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:26.939 D/NavigationModeController(  721):     /product/overlay/GoogleWebViewOverlay.apk
-12-24 22:24:27.060 I/bt      (  812): bt_common::init_flags: Flags loaded: asha_packet_drop_frequency_threshold=60asha_phy_update_retry_limit=5always_send_services_if_gatt_disc_done=truealways_use_private_gatt_for_debugging=falseasynchronously_start_l2cap_coc=truebtaa_hci=truebta_dm_clear_conn_id_on_client_close=truebtm_dm_flush_discovery_queue_on_search_cancel=falseclassic_discovery_only=falseclear_hidd_interrupt_cid_on_disconnect=truedelay_hidh_cleanup_until_hidh_ready_start=truedevice_iot_config_logging=falsedynamic_avrcp_version_enhancement=truefinite_att_timeout=truegatt_robust_caching_client=truegatt_robust_caching_server=falsegd_core=falsegd_hal_snoop_logger_socket=truegd_hal_snoop_logger_filtering=truegd_l2cap=falsegd_link_policy=falsegd_remote_name_request=falsegd_rust=falsehci_adapter=0hfp_dynamic_version=trueirk_rotation=falseleaudio_targeted_announcement_reconnection_mode=truepass_phy_update_callback=truepbap_pse_dynamic_version_upgrade=falseperiodic_advertising_adi=trueprivate_gatt=truequeue_l2cap_coc_while_encrypting=trueread_encryption_key_size=trueredact_log=truerust_event_loop=truesco_codec_select_lc3=falsesco_codec_timeout_clear=falsesdp_serialization=truesdp_skip_rnr_if_known=truebluetooth_quality_report_callback=trueset_min_encryption=truesubrating=truetrigger_advertising_callbacks_on_first_resume_after_pause=trueuse_unified_connection_manager=falsesdp_return_classic_services_when_le_discovery_fails=truedefault_log_level=4logging_explicit_tag_settings={}
-12-24 22:24:27.227 E/oadcastreceiver( 1011): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:27.316 D/AdapterProperties(  812): BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 16 mNumOfOffloadedScanFilterSupported = 16 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 262 mTotNumOfTrackableAdv = 16 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0 mIsLePeriodicAdvertisingSyncTransferSenderSupported = true mIsLeConnectedIsochronousStreamCentralSupported = true mIsLeIsochronousBroadcasterSupported = true mIsLePeriodicAdvertisingSyncTransferRecipientSupported = true mIsOffloadedTransportDiscoveryDataScanSupported = false
-12-24 22:24:27.671 D/TelephonyDebugService(  857): TelephonyDebugService()
-12-24 22:24:28.231 E/.gms.persistent( 1096): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:29.106 E/d.process.acore( 1142): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:29.207 E/ssioncontroller( 1156): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:29.751 E/s.nexuslauncher( 1216): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:29.937 V/SystemUIBootTiming(  721): StartServices com.android.systemui.flags.FeatureFlagsDebugStartable took to complete: 1ms
-12-24 22:24:30.208 D/DebugModeFilterProvider(  721): Registered notif-filter command
-12-24 22:24:31.117 D/ActivityManagerTiming(  516): OnBootPhase_1000_com.android.server.webkit.WebViewUpdateService
-12-24 22:24:31.117 V/ActivityManagerTiming(  516): OnBootPhase_1000_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:24:31.211 W/AdbDebuggingManager(  516): Ignoring tag 'keyStore'. Not recognized.
-12-24 22:24:31.233 E/putmethod.latin( 1363): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:31.337 E/.apps.wellbeing( 1380): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:31.534 I/init    (    0): processing action (persist.dbg.keep_debugfs_mounted= && ro.product.debugfs_restrictions.enabled=true && sys.boot_completed=1) from (/system/etc/init/init-debug.rc:15)
-12-24 22:24:31.544 I/init    (    0): processing action (lmkd.reinit=0 && sys.boot_completed=1) from (/system/etc/init/lmkd.rc:14)
-12-24 22:24:31.404 D/NavigationModeController(  721):     /product/overlay/GoogleWebViewOverlay.apk
-12-24 22:24:31.427 D/SystemServerTimingAsync(  516): ssm.onUnlockingUser-0_com.android.server.webkit.WebViewUpdateService
-12-24 22:24:31.427 V/SystemServerTimingAsync(  516): ssm.onUnlockingUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:24:31.616 E/selinux (    0): SELinux: Could not get canonical path for /sys/kernel/debug/tracing/instances/wifi restorecon: No such file or directory.
-12-24 22:24:31.497 E/ogle.android.as( 1412): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:31.563 V/ContentProviderHelper(  516): Installing ContentProviderInfo{name=com.google.android.gms.findmydevice className=com.google.android.gms.findmydevice.spot.localstorage.DebugStateProvider}
-12-24 22:24:31.564 V/ContentProviderHelper(  516): Installing ContentProviderInfo{name=com.android.contacts.dumpfile className=com.android.providers.contacts.debug.DumpFileProvider}
-12-24 22:24:31.648 D/SystemServerTimingAsync(  516): ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService
-12-24 22:24:31.648 V/SystemServerTimingAsync(  516): ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:24:31.716 E/id.printspooler( 1446): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:31.740 E/or.multidisplay( 1454): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:31.743 E/rs.media.module( 1430): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:31.757 E/ocess.gservices( 1474): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:31.763 E/s.messaging:rcs( 1453): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:31.765 E/hbox:interactor( 1432): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:31.766 W/AdbDebuggingManager(  516): Read failed with count -1
-12-24 22:24:31.766 E/AdbDebuggingManager(  516): Caught an exception opening the socket: java.io.IOException: Connection refused
-12-24 22:24:32.010 I/init    (    0): processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
-12-24 22:24:32.011 I/init    (    0): starting service 'exec 23 (/system/bin/lmkd --reinit)'...
-12-24 22:24:32.040 I/init    (    0): ... started service 'exec 23 (/system/bin/lmkd --reinit)' has pid 1559
-12-24 22:24:31.896 I/lowmemorykiller(  133): lmkd data connection established
-12-24 22:24:32.000 I/lowmemorykiller(  133): Using psi monitors for memory pressure detection
-12-24 22:24:32.000 I/lowmemorykiller(  133): Properties reinitilized
-12-24 22:24:32.000 I/lowmemorykiller( 1559): lmkd updated properties successfully
-12-24 22:24:32.000 I/lowmemorykiller(  133): lmkd data connection dropped
-12-24 22:24:32.000 I/lowmemorykiller(  133): closing lmkd data connection
-12-24 22:24:32.171 I/init    (    0): Service 'exec 23 (/system/bin/lmkd --reinit)' (pid 1559) exited with status 0 oneshot service took 0.155000 seconds in background
-12-24 22:24:32.173 I/init    (    0): Sending signal 9 to service 'exec 23 (/system/bin/lmkd --reinit)' (pid 1559) process group...
-12-24 22:24:32.059 I/AiAi    ( 1412): AiAi onCreate: process=com.google.android.as, isDebug=false
-12-24 22:24:32.075 E/android.traceur( 1565): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:32.101 D/NavigationModeController(  721):     /product/overlay/GoogleWebViewOverlay.apk
-12-24 22:24:32.231 E/earchbox:search( 1595): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:32.231 E/android.youtube( 1612): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:32.305 E/gle.android.gms( 1672): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:32.554 E/ndroid.keychain( 1714): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:32.908 E/.android.as.oss( 1774): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:32.988 E/e.process.gapps( 1831): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:33.015 E/elockcontroller( 1834): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:33.394 E/d.process.media( 1891): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:33.523 E/.apps.messaging( 1906): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:33.603 I/UserRestrictionsPolicyHandler( 1834): Build type DEBUG = true
-12-24 22:24:33.822 D/AugmentedAutofillService( 1412): handleOnConnected(): debug=true, verbose=false
-12-24 22:24:33.879 E/timeinitializer( 1965): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:33.984 I/AiAiAdaptiveAudio( 1412): AdaptiveAudio config updated, new config=AdaptiveAudioConfig{shouldEnableAdaptiveAudio=false, shouldBypassQprCheck=false, shouldLimitCalibration=true, shouldShowDebugNotification=false, userSettingDefaultValue=false, crashOnError=true, shouldShowPromoNotification=false, useSilenceDetectorStateBugFix=false}
-12-24 22:24:34.347 E/.android.dialer( 2174): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:34.392 E/.apps.wallpaper( 2160): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:34.957 E/gle.android.tts( 2235): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:34.971 E/.localtransport( 2248): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:35.646 W/LastMileLogger(  516): Failed to open free_buffer pseudo-file: /sys/kernel/debug/tracing/instances/wifi/free_buffer: open failed: ENOENT (No such file or directory)
-12-24 22:24:35.789 I/Launcher.IconCache( 1216): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{de.iswind.app/de.iswind.app.MainActivity}
-12-24 22:24:36.625 I/ActivityManager(  516): Start proc 2476:com.android.chrome/u0a150 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
-12-24 22:24:36.699 I/FA      ( 1581): To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
-12-24 22:24:36.699 I/FA      ( 1581): To enable faster debug mode event logging run:
-12-24 22:24:36.699 I/FA      ( 1581):   adb shell setprop debug.firebase.analytics.app com.google.android.apps.youtube.music
-12-24 22:24:36.857 E/.android.chrome( 2476): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:36.931 D/SystemServerTimingAsync(  516): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService
-12-24 22:24:36.931 V/SystemServerTimingAsync(  516): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-24 22:24:37.136 E/externalstorage( 2409): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:37.510 I/FA      ( 1612): To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
-12-24 22:24:37.510 I/FA      ( 1612): To enable faster debug mode event logging run:
-12-24 22:24:37.510 I/FA      ( 1612):   adb shell setprop debug.firebase.analytics.app com.google.android.youtube
-12-24 22:24:38.776 D/NavigationModeController(  721):     /product/overlay/GoogleWebViewOverlay.apk
-12-24 22:24:39.506 E/android.camera2( 2695): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:39.634 D/DeviceCheckInClient( 1834): Creating instance for com.android.devicelockcontroller.debug.DeviceCheckInClientDebug
-12-24 22:24:39.753 I/ContentCaptureHelper( 1216): Setting logging level to DEBUG
-12-24 22:24:39.855 E/viceentitlement( 2827): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:39.910 D/DeviceCheckInClientDebug( 1834): getRegisteredDeviceIdentifier: 
-12-24 22:24:39.920 D/DeviceCheckInClientDebug( 1834): getDeviceCheckInStatus: 0
-12-24 22:24:39.920 D/DeviceCheckInClientDebug( 1834): getDeviceCheckInStatus: 0
-12-24 22:24:40.218 I/ContentCaptureHelper( 1595): Setting logging level to DEBUG
-12-24 22:24:40.328 E/droid.dynsystem( 2879): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:40.712 E/gedprovisioning( 2904): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:40.839 W/LastMileLogger(  516): Failed to stop event tracing: /sys/kernel/debug/tracing/instances/wifi/tracing_on: open failed: ENOENT (No such file or directory)
-12-24 22:24:40.956 I/Launcher.IconCache( 1216): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{de.iswind.app/de.iswind.app.MainActivity}
-12-24 22:24:40.978 E/ystem:dynsystem( 2931): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:41.360 D/NavigationModeController(  721):     /product/overlay/GoogleWebViewOverlay.apk
-12-24 22:24:41.375 E/viders.calendar( 2968): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:41.693 E/m.android.shell( 3025): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:42.204 E/d.configupdater( 3070): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:43.365 E/ackageinstaller( 3263): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:43.705 E/id.partnersetup( 3318): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:43.869 E/android.rkpdapp( 3401): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:43.936 E/gs.intelligence( 3423): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:44.107 I/ActivityManager(  516): Start proc 3457:de.iswind.app/u0a192 for broadcast {de.iswind.app/de.iswind.app.AlarmEmpfaenger}
-12-24 22:24:44.132 I/de.iswind.app( 3457): Late-enabling -Xcheck:jni
-12-24 22:24:44.151 I/de.iswind.app( 3457): Using CollectorTypeCC GC.
-12-24 22:24:44.155 W/de.iswind.app( 3457): Unexpected CPU variant for x86: x86_64.
-12-24 22:24:44.155 W/de.iswind.app( 3457): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-24 22:24:44.287 W/ziparchive( 3457): Unable to open '/data/app/~~8gSyzWw5IK0PkEVS_oA4Cg==/de.iswind.app-nFvcaWmSwaXJyGgXOViq-g==/base.dm': No such file or directory
-12-24 22:24:44.287 W/ziparchive( 3457): Unable to open '/data/app/~~8gSyzWw5IK0PkEVS_oA4Cg==/de.iswind.app-nFvcaWmSwaXJyGgXOViq-g==/base.dm': No such file or directory
-12-24 22:24:44.288 D/nativeloader( 3457): Configuring clns-6 for other apk /data/app/~~8gSyzWw5IK0PkEVS_oA4Cg==/de.iswind.app-nFvcaWmSwaXJyGgXOViq-g==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~8gSyzWw5IK0PkEVS_oA4Cg==/de.iswind.app-nFvcaWmSwaXJyGgXOViq-g==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.iswind.app
-12-24 22:24:44.359 V/GraphicsEnvironment( 3457): ANGLE GameManagerService for de.iswind.app: false
-12-24 22:24:44.359 V/GraphicsEnvironment( 3457): de.iswind.app is not listed in per-application setting
-12-24 22:24:44.398 E/oid.apps.photos( 3500): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:44.709 I/GmsDebugLogger( 1672): [73] 1801
-12-24 22:24:44.718 I/GmsDebugLogger( 1672): [30] [TfliteDynamiteDynamite.integ:264010405100800]
-12-24 22:24:44.735 I/GmsDebugLogger( 1672): [83] 1 [tflite_dynamite]
-12-24 22:24:45.013 D/PrefCtrlListHelper(  860): Could not find Context-only controller for pref: com.google.android.settings.applications.specialaccess.DebuggingDataPreferenceController
-12-24 22:24:45.107 D/PrefCtrlListHelper(  860): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
-12-24 22:24:45.133 D/PrefCtrlListHelper(  860): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
-12-24 22:24:45.342 I/WebViewFactory( 1595): Loading com.google.android.webview version 113.0.5672.136 (code 567263637)
-12-24 22:24:45.346 D/nativeloader( 1595): Configuring clns-10 for other apk /data/app/~~MoGF9mSMaM71uVt4EkIe2w==/com.google.android.trichromelibrary_567263637-ft-rLncCX3pB5sCm3ZbjGA==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~SbBdADE_1PgAnkT5Gvf3Hg==/com.google.android.webview-LjqX0B3ioBYwU2GkVLFu_g==/lib/x86_64:/data/app/~~SbBdADE_1PgAnkT5Gvf3Hg==/com.google.android.webview-LjqX0B3ioBYwU2GkVLFu_g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~MoGF9mSMaM71uVt4EkIe2w==/com.google.android.trichromelibrary_567263637-ft-rLncCX3pB5sCm3ZbjGA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-24 22:24:45.350 D/nativeloader( 1595): Configuring clns-11 for other apk /data/app/~~SbBdADE_1PgAnkT5Gvf3Hg==/com.google.android.webview-LjqX0B3ioBYwU2GkVLFu_g==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~SbBdADE_1PgAnkT5Gvf3Hg==/com.google.android.webview-LjqX0B3ioBYwU2GkVLFu_g==/lib/x86_64:/data/app/~~SbBdADE_1PgAnkT5Gvf3Hg==/com.google.android.webview-LjqX0B3ioBYwU2GkVLFu_g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~MoGF9mSMaM71uVt4EkIe2w==/com.google.android.trichromelibrary_567263637-ft-rLncCX3pB5sCm3ZbjGA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-24 22:24:45.392 I/cr_VariationsUtils( 1595): Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed_new"
-12-24 22:24:45.393 I/cr_VariationsUtils( 1595): Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed"
-12-24 22:24:45.800 D/PrefCtrlListHelper(  860): Could not find Context-only controller for pref: com.google.android.settings.applications.specialaccess.DebuggingDataPreferenceController
-12-24 22:24:45.828 I/AppsFilter(  516): interaction: PackageSetting{e715e18 de.iswind.app/10192} -> PackageSetting{f809071 com.google.android.gm/10141} BLOCKED
-12-24 22:24:45.830 I/AppsFilter(  516): interaction: PackageSetting{e715e18 de.iswind.app/10192} -> PackageSetting{e261e56 com.google.android.contacts/10154} BLOCKED
-12-24 22:24:45.831 I/AppsFilter(  516): interaction: PackageSetting{e715e18 de.iswind.app/10192} -> PackageSetting{ffd4ed7 com.google.android.apps.photos/10140} BLOCKED
-12-24 22:24:45.945 V/SettingsSearchProvider(  860): com.android.settings.development.WirelessDebuggingFragment$2@1f8927c tried to add an empty non-indexable key
-12-24 22:24:46.207 E/marvin.talkback( 3699): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:46.247 E/.android.gms.ui( 3685): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:46.310 E/droid.emergency( 3678): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:46.364 E/nect.controller( 3734): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:47.370 W/IndexDataConverter( 3423): Skipping index for null-key item IndexData.Builder {title: Wireless debugging,package: com.android.settings}
-12-24 22:24:49.608 E/id.gms.unstable( 3965): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:49.721 I/GmsDebugLogger( 1672): [73] 1801
-12-24 22:24:49.721 I/GmsDebugLogger( 1672): [30] [MapsCoreDynamite.integ:231112103100800]
-12-24 22:24:49.723 I/GmsDebugLogger( 1672): [83] 1 [maps_core]
-12-24 22:24:50.047 I/PeopleInitIntentOp( 1672): Not initializing debuggability [CONTEXT service_id=5 ]
-12-24 22:24:50.096 I/GmsDebugLogger( 1672): [73] 1801
-12-24 22:24:50.097 I/GmsDebugLogger( 1672): [30] [VisionBarcode.optional:231818100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitBarcodeUi.optional:231818100000]
-12-24 22:24:50.100 I/GmsDebugLogger( 1672): [83] 1 [mlkit.barcode.ui]
-12-24 22:24:50.252 I/GmsDebugLogger( 1672): [73] 1801
-12-24 22:24:50.258 I/GmsDebugLogger( 1672): [30] [TfliteDynamiteDynamite.integ:264010405100800]
-12-24 22:24:50.284 I/GmsDebugLogger( 1672): [83] 1 [tflite_dynamite]
-12-24 22:24:50.332 I/GmsDebugLogger( 1672): [73] 1801
-12-24 22:24:50.332 I/GmsDebugLogger( 1672): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
-12-24 22:24:50.334 I/GmsDebugLogger( 1672): [83] 1 [vision.ocr]
-12-24 22:24:50.578 I/cr_CronetUrlRequestContext( 1906): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@8f9cf01
-12-24 22:24:53.455 E/equicksearchbox( 4141): Not starting debugger since process cannot load the jdwp agent.
-12-24 22:24:54.052 W/AllowlistedPackageIdentifiers( 3423): Is debuggable: false
+12-24 22:37:59.636 I/lowmemorykiller(  133): Using psi monitors for memory pressure detection
+12-24 22:37:59.637 I/lowmemorykiller(  133): Process polling is supported
+12-24 22:37:59.637 I/lowmemorykiller(  133): Process reaper initialized with 2 threads in the pool
+12-24 22:37:54.274 I/dyndbg  (    0): Ignore empty _ddebug table in a CONFIG_DYNAMIC_DEBUG_CORE build
+12-24 22:37:56.271 W/        (    0): Kernel module BTF mismatch detected, BTF debug info may be unavailable for some modules
+12-24 22:37:58.984 I/init    (    0): Setting property 'ro.build.fingerprint' to 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+12-24 22:37:59.031 I/init    (    0): Parsing file /system/etc/init/atrace_userdebug.rc...
+12-24 22:37:59.036 I/init    (    0): Parsing file /system/etc/init/bootstat-debug.rc...
+12-24 22:37:59.057 I/init    (    0): Parsing file /system/etc/init/init-debug.rc...
+12-24 22:37:59.061 I/init    (    0): Parsing file /system/etc/init/llkd-debuggable.rc...
+12-24 22:37:59.063 I/init    (    0): Parsing file /system/etc/init/lmkd.rc...
+12-24 22:37:59.523 I/init    (    0): Command 'setprop debug.stagefright.ccodec ${ro.boot.debug.stagefright.ccodec}' action=early-init (/vendor/etc/init/hw/init.ranchu.rc:22) took 0ms and failed: property 'ro.boot.debug.stagefright.ccodec' doesn't exist while expanding '${ro.boot.debug.stagefright.ccodec}'
+12-24 22:37:59.571 I/init    (    0): processing action (ro.product.debugfs_restrictions.enabled=true && early-init) from (/system/etc/init/init-debug.rc:10)
+12-24 22:37:59.756 I/init    (    0): starting service 'lmkd'...
+12-24 22:37:59.757 I/init    (    0): Created socket '/dev/socket/lmkd', mode 660, user 1000, group 1000
+12-24 22:37:59.760 I/init    (    0): ... started service 'lmkd' has pid 133
+12-24 22:37:59.825 I/init    (    0): processing action (ro.debuggable=1 && init) from (/system/etc/init/hw/init.rc:1315)
+12-24 22:37:59.973 I/init    (    0): processing action (post-fs) from (/system/etc/init/atrace_userdebug.rc:7)
+12-24 22:38:01.692 I/init    (    0): processing action (ro.debuggable=1 && post-fs-data) from (/system/etc/init/clean_scratch_files.rc:1)
+12-24 22:38:02.757 I/init    (    0): service 'lmkd' requested start, but it is already running (flags: 36)
+12-24 22:38:02.639 D/AndroidRuntime(  331): >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-24 22:38:02.647 I/AndroidRuntime(  331): Using default boot image
+12-24 22:38:02.648 I/AndroidRuntime(  331): Leaving lock profiling enabled
+12-24 22:38:02.666 I/zygote64(  331): option[28]=--generate-mini-debug-info
+12-24 22:38:02.667 I/zygote64(  331): option[44]=--generate-mini-debug-info
+12-24 22:38:02.667 I/zygote64(  331): option[49]=-Xfingerprint:google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys
+12-24 22:38:03.026 I/init    (    0): processing action (ro.debuggable=1) from (/system/etc/init/hw/init.rc:1304)
+12-24 22:38:03.061 I/RenderEngine(  394): extensions: GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_alloc
+12-24 22:38:03.252 I/init    (    0): processing action (ro.debuggable=1) from (/system/etc/init/llkd-debuggable.rc:1)
+12-24 22:38:03.254 I/init    (    0): processing action (ro.debuggable=*) from (/system/etc/init/llkd.rc:2)
+12-24 22:38:03.264 I/init    (    0): processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
+12-24 22:38:03.128 D/nativeloader(  331): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 22:38:03.349 I/init    (    0): processing action (debug.atrace.user_initiated= && persist.traced.enable=1) from (/system/etc/init/perfetto.rc:47)
+12-24 22:38:04.604 D/nativeloader(  331): InitDefaultPublicLibraries for_preload=0: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libclang_rt.hwasan-aarch64-android.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 22:38:05.353 E/system_server(  512): Not starting debugger since process cannot load the jdwp agent.
+12-24 22:38:06.091 I/SystemConfig(  512): Reading permissions from /system/etc/permissions/android.software.webview.xml
+12-24 22:38:06.399 W/PackageSettings(  512): Missing permission state for package com.google.android.overlay.googlewebview on user 0
+12-24 22:38:06.704 I/PackageManager(  512): getCompressedFiles[/product/app/WebViewGoogle-Stub]: [/product/app/WebViewGoogle/WebViewGoogle.apk.gz]
+12-24 22:38:06.704 W/PackageManager(  512): Failed to scan /product/app/WebViewGoogle-Stub: Package com.google.android.webview at /product/app/WebViewGoogle-Stub ignored: updated version 567263637 better than this 567263637
+12-24 22:38:06.713 W/PackageManager(  512): Failed to parse /product/app/WebViewGoogle: Missing base APK in /product/app/WebViewGoogle
+12-24 22:38:06.845 W/PackageManager(  512): Relax SCAN_REQUIRE_KNOWN requirement for package com.google.android.webview
+12-24 22:38:07.151 I/ActivityManager(  512): Connection with lmkd established
+12-24 22:38:07.151 I/lowmemorykiller(  133): lmkd data connection established
+12-24 22:38:07.436 D/SystemServerTiming(  512): StartWebViewUpdateService
+12-24 22:38:07.436 I/SystemServiceManager(  512): Starting com.android.server.webkit.WebViewUpdateService
+12-24 22:38:07.437 V/SystemServerTiming(  512): StartWebViewUpdateService took to complete: 2ms
+12-24 22:38:07.450 I/CpuMonitorService(  512): Starting debug monitoring
+12-24 22:38:07.593 D/SystemServerTiming(  512): OnBootPhase_200_com.android.server.webkit.WebViewUpdateService
+12-24 22:38:07.593 V/SystemServerTiming(  512): OnBootPhase_200_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 22:38:07.888 I/ContentCaptureHelper(  512): Setting logging level to DEBUG
+12-24 22:38:08.515 D/AutofillManagerService(  512): setLogLevelFromSettings(): level=2, debug=true, verbose=false
+12-24 22:38:08.540 D/SystemServerTiming(  512): OnBootPhase_480_com.android.server.webkit.WebViewUpdateService
+12-24 22:38:08.540 V/SystemServerTiming(  512): OnBootPhase_480_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 22:38:08.588 D/SystemServerTiming(  512): OnBootPhase_500_com.android.server.webkit.WebViewUpdateService
+12-24 22:38:08.588 V/SystemServerTiming(  512): OnBootPhase_500_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 22:38:08.625 E/SupplicantStaIfaceHalAidlImpl(  512): Can't call setDebugParams, ISupplicant is null
+12-24 22:38:08.826 D/SystemServerTiming(  512): OnBootPhase_520_com.android.server.webkit.WebViewUpdateService
+12-24 22:38:08.826 V/SystemServerTiming(  512): OnBootPhase_520_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 22:38:08.979 D/SystemServerTimingAsync(  512): InitThreadPoolExec:Update app-ops uidState in case package de.iswind.app changed
+12-24 22:38:08.979 D/SystemServerInitThreadPool(  512): Started executing Update app-ops uidState in case package de.iswind.app changed
+12-24 22:38:08.980 D/SystemServerInitThreadPool(  512): Finished executing Update app-ops uidState in case package de.iswind.app changed
+12-24 22:38:08.981 V/SystemServerTimingAsync(  512): InitThreadPoolExec:Update app-ops uidState in case package de.iswind.app changed took to complete: 1ms
+12-24 22:38:08.983 D/SystemServerTimingAsync(  512): InitThreadPoolExec:Update app-ops uidState in case package com.google.android.webview changed
+12-24 22:38:08.983 D/SystemServerInitThreadPool(  512): Started executing Update app-ops uidState in case package com.google.android.webview changed
+12-24 22:38:08.983 D/SystemServerInitThreadPool(  512): Finished executing Update app-ops uidState in case package com.google.android.webview changed
+12-24 22:38:08.983 V/SystemServerTimingAsync(  512): InitThreadPoolExec:Update app-ops uidState in case package com.google.android.webview changed took to complete: 0ms
+12-24 22:38:08.990 D/SystemServerTimingAsync(  512): InitThreadPoolExec:Update app-ops uidState in case package com.google.android.overlay.googlewebview changed
+12-24 22:38:08.990 D/SystemServerInitThreadPool(  512): Started executing Update app-ops uidState in case package com.google.android.overlay.googlewebview changed
+12-24 22:38:08.990 D/SystemServerInitThreadPool(  512): Finished executing Update app-ops uidState in case package com.google.android.overlay.googlewebview changed
+12-24 22:38:08.990 V/SystemServerTimingAsync(  512): InitThreadPoolExec:Update app-ops uidState in case package com.google.android.overlay.googlewebview changed took to complete: 0ms
+12-24 22:38:09.038 D/SystemServerTiming(  512): OnBootPhase_550_com.android.server.webkit.WebViewUpdateService
+12-24 22:38:09.038 V/SystemServerTiming(  512): OnBootPhase_550_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 22:38:09.350 D/SystemServerTimingAsync(  512): InitThreadPoolExec:WebViewFactoryPreparation
+12-24 22:38:09.350 D/SystemServerInitThreadPool(  512): Started executing WebViewFactoryPreparation
+12-24 22:38:09.350 I/SystemServer(  512): WebViewFactoryPreparation
+12-24 22:38:09.350 D/SystemServerTimingAsync(  512): WebViewFactoryPreparation
+12-24 22:38:09.354 E/AppOps  (  512): 	at android.webkit.WebViewLibraryLoader.createRelroFile(WebViewLibraryLoader.java:126)
+12-24 22:38:09.354 E/AppOps  (  512): 	at android.webkit.WebViewLibraryLoader.createRelros(WebViewLibraryLoader.java:170)
+12-24 22:38:09.354 E/AppOps  (  512): 	at android.webkit.WebViewLibraryLoader.prepareNativeLibraries(WebViewLibraryLoader.java:152)
+12-24 22:38:09.354 E/AppOps  (  512): 	at android.webkit.WebViewFactory.onWebViewProviderChanged(WebViewFactory.java:555)
+12-24 22:38:09.354 E/AppOps  (  512): 	at com.android.server.webkit.SystemImpl.onWebViewProviderChanged(SystemImpl.java:174)
+12-24 22:38:09.354 E/AppOps  (  512): 	at com.android.server.webkit.WebViewUpdateServiceImpl.onWebViewProviderChanged(WebViewUpdateServiceImpl.java:351)
+12-24 22:38:09.354 E/AppOps  (  512): 	at com.android.server.webkit.WebViewUpdateServiceImpl.prepareWebViewInSystemServer(WebViewUpdateServiceImpl.java:182)
+12-24 22:38:09.354 E/AppOps  (  512): 	at com.android.server.webkit.WebViewUpdateService.prepareWebViewInSystemServer(WebViewUpdateService.java:129)
+12-24 22:38:09.355 V/SystemServerTimingAsync(  512): WebViewFactoryPreparation took to complete: 5ms
+12-24 22:38:09.355 D/SystemServerInitThreadPool(  512): Finished executing WebViewFactoryPreparation
+12-24 22:38:09.355 V/SystemServerTimingAsync(  512): InitThreadPoolExec:WebViewFactoryPreparation took to complete: 5ms
+12-24 22:38:09.360 I/ActivityManager(  512): Start proc 737:WebViewLoader-x86_64/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for 
+12-24 22:38:09.382 I/WebViewLoader-x(  737): Using CollectorTypeCC GC.
+12-24 22:38:09.383 W/WebViewLoader-x(  737): Unexpected CPU variant for x86: x86_64.
+12-24 22:38:09.383 W/WebViewLoader-x(  737): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 22:38:09.384 E/WebViewLoader-x(  737): Not starting debugger since process cannot load the jdwp agent.
+12-24 22:38:09.397 D/SystemServerTiming(  512): OnBootPhase_600_com.android.server.webkit.WebViewUpdateService
+12-24 22:38:09.397 V/SystemServerTiming(  512): OnBootPhase_600_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 22:38:09.418 V/WebViewLibraryLoader(  737): RelroFileCreator (64bit = true), package: com.google.android.webview library: libmonochrome_64.so
+12-24 22:38:09.426 W/WebViewLoader-x(  737): Entry not found
+12-24 22:38:09.436 D/nativeloader(  737): Configuring clns-6 for other apk /data/app/~~uPhBQXsHeIo4GJvvb3WLJA==/com.google.android.trichromelibrary_567263637-EjXOKkxw2T2gIZCuJ41Jvg==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~RZIvrQPOFoG93k5_xxUyEw==/com.google.android.webview-kuu0WywIwcUPWpwxDzOelw==/lib/x86_64:/data/app/~~RZIvrQPOFoG93k5_xxUyEw==/com.google.android.webview-kuu0WywIwcUPWpwxDzOelw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~uPhBQXsHeIo4GJvvb3WLJA==/com.google.android.trichromelibrary_567263637-EjXOKkxw2T2gIZCuJ41Jvg==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 22:38:09.456 D/nativeloader(  737): Configuring clns-7 for other apk /data/app/~~RZIvrQPOFoG93k5_xxUyEw==/com.google.android.webview-kuu0WywIwcUPWpwxDzOelw==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~RZIvrQPOFoG93k5_xxUyEw==/com.google.android.webview-kuu0WywIwcUPWpwxDzOelw==/lib/x86_64:/data/app/~~RZIvrQPOFoG93k5_xxUyEw==/com.google.android.webview-kuu0WywIwcUPWpwxDzOelw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~uPhBQXsHeIo4GJvvb3WLJA==/com.google.android.trichromelibrary_567263637-EjXOKkxw2T2gIZCuJ41Jvg==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 22:38:09.537 W/LocationTZDetector(  512): onProviderStateChange: Ignoring provider state change because both providers have not yet completed initialization. providerState=ProviderState{stateEnum=Perm failure (5), event=null, currentUserConfiguration=null, mStateEntryTimeMillis=15722, mDebugInfo=Failed to initialize: onInitialize() returned false}
+12-24 22:38:09.617 D/Zygote  (  331): mbuffer starts with 14, nice name is webview_zygote, mEnd = 404, mNext = 165, mLinesLeft = 6, mFd = 6
+12-24 22:38:09.636 I/WebViewLoader-x(  737): System.exit called, status: 0
+12-24 22:38:09.636 I/AndroidRuntime(  737): VM exiting with result code 0, cleanup skipped.
+12-24 22:38:09.642 I/webview_zygote(  787): Using CollectorTypeCC GC.
+12-24 22:38:09.642 I/WebViewZygoteInit(  787): Starting WebViewZygoteInit
+12-24 22:38:09.656 I/ActivityManager(  512): Process WebViewLoader-x86_64 (pid 737) has died: psvc PER 
+12-24 22:38:09.693 E/rkstack.process(  799): Not starting debugger since process cannot load the jdwp agent.
+12-24 22:38:09.696 I/WebViewZygoteInit(  787): Beginning application preload for com.google.android.webview
+12-24 22:38:09.697 W/webview_zygote(  787): Entry not found
+12-24 22:38:09.698 D/nativeloader(  787): Configuring clns-6 for other apk /data/app/~~uPhBQXsHeIo4GJvvb3WLJA==/com.google.android.trichromelibrary_567263637-EjXOKkxw2T2gIZCuJ41Jvg==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~RZIvrQPOFoG93k5_xxUyEw==/com.google.android.webview-kuu0WywIwcUPWpwxDzOelw==/lib/x86_64:/data/app/~~RZIvrQPOFoG93k5_xxUyEw==/com.google.android.webview-kuu0WywIwcUPWpwxDzOelw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~uPhBQXsHeIo4GJvvb3WLJA==/com.google.android.trichromelibrary_567263637-EjXOKkxw2T2gIZCuJ41Jvg==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 22:38:09.699 D/nativeloader(  787): Configuring clns-7 for other apk /data/app/~~RZIvrQPOFoG93k5_xxUyEw==/com.google.android.webview-kuu0WywIwcUPWpwxDzOelw==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~RZIvrQPOFoG93k5_xxUyEw==/com.google.android.webview-kuu0WywIwcUPWpwxDzOelw==/lib/x86_64:/data/app/~~RZIvrQPOFoG93k5_xxUyEw==/com.google.android.webview-kuu0WywIwcUPWpwxDzOelw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~uPhBQXsHeIo4GJvvb3WLJA==/com.google.android.trichromelibrary_567263637-EjXOKkxw2T2gIZCuJ41Jvg==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 22:38:09.741 D/SystemServerTimingAsync(  512): ssm.onStartUser-0_com.android.server.webkit.WebViewUpdateService
+12-24 22:38:09.741 V/SystemServerTimingAsync(  512): ssm.onStartUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 22:38:09.819 D/NavigationModeController(  714):     /product/overlay/GoogleWebViewOverlay.apk
+12-24 22:38:09.832 E/droid.bluetooth(  832): Not starting debugger since process cannot load the jdwp agent.
+12-24 22:38:09.886 I/WebViewZygoteInit(  787): Application preload done
+12-24 22:38:09.888 V/StorageManagerService(  512): Package com.google.android.overlay.googlewebview does not have legacy storage
+12-24 22:38:09.922 V/StorageManagerService(  512): Package com.google.android.webview does not have legacy storage
+12-24 22:38:09.939 V/StorageManagerService(  512): Package de.iswind.app does not have legacy storage
+12-24 22:38:10.066 E/com.android.se(  877): Not starting debugger since process cannot load the jdwp agent.
+12-24 22:38:10.244 E/ndroid.settings(  895): Not starting debugger since process cannot load the jdwp agent.
+12-24 22:38:10.254 E/m.android.phone(  894): Not starting debugger since process cannot load the jdwp agent.
+12-24 22:38:10.610 E/id.ext.services(  945): Not starting debugger since process cannot load the jdwp agent.
+12-24 22:38:10.783 I/bt      (  832): bt_common::init_flags: Flags loaded: asha_packet_drop_frequency_threshold=60asha_phy_update_retry_limit=5always_send_services_if_gatt_disc_done=truealways_use_private_gatt_for_debugging=falseasynchronously_start_l2cap_coc=truebtaa_hci=truebta_dm_clear_conn_id_on_client_close=truebtm_dm_flush_discovery_queue_on_search_cancel=falseclassic_discovery_only=falseclear_hidd_interrupt_cid_on_disconnect=truedelay_hidh_cleanup_until_hidh_ready_start=truedevice_iot_config_logging=falsedynamic_avrcp_version_enhancement=truefinite_att_timeout=truegatt_robust_caching_client=truegatt_robust_caching_server=falsegd_core=falsegd_hal_snoop_logger_socket=truegd_hal_snoop_logger_filtering=truegd_l2cap=falsegd_link_policy=falsegd_remote_name_request=falsegd_rust=falsehci_adapter=0hfp_dynamic_version=trueirk_rotation=falseleaudio_targeted_announcement_reconnection_mode=truepass_phy_update_callback=truepbap_pse_dynamic_version_upgrade=falseperiodic_advertising_adi=trueprivate_gatt=truequeue_l2cap_coc_while_encrypting=trueread_encryption_key_size=trueredact_log=truerust_event_loop=truesco_codec_select_lc3=falsesco_codec_timeout_clear=falsesdp_serialization=truesdp_skip_rnr_if_known=truebluetooth_quality_report_callback=trueset_min_encryption=truesubrating=truetrigger_advertising_callbacks_on_first_resume_after_pause=trueuse_unified_connection_manager=falsesdp_return_classic_services_when_le_discovery_fails=truedefault_log_level=4logging_explicit_tag_settings={}

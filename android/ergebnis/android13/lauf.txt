@@ -1,19 +1,16 @@
-Zeitzone  Thu Dec 24 23:19:56 CET 2026 Android 13
+Zeitzone  Thu Dec 24 23:31:52 CET 2026 Android 13
 ## 1 Start ohne Netz, dann neue Fassung
 ok öffnet ohne Netz
 ok neue Fassung gespeichert
 ok Seite erkennt die Alarmfunktion
-## 2 Zurück-Taste und Alarmfeld
-ok fehlende Erlaubnis wird erkannt
-FEHLER 2 Zurück-Taste und Alarmfeld TimeoutError: androidDevice.webView: Timeout 30000ms exceeded while waiting for event "webview"
 ## 3 Wecker bei geschlossener App im Schlafzustand (Doze)
-gestellt auf 22:23 ["tag=*walarm*:de.iswind.app.PRUEFEN"]
+gestellt auf 22:34 ["tag=*walarm*:de.iswind.app.PRUEFEN"]
 ok Zeitplan steht in Android
 Prozess vorher: FEHLER Error: Command failed: adb shell "pidof de.iswind.app" | Doze: Now forced in to deep idle mode
-um 22:23:01 [{"kanal":"maeh-wecker","flags":"0x16","titel":"Mäh! Büsum, morgen Fr 25.12.","text":"0 bis 24 Uhr: 7 bis 16 kn aus SW/W","zusatz":"0 bis 24 Uhr · auflandig · Böen bis 20 kn · Hochwasser ca. 00:49, Niedrigwasser ca. 07:39, Hochwasser ca. 13:35, Niedrigwasser ca. 19:57 · Luft 7 bis 8 °C","bild":true}] ["12-24 22:23:01.146  8897  8897 I IsWind  : Prüfung 22:23, Versuch 1: 1 Meldungen"]
+um 22:34:12 [{"kanal":"maeh-wecker","flags":"0x16","titel":"Mäh! Büsum, morgen Fr 25.12.","text":"0 bis 24 Uhr: 7 bis 16 kn aus SW/W","zusatz":"0 bis 24 Uhr · auflandig · Böen bis 20 kn · Luft 7 bis 8 °C · Hochwasser ca. 00:49, Niedrigwasser ca. 07:39, Hochwasser ca. 13:35, Niedrigwasser ca. 19:57","bild":true}] ["12-24 22:34:10.674  7641  7641 I IsWind  : Prüfung 22:34, Versuch 1: 1 Meldungen"]
 ok Meldung mit Bild und Mäh als Wecker
 Kanal ["effectiveNotificationChannel=NotificationChannel{mId='maeh-wecker', mName=Windalarm: Mäh, wie ein Wecker, mDescription=, mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=android.resource://de.iswind.app/raw/maeh, mLights=false, mLightColor=0, mVibration=[0, 400, 200, 400, 200, 600], mUserLockedFields=0, mFgServiceShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false,"]
-Ton läuft ["12-24 22:23:01:358 player piid:127 new AudioAttributes:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null","AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null forVolume: true stream: STREAM_ALARM(4)"]
+Ton läuft ["12-24 22:34:10:915 player piid:135 new AudioAttributes:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null","AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null forVolume: true stream: STREAM_ALARM(4)"]
 ## 4 Knöpfe der Meldung
 ok Schlummern: Meldung weg, neue gestellt
 ## 5 Probe und Antippen
@@ -30,15 +27,18 @@ ok Ton handy
 ok Antippen öffnet den Spot
 ok Meldung danach weg
 ## 6 ohne Netz: neuer Versuch
-["12-24 22:25:01.120  8897  8897 I IsWind  : Prüfung 22:25, Versuch 1: 0 Meldungen, Vorhersage fehlt"] ["tag=*walarm*:de.iswind.app.LEISE","tag=*walarm*:de.iswind.app.LEISE","tag=*walarm*:de.iswind.app.ZEIGEN","tag=*walarm*:de.iswind.app.PRUEFEN"]
+["12-24 22:36:01.452  7641  7641 I IsWind  : Prüfung 22:36, Versuch 1: 0 Meldungen, Vorhersage fehlt"] ["tag=*walarm*:de.iswind.app.LEISE","tag=*walarm*:de.iswind.app.LEISE","tag=*walarm*:de.iswind.app.ZEIGEN","tag=*walarm*:de.iswind.app.PRUEFEN","tag=*walarm*:de.iswind.app.PRUEFEN"]
 ok Ausfall erkannt
-ok siehe Zeitplan: zweiter Versuch
-danach <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-<map>
-    <boolean name="gefragt" value="true" />
-    <string name="plan">{&quot;zeiten&quot;:[{&quot;uhr&quot;:&quot;22:25&quot;,&quot;tage&quot;:[6,0,1,2,3,4,5],&quot;wecker&quot;:false}]}</string>
-</map>
+ok zweiter Versuch gestellt
+[{"kanal":"maeh-wecker","flags":"0x702","bild":false},{"kanal":"maeh","flags":"0x10","titel":"Mäh! Büsum, morgen Fr 25.12.","text":"0 bis 24 Uhr: 7 bis 16 kn aus SW/W","zusatz":"0 bis 24 Uhr · auflandig · Böen bis 20 kn · Luft 7 bis 8 °C · Hochwasser ca. 00:49, Niedrigwasser ca. 07:39, Hochwasser ca. 13:35, Niedrigwasser ca. 19:57","bild":true},{"kanal":"maeh-wecker","flags":"0x16","titel":"Mäh! Büsum, morgen Fr 25.12.","text":"0 bis 24 Uhr: 7 bis 16 kn aus SW/W","zusatz":"0 bis 24 Uhr · auflandig · Böen bis 20 kn · Luft 7 bis 8 °C · Hochwasser ca. 00:49, Niedrigwasser ca. 07:39, Hochwasser ca. 13:35, Niedrigwasser ca. 19:57","bild":true}] ["12-24 22:36:01.452  7641  7641 I IsWind  : Prüfung 22:36, Versuch 1: 0 Meldungen, Vorhersage fehlt","12-24 22:46:23.113  7641  7641 I IsWind  : Prüfung 22:36, Versuch 2: 1 Meldungen"]
+ok zweiter Versuch mit Netz meldet
+## 2 Zurück-Taste und Alarmfeld
+ok fehlende Erlaubnis wird erkannt
+Stand {"meldungen":true,"genau":true,"akku":false,"laut":true}
+ok genaue Weckzeit ohne Nachfrage erlaubt
+ok Zurück: erst zur Liste der Alarme
+ok dann schließt Zurück das Feld
 ## 7 Neustart des Handys
-["tag=*walarm*:de.iswind.app.PRUEFEN"] Prozess 3890
+["tag=*walarm*:de.iswind.app.PRUEFEN"] Prozess 3814
 ok Zeitplan nach Neustart wieder gestellt
 Abstürze: keine
