@@ -1,8 +1,8 @@
-name: Heruntergeladene App prüfen
-# Lädt die unterschriebene APK von der Internetadresse, installiert und startet sie. Auslöser: Änderung an android/test/download.txt
+name: Unterschriebene App über Version 1.0 installieren
+# Installiert die ausgelieferte Version 1.0, dann die unterschriebene APK dieses Zweigs (is-wind.apk) darüber und startet sie. Auslöser: Änderung an android/test/download.txt
 on:
   push:
-    branches: [ 'claude/project-thread-3hmvy1' ]
+    branches: [ 'claude/project-thread-y53qgz' ]
     paths: [ 'android/test/download.txt' ]
 permissions:
   contents: write
@@ -12,10 +12,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          curl -sSfL https://flyyfire.github.io/is-wind/is-wind.apk -o /tmp/a.apk; sha256sum /tmp/a.apk | tee android/ergebnis/download.txt
+          git show e93969c:is-wind.apk > /tmp/alt.apk; cp is-wind.apk /tmp/a.apk; sha256sum /tmp/alt.apk /tmp/a.apk | tee android/ergebnis/download.txt
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 33
@@ -26,7 +27,11 @@ jobs:
           disable-animations: true
           script: |
             adb shell settings put global hide_error_dialogs 1
-            adb install /tmp/a.apk 2>&1 | tee -a android/ergebnis/download.txt
+            sleep 60; adb install /tmp/alt.apk 2>&1 | tee -a android/ergebnis/download.txt
+            adb shell am start -W -n de.iswind.app/.MainActivity
+            sleep 15; adb exec-out screencap -p > android/ergebnis/download-alt.png
+            adb install -r /tmp/a.apk 2>&1 | tee -a android/ergebnis/download.txt
+            adb shell dumpsys package de.iswind.app | grep versionName | tee -a android/ergebnis/download.txt
             adb shell am start -W -n de.iswind.app/.MainActivity | tee -a android/ergebnis/download.txt
             sleep 20; adb exec-out screencap -p > android/ergebnis/download.png
             adb logcat -d -b crash | grep -A3 iswind | tee -a android/ergebnis/download.txt || true
