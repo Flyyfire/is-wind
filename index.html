@@ -864,7 +864,7 @@ function menue() {
     knopf('Einstellungen zurücksetzen', 'tun', () => { Object.assign(EIN, {einheit: 'kn', farbe: 'auto', schrift: 'mittel', zeigen: 'alle', start: 'kueste'}); sichern(); aussehen(); fuss(); if (OFFEN) zeigeSpot(); menue(); }),
     Object.assign(mach('div', 'feld', el('h3', 'Erklärungen'), knopf('Rundgang durch die App', 'tun', rundgang), knopf('Karte lesen', 'tun', () => zeigeInfo('lesen')), knopf('Was die App selbst lädt und was fest eingebaut ist', 'tun', () => zeigeInfo('auto')), knopf('Begriffe: mittlerer Wind, Böe, Korrektur, typischer Fehler', 'tun', () => zeigeInfo('begriffe')), knopf('Windstärken nach Beaufort', 'tun', () => zeigeInfo('bft')), knopf('Welches Wettermodell verwendet wird', 'tun', () => zeigeInfo('beste')), knopf('Windfinder, Windguru, Windy im Vergleich', 'tun', () => zeigeInfo('anbieter')), knopf('Quellen und Rechenweg', 'tun', () => zeigeInfo('quellen'))), {id: 'erkl'}),
     el('p', 'Ohne Gewähr. Vor dem Kiten selbst nach Wind und Wetter sehen.', 'klein'),
-    el('p', 'Version der App: 24.12.2026, 15:03 Uhr', 'klein'));
+    el('p', 'Version der App: 24.12.2026, 15:09 Uhr', 'klein'));
 }
 const menueZu = () => { $('menue').hidden = true; $('menueAuf').focus(); };
 // kleinster angezeigter Wert, der zu einer Windstärke gehört
@@ -941,6 +941,7 @@ function rundgang() {
   const svg = document.createElementNS(SVGN, 'svg'), box = el('section'), ring = el('div'), r = el('div'); r.id = 'rund'; svg.id = 'rundS'; ring.id = 'rundR'; box.id = 'rundT'; box.tabIndex = -1; box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'rundH');
   svg.append(document.createElementNS(SVGN, 'path'), document.createElementNS(SVGN, 'path')); svg.lastChild.setAttribute('class', 'sperre'); r.append(svg, ring, box); r.style.pointerEvents = 'none'; svg.style.pointerEvents = 'none'; for (const p of svg.children) p.style.pointerEvents = 'fill'; box.style.pointerEvents = 'auto'; document.body.append(r);
   RUND = {nr: -1, tag: TAG, box, ring, svg, r}; $('suche').inputMode = 'none';   // während des Rundgangs verdeckt keine Bildschirmtastatur die Liste
+  EIN.rundgang = true; sichern();   // schon beim Start: Wer die App mittendrin schließt, bekommt ihn nicht noch einmal
   rundSchritt(0); rundBild();
 }
 function rundEnde() {
@@ -978,6 +979,7 @@ function rundBild() { // jedes Bild: Schritt erledigt? Aussparungen, Rahmen und 
   box.style.left = mx(x) + 'px'; box.style.top = my(y) + 'px';
 }
 addEventListener('keydown', e => { if (RUND && e.key === 'Escape') { e.stopPropagation(); rundEnde(); } }, true);
+addEventListener('pagehide', rundEnde);
 /* ===== RUNDGANG ENDE ===== */
 
 // ----- Start -----
