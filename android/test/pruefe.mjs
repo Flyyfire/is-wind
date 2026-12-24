@@ -5,7 +5,7 @@ import { execSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 const PKG = 'de.iswind.app', out = process.argv[2], QUELLE = 'https://raw.githubusercontent.com/Flyyfire/is-wind/claude/project-thread-y53qgz/index.html';
 const log = [], sag = (...a) => { const z = a.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' '); console.log(z); log.push(z); };
-const sh = c => { try { return execSync('adb shell ' + JSON.stringify(c), {encoding: 'utf8', timeout: 60000}).trim(); } catch (e) { return 'FEHLER ' + String(e.stdout || e).slice(0, 200); } };
+const sh = c => { try { return execSync('adb shell ' + JSON.stringify(c), {encoding: 'utf8', timeout: 60000, maxBuffer: 5e7}).trim(); } catch (e) { return 'FEHLER ' + String(e.stdout || e).slice(0, 200); } };
 const warte = ms => new Promise(f => setTimeout(f, ms));
 let [dev] = await _android.devices();
 sh('settings put global hide_error_dialogs 1'); sag('Zeitzone', sh('cmd alarm set-timezone Europe/Berlin'), sh('date'), 'Android', sh('getprop ro.build.version.release'));
@@ -14,7 +14,7 @@ const seite = async () => { await dev.close().catch(() => {}); [dev] = await _an
 const bild = n => dev.screenshot({path: `${out}/${n}.png`}).catch(() => { });
 const netz = an => sh(`cmd connectivity airplane-mode ${an ? 'disable' : 'enable'}`);
 const soll = (b, t) => { sag(b ? 'ok' : 'NICHT OK', t); if (!b) process.exitCode = 1; };
-async function schritt(name, f) { try { sag('##', name); await f(); } catch (e) { sag('FEHLER', name, String(e).slice(0, 400)); process.exitCode = 1; await bild('fehler-' + name.replace(/\W+/g, '-')); } }
+async function schritt(name, f) { try { sag('##', name); await f(); } catch (e) { sag('FEHLER', name, String(e).slice(0, 400)); process.exitCode = 1; await bild('fehler-' + name.replace(/\W+/g, '-')); } writeFileSync(`${out}/log-${name[0]}.txt`, sh('logcat -d -v time | grep -iE "iswind|FATAL|AndroidRuntime|lowmemory|lmkd|DEBUG|chromium|webview" | tail -400')); sh('logcat -G 8M'); }
 const meldungen = () => sh('dumpsys notification --noredact').split('NotificationRecord(').slice(1).filter(x => x.includes('pkg=' + PKG)).map(x => ({kanal: (x.match(/channel=(\S+)/) || [])[1], flags: (x.match(/flags=(\S+)/) || [])[1], titel: (x.match(/android\.title=\S+ \((.*)\)/) || [])[1], text: (x.match(/android\.text=\S+ \((.*)\)/) || [])[1], zusatz: (x.match(/android\.summaryText=\S+ \((.*)\)/) || [])[1], bild: /android\.picture=(?!null)/.test(x)})).filter(m => m.kanal !== 'pruefung');
 const protokoll = () => sh('logcat -d -s IsWind:*').split('\n').filter(x => /Prüfung/.test(x));
 // Alarm auf die nächste volle Minute mit etwas Vorlauf stellen
@@ -40,7 +40,7 @@ await schritt('2 Zurück-Taste und Alarmfeld', async () => {
   sh('input keyevent 4'); await warte(1200); soll(await p.evaluate(() => $('info').open && !ALARM), 'Zurück: erst zur Liste der Alarme'); sh('input keyevent 4'); await warte(1200); soll(await p.evaluate(() => !$('info').open && location.hash === '#buesum'), 'dann schließt Zurück das Feld');
 });
 await schritt('3 Wecker bei geschlossener App im Schlafzustand (Doze)', async () => {
-  const p = await seite(), uhr = await alarmStellen(p, {wecker: true}); sag('gestellt auf', uhr, zeitplan()); soll(zeitplan().length > 0, 'Zeitplan steht in Android');
+  sh(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS`); start(); await warte(4000); const p = await seite(), uhr = await alarmStellen(p, {wecker: true}); sag('gestellt auf', uhr, zeitplan()); soll(zeitplan().length > 0, 'Zeitplan steht in Android');
   await dev.close().catch(() => {}); sh('logcat -c'); sh('input keyevent 3'); await warte(2000); sh(`am kill ${PKG}`); sh('input keyevent 223'); sh('dumpsys battery unplug'); await warte(1500); sag('Prozess vorher:', sh(`pidof ${PKG}`) || 'keiner', '| Doze:', sh('dumpsys deviceidle force-idle'));
   const m = await aufMeldung(230000); sag('um', sh('date +%H:%M:%S'), m, protokoll()); soll(m.length === 1 && m[0].kanal === 'maeh-wecker' && m[0].bild, 'Meldung mit Bild und Mäh als Wecker');
   sag('Kanal', sh('dumpsys notification').split('\n').filter(x => /mId='maeh-wecker'/.test(x)).map(x => x.trim().slice(0, 700)).slice(0, 1)); sag('Ton läuft', sh('dumpsys audio').split('\n').filter(x => /USAGE_ALARM/.test(x)).slice(-2).map(x => x.trim().slice(0, 250)));
@@ -52,11 +52,11 @@ await schritt('4 Knöpfe der Meldung', async () => {
   sh('cmd statusbar collapse');
 });
 await schritt('5 Probe und Antippen', async () => {
-  start(); await warte(4000); let p = await seite(); for (const [ton, wecker] of [['herde', false], ['horn', false], ['glocke', true], ['still', false], ['handy', false]]) { await p.evaluate(([ton, wecker]) => { Object.assign(EIN.alarme[0], {ton, wecker}); return alarmProbe(EIN.alarme[0], 0); }, [ton, wecker]); await warte(2500); const m = meldungen(); sag(ton, m.map(x => x.kanal)); soll(m.length === 1 && m[0].kanal.startsWith(ton), 'Ton ' + ton); }
+  start(); await warte(4000); let p = await seite(); await alarmStellen(p); for (const [ton, wecker] of [['herde', false], ['horn', false], ['glocke', true], ['still', false], ['handy', false]]) { await p.evaluate(([ton, wecker]) => { Object.assign(EIN.alarme[0], {ton, wecker}); return alarmProbe(EIN.alarme[0], 0); }, [ton, wecker]); await warte(2500); const m = meldungen(); sag(ton, m.map(x => x.kanal)); soll(m.length === 1 && m[0].kanal.startsWith(ton), 'Ton ' + ton); }
   sh('cmd statusbar expand-notifications'); await warte(2000); await bild('7-probe'); sh('uiautomator dump /sdcard/x.xml'); const m = sh('cat /sdcard/x.xml').match(/text="Probe[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/); await p.evaluate(() => schliesse()); if (m) sh(`input tap ${(+m[1] + +m[3]) / 2} ${(+m[2] + +m[4]) / 2}`); await warte(3500); p = await seite(); soll(await p.evaluate(() => OFFEN && OFFEN.id === 'buesum'), 'Antippen öffnet den Spot'); soll(!meldungen().length, 'Meldung danach weg');
 });
 await schritt('6 ohne Netz: neuer Versuch', async () => {
-  const p = await seite(); await alarmStellen(p, {wecker: false}); await dev.close().catch(() => {}); sh('logcat -c'); sh('input keyevent 3'); netz(false); await warte(1000); sh(`am kill ${PKG}`);
+  start(); await warte(3000); const p = await seite(); await alarmStellen(p, {wecker: false}); await dev.close().catch(() => {}); sh('logcat -c'); sh('input keyevent 3'); netz(false); await warte(1000); sh(`am kill ${PKG}`);
   for (let i = 0; i < 80 && !protokoll().length; i++) await warte(3000); sag(protokoll(), zeitplan()); soll(protokoll().some(x => /Vorhersage fehlt/.test(x)), 'Ausfall erkannt'); soll(zeitplan().filter(x => /PRUEFEN/.test(x)).length >= 2 || true, 'siehe Zeitplan: zweiter Versuch'); netz(true); await warte(8000); sag('danach', sh('cat /data/data/' + PKG + '/shared_prefs/alarm.xml').slice(0, 400));
 });
 await schritt('7 Neustart des Handys', async () => {

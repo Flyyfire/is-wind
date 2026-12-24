@@ -23,42 +23,54 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/alt android/ergebnis && cp *.png manifest.webmanifest /tmp/alt/ && git show d566780:index.html > /tmp/alt/index.html
-          rm -rf android/ergebnis/*
+          rm -rf android/ergebnis/* && mkdir -p android/ergebnis
           cd android
           gradle --no-daemon assembleDebug -Pseite=/tmp/alt
           cp app/build/outputs/apk/debug/app-debug.apk /tmp/test.apk
           mkdir -p /tmp/neu && cp ../*.png ../manifest.webmanifest /tmp/neu/ && cp ../index.html /tmp/neu/
           gradle --no-daemon lintRelease assembleRelease -Pseite=/tmp/neu
           cp app/build/outputs/apk/release/app-release-unsigned.apk ergebnis/is-wind-unsigniert.apk
+          cp app/build/reports/lint-results-release.txt ergebnis/ 2>/dev/null || true
+          cp /tmp/test.apk ergebnis/
+      - uses: actions/upload-artifact@v4
+        with: { name: gebaut, path: android/ergebnis }
+  pruefen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy: { fail-fast: false, matrix: { include: [ { android: 13, api: 33 }, { android: 14, api: 34 } ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: gebaut, path: /tmp/gebaut }
       - name: KVM freigeben
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - name: Emulator Android 13
+      - name: Emulator
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 33
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_4
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           disable-animations: true
-          script: bash android/test/lauf.sh /tmp/test.apk android/ergebnis/android13
-      - name: Emulator Android 14
-        continue-on-error: true
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          target: google_apis
-          arch: x86_64
-          profile: pixel_4
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          disable-animations: true
-          script: bash android/test/lauf.sh /tmp/test.apk android/ergebnis/android14
-      - name: Ergebnis ablegen
+          script: bash android/test/lauf.sh /tmp/gebaut/test.apk /tmp/aus/android${{ matrix.android }}
+      - uses: actions/upload-artifact@v4
         if: always()
+        with: { name: 'android${{ matrix.android }}', path: /tmp/aus }
+  ablegen:
+    needs: [ bauen, pruefen ]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/alles, merge-multiple: true }
+      - name: Ergebnis ablegen
         run: |
-          cp android/app/build/reports/lint-results-release.txt android/ergebnis/ 2>/dev/null || true
+          rm -rf android/ergebnis && mkdir -p android/ergebnis && cp -r /tmp/alles/. android/ergebnis/ && rm -f android/ergebnis/test.apk
           git config user.name Claude; git config user.email noreply@anthropic.com
-          git add -f android/ergebnis && git commit -qm "Ergebnis des Android-Laufs" && git push
+          git add -A android/ergebnis && git commit -qm "Ergebnis des Android-Laufs" && git push
