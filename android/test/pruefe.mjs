@@ -21,7 +21,7 @@ const protokoll = () => sh('logcat -d -s IsWind:*').split('\n').filter(x => /Pr�
 async function alarmStellen(p, o = {}) {
   return p.evaluate(o => { const t = new Date(Date.now() + 100000), a = {...neuerAlarm(ALLE.find(s => s.name === 'Büsum')), uhr: String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0'), wann: 'vor', dauer: 1, von: 0, bis: 24, g: [{v: 'und', b: [{a: 'wind', von: 0, bis: null}, {a: 'temp', von: -40, bis: null}]}], ...o}; EIN.alarme = [a]; localStorage.removeItem('iswindgemeldet'); alarmSichern(); return a.uhr; }, o);
 }
-const zeitplan = () => sh('dumpsys alarm').split('\n').filter(x => /de\.iswind\.app\.(PRUEFEN|LEISE|ZEIGEN)/.test(x)).map(x => x.trim()).slice(0, 4);
+const zeitplan = () => sh('dumpsys alarm').split('\n').filter(x => /de\.iswind\.app\.(PRUEFEN|LEISE|ZEIGEN)/.test(x)).map(x => x.trim()).filter(x => x.startsWith('tag='));
 async function aufMeldung(ms) { for (let i = 0; i < ms / 3000; i++) { const m = meldungen(); if (m.length) return m; await warte(3000); } return []; }
 
 await schritt('1 Start ohne Netz, dann neue Fassung', async () => {
@@ -31,14 +31,7 @@ await schritt('1 Start ohne Netz, dann neue Fassung', async () => {
   await (await seite()).evaluate(() => { EIN.rundgang = true; sichern(); }).catch(() => {}); sh(`am force-stop ${PKG}`); start(); await warte(8000);
   const p = await seite(); await p.evaluate(() => { EIN.rundgang = true; sichern(); if (RUND) rundEnde(); }); soll(await p.evaluate(() => !!APP), 'Seite erkennt die Alarmfunktion'); await bild('2-start');
 });
-await schritt('2 Zurück-Taste und Alarmfeld', async () => {
-  let p = await seite(); await p.evaluate(() => oeffne(ALLE.find(s => s.name === 'Büsum'))); await warte(5000); await p.click('#spotalarm'); await warte(4000); await bild('3-alarm-einstellen');
-  soll(await p.evaluate(() => JSON.parse(APP.alarmStand()).meldungen === false), 'fehlende Erlaubnis wird erkannt');
-  await p.click('text=Benachrichtigungen einschalten'); await warte(2500); await bild('4-erlaubnis'); sh(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS`); sh('input keyevent 4'); await warte(1500);
-  p = await seite(); sag('Stand', await p.evaluate(() => APP.alarmStand())); soll(await p.evaluate(() => JSON.parse(APP.alarmStand()).genau), 'genaue Weckzeit ohne Nachfrage erlaubt');
-  if (!await p.evaluate(() => $('info').open)) await p.evaluate(() => oeffneAlarme(OFFEN)); await warte(500);
-  sh('input keyevent 4'); await warte(1200); soll(await p.evaluate(() => $('info').open && !ALARM), 'Zurück: erst zur Liste der Alarme'); sh('input keyevent 4'); await warte(1200); soll(await p.evaluate(() => !$('info').open && location.hash === '#buesum'), 'dann schließt Zurück das Feld');
-});
+// Schritt 2 läuft nach 6: Kurz nach dem Hochfahren startet im Emulator der Google-Dienst neu und beendet dabei alle Apps, die seine Schriften benutzen
 await schritt('3 Wecker bei geschlossener App im Schlafzustand (Doze)', async () => {
   sh(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS`); start(); await warte(4000); const p = await seite(), uhr = await alarmStellen(p, {wecker: true}); sag('gestellt auf', uhr, zeitplan()); soll(zeitplan().length > 0, 'Zeitplan steht in Android');
   await dev.close().catch(() => {}); sh('logcat -c'); sh('input keyevent 3'); await warte(2000); sh(`am kill ${PKG}`); sh('input keyevent 223'); sh('dumpsys battery unplug'); await warte(1500); sag('Prozess vorher:', sh(`pidof ${PKG}`) || 'keiner', '| Doze:', sh('dumpsys deviceidle force-idle'));
@@ -57,7 +50,16 @@ await schritt('5 Probe und Antippen', async () => {
 });
 await schritt('6 ohne Netz: neuer Versuch', async () => {
   start(); await warte(3000); const p = await seite(); await alarmStellen(p, {wecker: false}); await dev.close().catch(() => {}); sh('logcat -c'); sh('input keyevent 3'); netz(false); await warte(1000); sh(`am kill ${PKG}`);
-  for (let i = 0; i < 80 && !protokoll().length; i++) await warte(3000); sag(protokoll(), zeitplan()); soll(protokoll().some(x => /Vorhersage fehlt/.test(x)), 'Ausfall erkannt'); soll(zeitplan().filter(x => /PRUEFEN/.test(x)).length >= 2 || true, 'siehe Zeitplan: zweiter Versuch'); netz(true); await warte(8000); sag('danach', sh('cat /data/data/' + PKG + '/shared_prefs/alarm.xml').slice(0, 400));
+  for (let i = 0; i < 80 && !protokoll().length; i++) await warte(3000); sag(protokoll(), zeitplan()); soll(protokoll().some(x => /Vorhersage fehlt/.test(x)), 'Ausfall erkannt'); soll(zeitplan().filter(x => /PRUEFEN/.test(x)).length >= 2, 'zweiter Versuch gestellt'); netz(true); await warte(12000);
+  sh('settings put global auto_time 0'); sh('cmd alarm set-time ' + (Date.now() + 10 * 60000 + 5000)); const m = await aufMeldung(60000); sag(m, protokoll()); soll(m.some(x => x.kanal === 'maeh'), 'zweiter Versuch mit Netz meldet'); sh('cmd alarm set-time ' + Date.now()); await warte(2000);
+});
+await schritt('2 Zurück-Taste und Alarmfeld', async () => {
+  sh(`pm revoke ${PKG} android.permission.POST_NOTIFICATIONS`); await warte(1500); start(); await warte(5000); let p = await seite(); await p.evaluate(() => { EIN.alarme = []; alarmSichern(); schliesse(); }); await p.evaluate(() => oeffne(ALLE.find(s => s.name === 'Büsum'))); await warte(5000); await p.click('#spotalarm'); await warte(4000); await bild('3-alarm-einstellen');
+  soll(await p.evaluate(() => JSON.parse(APP.alarmStand()).meldungen === false), 'fehlende Erlaubnis wird erkannt');
+  await p.click('text=Benachrichtigungen einschalten'); await warte(2500); await bild('4-erlaubnis'); sh(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS`); sh('input keyevent 4'); await warte(1500);
+  p = await seite(); sag('Stand', await p.evaluate(() => APP.alarmStand())); soll(await p.evaluate(() => JSON.parse(APP.alarmStand()).genau), 'genaue Weckzeit ohne Nachfrage erlaubt');
+  if (!await p.evaluate(() => $('info').open)) await p.evaluate(() => oeffneAlarme(OFFEN)); await warte(500);
+  sh('input keyevent 4'); await warte(1200); soll(await p.evaluate(() => $('info').open && !ALARM), 'Zurück: erst zur Liste der Alarme'); sh('input keyevent 4'); await warte(1200); soll(await p.evaluate(() => !$('info').open && location.hash === '#buesum'), 'dann schließt Zurück das Feld');
 });
 await schritt('7 Neustart des Handys', async () => {
   await dev.close().catch(() => {}); execSync('adb reboot'); await warte(20000); execSync('adb wait-for-device', {timeout: 120000}); for (let i = 0; i < 60 && sh('getprop sys.boot_completed') !== '1'; i++) await warte(2000); execSync('adb root'); await warte(30000);

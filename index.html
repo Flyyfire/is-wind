@@ -1169,7 +1169,7 @@ function menue() {
     knopf('Einstellungen zurücksetzen', 'tun', () => { Object.assign(EIN, {einheit: 'kn', farbe: 'auto', schrift: 'mittel', zeigen: 'alle', start: 'kueste', schafe: true, bild: {}, abgelesen: false}); sichern(); aussehen(); fuss(); if (OFFEN) zeigeSpot(); menue(); }),
     Object.assign(mach('div', 'feld', el('h3', 'Erklärungen'), knopf('Rundgang durch die App', 'tun', rundgang), knopf('Karte lesen', 'tun', () => zeigeInfo('lesen')), knopf('Was die App selbst lädt und was fest eingebaut ist', 'tun', () => zeigeInfo('auto')), knopf('Begriffe: mittlerer Wind, Böe, Korrektur, typischer Fehler', 'tun', () => zeigeInfo('begriffe')), knopf('Windstärken nach Beaufort', 'tun', () => zeigeInfo('bft')), formelLink('wert', 'Formeln: wie jede Zahl berechnet wird'), knopf('Welches Wettermodell verwendet wird', 'tun', () => zeigeInfo('beste')), knopf('Windfinder, Windguru, Windy im Vergleich', 'tun', () => zeigeInfo('anbieter')), knopf('Quellen und Rechenweg', 'tun', () => zeigeInfo('quellen'))), {id: 'erkl'}),
     el('p', 'Ohne Gewähr. Vor dem Kiten selbst nach Wind und Wetter sehen.', 'klein'),
-    el('p', 'Version der App: 24.12.2026, 23:09 Uhr', 'klein'));
+    el('p', 'Version der App: 24.12.2026, 23:27 Uhr', 'klein'));
 }
 const menueZu = () => { $('menue').hidden = true; $('menueAuf').focus(); };
 // kleinster angezeigter Wert, der zu einer Windstärke gehört
@@ -1377,7 +1377,7 @@ function meldungText(a, s, l, tag) {
   const ri = [...new Set(l.map(x => DIRS[sektor(x.d)]))].slice(0, 2).join('/'), uf = [...new Set(l.map(x => (uferArt(s, x.d) || [])[1]).filter(Boolean))], g = l.map(x => x.g).filter(x => x != null), t = l.map(x => x.temp).filter(x => x != null), lo = alleBed(a).find(b => b.a === 'lohnt');
   const kurz = vonBis(l) + ': ' + zwischen(l.map(x => x.w), u) + ' ' + ein() + ' aus ' + ri;
   return {titel: (a.ton === 'maeh' || a.ton === 'herde' ? 'Mäh! ' : '') + s.name + ', ' + (tag ? 'morgen' : 'heute') + ' ' + tagKurz(l[0].dat), text: kurz,
-    zusatz: [l.some(x => x.nein) ? 'Kiten zeitweise nicht erlaubt (' + [...new Set(l.map(x => x.nein).filter(Boolean))].join(', ') + ')' : '', vonBis(l), uf.length ? uf.join(', ') : '', g.length ? 'Böen bis ' + windzahl(Math.max(...g)) : '', tideText(s, l), t.length ? 'Luft ' + zwischen(t.map(Math.round), String) + ' °C' : '', lo ? 'bis ' + Math.max(...l.map(x => punkte(lo, x).summe)) + ' von 100 Punkten' : ''].filter(Boolean).join(' · ')};
+    zusatz: [l.some(x => x.nein) ? 'Kiten zeitweise nicht erlaubt (' + [...new Set(l.map(x => x.nein).filter(Boolean))].join(', ') + ')' : '', vonBis(l), uf.length ? uf.join(', ') : '', g.length ? 'Böen bis ' + windzahl(Math.max(...g)) : '', t.length ? 'Luft ' + zwischen(t.map(Math.round), String) + ' °C' : '', lo ? 'bis ' + Math.max(...l.map(x => punkte(lo, x).summe)) + ' von 100 Punkten' : '', tideText(s, l)].filter(Boolean).join(' · ')};
 }
 async function meldung(a, s, l, tag) { let nr = 7; for (const c of a.id + s.id) nr = (nr * 31 + c.charCodeAt(0)) % 9e8; return {nr, ...meldungText(a, s, l, tag), bild: await alsBild(schafbild(l)), kopf: await alsBild(schafkopf(Math.max(...l.map(x => x.w)))), ton: a.ton, wecker: !!a.wecker, spot: s.id}; }
 // Aufruf durch die Android-App zur Prüfzeit; auftrag: {uhr, tag: Wochentag 0 = Montag}. Ergebnis: Meldungen, bei fehlender Vorhersage zusätzlich fehler
