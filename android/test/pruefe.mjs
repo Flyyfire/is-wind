@@ -40,6 +40,18 @@ await schritt('4 Datei speichern', async () => {
   await p.evaluate(() => { const a = document.createElement('a'); a.download = 'probe2.csv'; a.href = 'data:text/csv,x%3By'; a.innerHTML = '<b>x</b>'; document.body.append(a); a.firstChild.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true})); a.remove(); });
   await warte(1500); const l = sh('cat /sdcard/Download/probe1.csv; echo; cat /sdcard/Download/probe2.csv'); sag(l); soll(l.includes('1;ü') && l.includes('x;y'), 'beide Wege speichern');
 });
+await schritt('4b Tageswerte, Zurück-Taste in Menü und Auswertung', async () => {
+  let p = await seite(); sh('rm -f /sdcard/Download/*.csv'); await p.click('#menueAuf'); await warte(1000); await bild('4b-menue'); sh('input keyevent 4'); await warte(1200);
+  soll(await p.evaluate(() => document.querySelector('#menue').hidden), 'Zurück schließt das Menü');
+  await p.fill('#suche', 'büsum'); await warte(500); await p.click('#treffer button'); await warte(5000);
+  await p.click('text=Auswertung mit Formeln und Tageswerten'); await warte(2500); await bild('4b-auswertung');
+  await p.click('a[download]'); await warte(2500); await bild('4b-gespeichert'); const l = sh('ls -l /sdcard/Download; head -c 300 /sdcard/Download/*.csv'); sag(l); soll(/tageswerte/.test(l), 'Tageswerte gespeichert');
+  sh('input keyevent 4'); await warte(1500); await bild('4b-zurueck'); soll(/topResumedActivity=.*de\.iswind\.app/.test(sh('dumpsys activity activities')), 'App bleibt offen');
+  soll(await p.evaluate(() => !document.querySelector('dialog[open]') && location.hash === '#buesum'), 'Zurück schließt nur die Auswertung');
+  sh('input keyevent 4'); await warte(1200); soll(await p.evaluate(() => !location.hash), 'noch einmal Zurück schließt den Spot');
+  sh('input keyevent 4'); await warte(1500); soll(!/topResumedActivity=.*de\.iswind/.test(sh('dumpsys activity activities')), 'dann verlässt Zurück die App');
+  start(); await warte(1000);
+});
 await schritt('5 äußerer Link', async () => {
   const p = await seite(); await p.evaluate(() => { location.href = 'https://open-meteo.com/'; }); await warte(4000);
   const oben = sh('dumpsys activity activities').match(/topResumedActivity=.*/)?.[0]; sag(oben); soll(!/de\.iswind/.test(oben || 'de.iswind'), 'öffnet außerhalb der App'); 
@@ -47,7 +59,8 @@ await schritt('5 äußerer Link', async () => {
 });
 await schritt('6 danach wieder ohne Netz, dunkel, große Schrift', async () => {
   sh(`am force-stop ${PKG}`); netz(false); sh('cmd uimode night yes'); sh('settings put system font_scale 1.3'); await warte(5000); start(); await warte(8000);
-  const p = await seite(); const l = await lage(p); sag(l); await bild('6-ohne-netz-dunkel-gross'); soll(l.dunkel, 'dunkel erkannt'); soll(l.quer <= l.breite, 'kein Querscrollen');
+  await bild('6-ohne-netz-dunkel-gross');   // vor dem Verbinden: Playwright stellt die Seite sonst auf hell
+  const p = await seite(); const l = await lage(p); sag(l); soll(l.quer <= l.breite, 'kein Querscrollen');
   await p.evaluate(() => { oeffne(ALLE[0]); }); await warte(3000); await bild('6-spot'); netz(true);
 });
 await schritt('7 Symbol', async () => { sh('input keyevent 3'); await warte(1500); sh('input swipe 540 1700 540 300 200'); await warte(2500); await bild('7-startbildschirm'); });

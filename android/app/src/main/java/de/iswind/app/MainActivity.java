@@ -90,8 +90,18 @@ public class MainActivity extends Activity {
 
   @Override public boolean dispatchTouchEvent(MotionEvent e) { beruehrt = true; return super.dispatchTouchEvent(e); }
 
-  @SuppressWarnings("deprecation")
-  @Override public void onBackPressed() { if (web.canGoBack()) web.goBack(); else super.onBackPressed(); }
+  /** Schließt das oberste offene Feld der Seite, das keinen eigenen Eintrag im Verlauf hat. */
+  private static final String FELD_ZU =
+      "(() => { const d = document.querySelector('dialog[open]'); if (d) { d.close(); return true; }"
+      + "for (const n of ['menue', 'treffer']) { const f = document.getElementById(n); if (f && !f.hidden) { f.hidden = true; return true; } }"
+      + "return false; })()";
+
+  @Override public void onBackPressed() {
+    web.evaluateJavascript(FELD_ZU, zu -> {
+      if ("true".equals(zu) || isDestroyed()) return;
+      if (web.canGoBack()) web.goBack(); else moveTaskToBack(true);
+    });
+  }
 
   private void neuLaden() { neueFassung = false; web.reload(); }
 
