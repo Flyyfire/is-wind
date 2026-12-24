@@ -18,7 +18,7 @@ self.addEventListener('activate', e => {
 // Erst das Netz (damit Verbesserungen ankommen), nach 4 Sekunden ohne Antwort die gespeicherte Fassung.
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || !u.href.startsWith(self.registration.scope)) return;
+  if (e.request.method !== 'GET' || !u.href.startsWith(self.registration.scope) || u.pathname.endsWith('.apk')) return;
   const schluessel = e.request.mode === 'navigate' ? './' : e.request;
   const netz = fetch(e.request, {cache: 'no-cache'}).then(async r => {
     if (r.ok) await (await caches.open(LAGER)).put(schluessel, r.clone());
