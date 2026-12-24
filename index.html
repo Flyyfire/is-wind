@@ -77,7 +77,7 @@ dialog > div { display: flex; flex-direction: column; gap: 10px; } .knopf { back
 .mehr { padding: 9px 0; border-top: 1px solid var(--line); width: 100%; } .zeile .rund { box-shadow: none; }
 .fakten :is(th, td) { width: 27%; padding: 4px 0 4px 6px; } .fakten :is(th, td):first-child { width: 46%; padding-left: 0; color: var(--muted); }
 .angaben td:first-child { color: var(--muted); padding-right: 12px; } .angaben td:last-child { text-align: left; } .angaben tr:first-child td { border-top: 0; }
-.rollbar { flex: none; overflow-x: auto; padding-bottom: 4px; } .rollbar .stunden { min-width: 660px; } .std { table-layout: fixed; } .std :is(th, td) { text-align: center; padding: 3px 2px; } .std th:first-child, .std td:first-child { text-align: left; width: 2.3em; white-space: nowrap; color: var(--muted); } .std td { border-top: 0; padding: 2px 2px; } .std th { vertical-align: bottom; } .std td b { display: block; border-radius: 4px; padding: 3px 0; color: #10242e; font-weight: 700; } .std td b.roh { font-weight: 400; font-style: italic; } .std td.ohne { color: var(--muted); } .std.trend :is(th, td):first-child { width: 5.6em; } .std.trend td:first-child { color: var(--ink); } .std.trend th { font-size: min(.85rem, 3.4vw); } .std.trend td { font-size: min(1rem, 4.2vw); } .std.trend td b { margin: 0 1px; } .std.trend td { vertical-align: middle; } .trend .pfeil { width: 16px; height: 16px; vertical-align: -3px; margin-left: 2px; } .std tr.jetzt td:first-child { color: var(--ink); font-weight: 700; } .std th small { display: block; font-size: .8rem; } .std th.best { color: var(--accent); font-weight: 700; } .stunden .jetzt small { color: var(--ink); font-weight: 700; text-decoration: underline; }
+.rollbar { flex: none; overflow-x: auto; padding-bottom: 4px; } .rollbar .stunden { min-width: 660px; } .std { table-layout: fixed; } .std :is(th, td) { text-align: center; padding: 3px 2px; } .std th:first-child, .std td:first-child { text-align: left; width: 2.3em; white-space: nowrap; color: var(--muted); } .std td { border-top: 0; padding: 2px 2px; } .std th { vertical-align: bottom; } .std td b { display: block; border-radius: 4px; padding: 3px 0; color: #10242e; font-weight: 700; } .std td b.roh { font-weight: 400; font-style: italic; } .std td.ohne { color: var(--muted); } .std.trend :is(th, td):first-child { width: 5.4em; } .std.trend .tag th { width: auto; padding: 10px 0 2px; font: 700 1rem/1.2 var(--display); color: var(--ink); } .std.trend th { font-size: min(.85rem, 3.4vw); } .std.trend td { font-size: min(1rem, 4.2vw); } .std.trend td b { margin: 0 1px; } .std.trend td { vertical-align: middle; } .trend .pfeil { width: 16px; height: 16px; vertical-align: -3px; margin-left: 2px; } .std tr.jetzt td:first-child { color: var(--ink); font-weight: 700; } .std th small { display: block; font-size: .8rem; } .std th.best { color: var(--accent); font-weight: 700; } .stunden .jetzt small { color: var(--ink); font-weight: 700; text-decoration: underline; }
 .legende { display: flex; align-items: center; gap: 6px; } .legende i { width: 14px; height: 12px; background: var(--muted); } .legende .blass { opacity: .45; } .legende i { flex: none; }
 /* RUNDGANG */ #rund { position: fixed; z-index: 20; inset: 0; } #rundS { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; } #rundS path { fill: #000; fill-rule: evenodd; fill-opacity: .6; } #rundS .sperre { fill-opacity: 0; } #rundR { position: absolute; border: 3px solid #ffb000; border-radius: 12px; pointer-events: none; } #rundR.puls { animation: rundpuls 1.3s ease-in-out infinite; } @keyframes rundpuls { 50% { box-shadow: 0 0 0 7px #ffb00066; } } @media (prefers-reduced-motion: reduce) { #rundR.puls { animation: none; } }
 #rundT { position: absolute; width: min(calc(100vw - 20px), 400px); max-height: calc(100dvh - 20px); overflow: auto; background: var(--panel); border-radius: 14px; box-shadow: 0 2px 14px #0007; padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; outline: 0; } #rundT .jetzt { font-weight: 700; } #rundT .zeile { gap: 12px; } body.rund0 #skala, body.rund1 #gruss { display: none; } #rundT .knopf { white-space: nowrap; } #rundT .zeile .tun { min-height: 42px; } #rundT .fest { position: sticky; bottom: -14px; margin: 0 -16px -14px; padding: 6px 16px 14px; background: var(--panel); }
@@ -479,6 +479,12 @@ async function ladeTrend(s, neu) {
   } catch (e) { v.stand = 'fehler'; v.dienst = !!e.dienst; }
   v.zeit = Date.now(); zeigen();
 }
+// Mittel eines Abschnitts von a bis b Uhr, gerechnet wie tagwerte; Böe: höchste der Stunden darin
+function abschnitt(h, dat, a, b) {
+  const ws = [], paare = [], gs = []; for (let k = a; k <= b; k++) { const i = h.time.indexOf(dat + 'T' + String(k).padStart(2, '0') + ':00'), w = i < 0 ? null : h.wind_speed_10m[i]; if (w == null) return null; const p = [w, h.wind_direction_10m[i]]; if (k > a) { ws.push((ws.vor + w) / 2); paare.push(paare.vor, p); gs.push(h.wind_gusts_10m[i]); } ws.vor = w; paare.vor = p; }
+  return {w: mean(ws), d: vecMean(paare) ?? paare[0][1], g: gs.every(x => x != null) ? Math.max(...gs) : null};
+}
+const TRENDZEIT = [[9, 12], [12, 15], [15, 18], [18, 21]];
 function trendInhalt(s) {
   const v = TREND.get(trendAdresse(s, TRENDOM)), h = v && v.tag === datum(0) && v.h, st = s.st.length ? STATION[s.st[s.wahl][0]] : null, l = [];
   l.push(mach('p', 'warn', el('b', 'Nur grober Trend, nicht korrigiert. '), 'So weit im Voraus wurden die Vorhersagen für diese App nicht mit Messungen verglichen, ihr typischer Fehler ist deshalb nicht bekannt. Im Allgemeinen wird eine Vorhersage mit jedem weiteren Tag ungenauer.'));
@@ -487,13 +493,16 @@ function trendInhalt(s) {
   if (!h) return l;
   const body = el('tbody'); let luecke = false, uneins = false;
   for (let i = 2; i <= 6; i++) {
-    const dat = datum(i), t = TRENDOM.map(om => { const m = modellStunden(h, om); return m && tagwerte(m, dat); }), da = t.filter(Boolean), g = da.map(x => x.g).filter(x => x != null);
-    const einig = da.every(a => da.every(b => Math.abs((a.d - b.d + 540) % 360 - 180) <= 90)), si = da.length && einig ? sektor(vecMean(da.map(x => [x.w, x.d])) ?? da[0].d) : null; if (da.length < 3) luecke = true; if (da.length && !einig) uneins = true;
-    body.append(mach('tr', '', el('td', tagKurz(dat)), ...t.map(x => { if (!x) return el('td', '–'); const b = el('b', u(x.w)); b.style.background = farbe(bft(x.w)); return mach('td', '', b); }), si == null ? el('td', da.length ? 'un\u00adeinig' : '–') : mach('td', '', DIRS[si], pfeil(si)), el('td', g.length ? u(Math.max(...g)) : '–')));
+    const dat = datum(i), tag = el('th', tagKurz(dat)); tag.colSpan = 6; tag.scope = 'rowgroup'; body.append(mach('tr', 'tag', tag));
+    for (const [a, b] of TRENDZEIT) {
+      const t = TRENDOM.map(om => { const m = modellStunden(h, om); return m && abschnitt(m, dat, a, b); }), da = t.filter(Boolean), g = da.map(x => x.g).filter(x => x != null);
+      const einig = da.every(x => da.every(y => Math.abs((x.d - y.d + 540) % 360 - 180) <= 90)), si = da.length && einig ? sektor(vecMean(da.map(x => [x.w, x.d])) ?? da[0].d) : null; if (da.length < 3) luecke = true; if (da.length && !einig) uneins = true;
+      body.append(mach('tr', '', el('td', a + '–' + b), ...t.map(x => { if (!x) return el('td', '–'); const z = el('b', u(x.w)); z.style.background = farbe(bft(x.w)); return mach('td', '', z); }), si == null ? el('td', da.length ? 'un\u00adeinig' : '–') : mach('td', '', DIRS[si], pfeil(si)), el('td', g.length ? u(Math.max(...g)) : '–')));
+    }
   }
-  l.push(mach('table', 'std trend', mach('caption', 'klein', 'Unter den drei Modellnamen: mittlerer Wind von 12 bis 19 Uhr' + (zone(s) === 'Europe/Berlin' ? '' : ' Ortszeit') + ', in ' + ein() + ', in 10 m Höhe. Je weiter die drei Zahlen eines Tages auseinanderliegen, desto unsicherer ist er.'),
-    mach('thead', '', mach('tr', '', el('th', 'Tag'), ...TRENDOM.map(om => el('th', MNAME[om])), el('th', 'Wind aus'), mach('th', '', 'Böen bis'))), body),
-  el('p', '„Böen bis“: höchste Böe, die eines der drei Modelle von 12 bis 19 Uhr vorhersagt, in ' + ein() + '. Pfeil: dorthin weht der Wind.' + (uneins ? ' „uneinig“: Die Windrichtungen der Modelle liegen mehr als 90 Grad auseinander.' : '') + (luecke ? ' „–“: Das Modell hat dafür noch keine Vorhersage geliefert.' : ''), 'klein'));
+  l.push(mach('table', 'std trend', mach('caption', 'klein', 'Unter den drei Modellnamen: mittlerer Wind im Durchschnitt von je 3 Stunden, in ' + ein() + ', in 10 m Höhe. Je weiter die drei Zahlen einer Zeile auseinanderliegen, desto unsicherer ist die Vorhersage.' + (zone(s) === 'Europe/Berlin' ? '' : ' Uhrzeiten in Ortszeit.')),
+    mach('thead', '', mach('tr', '', el('th', 'Uhr'), ...TRENDOM.map(om => el('th', MNAME[om])), el('th', 'Wind aus'), mach('th', '', 'Böen bis'))), body),
+  el('p', '„Böen bis“: höchste Böe, die eines der drei Modelle für diese 3 Stunden vorhersagt, in ' + ein() + '. Pfeil: dorthin weht der Wind.' + (uneins ? ' „uneinig“: Die Windrichtungen der Modelle liegen mehr als 90 Grad auseinander.' : '') + (luecke ? ' „–“: Das Modell hat dafür noch keine Vorhersage geliefert.' : ''), 'klein'));
   if (st && jahr(st, +datum(0).slice(5, 7))) l.push(el('p', 'Nicht direkt mit heute und morgen vergleichbar: Dort ist an diesem Spot die Korrektur eingerechnet, hier nicht.', 'klein'));
   return l;
 }
@@ -901,7 +910,7 @@ function menue() {
     knopf('Einstellungen zurücksetzen', 'tun', () => { Object.assign(EIN, {einheit: 'kn', farbe: 'auto', schrift: 'mittel', zeigen: 'alle', start: 'kueste'}); sichern(); aussehen(); fuss(); if (OFFEN) zeigeSpot(); menue(); }),
     Object.assign(mach('div', 'feld', el('h3', 'Erklärungen'), knopf('Rundgang durch die App', 'tun', rundgang), knopf('Karte lesen', 'tun', () => zeigeInfo('lesen')), knopf('Was die App selbst lädt und was fest eingebaut ist', 'tun', () => zeigeInfo('auto')), knopf('Begriffe: mittlerer Wind, Böe, Korrektur, typischer Fehler', 'tun', () => zeigeInfo('begriffe')), knopf('Windstärken nach Beaufort', 'tun', () => zeigeInfo('bft')), knopf('Welches Wettermodell verwendet wird', 'tun', () => zeigeInfo('beste')), knopf('Windfinder, Windguru, Windy im Vergleich', 'tun', () => zeigeInfo('anbieter')), knopf('Quellen und Rechenweg', 'tun', () => zeigeInfo('quellen'))), {id: 'erkl'}),
     el('p', 'Ohne Gewähr. Vor dem Kiten selbst nach Wind und Wetter sehen.', 'klein'),
-    el('p', 'Version der App: 24.12.2026, 15:20 Uhr', 'klein'));
+    el('p', 'Version der App: 24.12.2026, 15:27 Uhr', 'klein'));
 }
 const menueZu = () => { $('menue').hidden = true; $('menueAuf').focus(); };
 // kleinster angezeigter Wert, der zu einer Windstärke gehört
