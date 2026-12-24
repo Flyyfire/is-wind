@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+
+android {
+  namespace 'de.iswind.app'
+  compileSdk 35
+  defaultConfig {
+    applicationId 'de.iswind.app'
+    minSdk 29
+    targetSdk 34        // ab 35 liegt die Seite unter der Statusleiste
+    versionCode 1       // bei jeder neuen APK erhöhen, sonst installiert Android sie nicht über die alte
+    versionName '1.0'
+  }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  // Die mitgelieferte Fassung für den ersten Start ohne Netz: -Pseite=<Ordner>, sonst die Seite aus diesem Repository
+  sourceSets { main.assets.srcDirs = [layout.buildDirectory.dir('seite').get().asFile] }
+}
+
+tasks.register('seiteKopieren', Copy) {
+  from(project.findProperty('seite') ?: rootProject.file('..')) {
+    include 'index.html', 'manifest.webmanifest', 'icon-*.png'
+  }
+  into layout.buildDirectory.dir('seite/www')
+}
+preBuild.dependsOn 'seiteKopieren'

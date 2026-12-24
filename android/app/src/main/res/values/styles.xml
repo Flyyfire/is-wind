@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="meer">#0b6a88</color>
+  <!-- DayNight: damit die Seite „hell/dunkel wie das Handy“ erkennt -->
+  <style name="App" parent="@android:style/Theme.DeviceDefault.DayNight">
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:windowActionBar">false</item>
+    <item name="android:windowBackground">@color/meer</item>
+    <item name="android:statusBarColor">@color/meer</item>
+    <item name="android:navigationBarColor">@color/meer</item>
+    <item name="android:windowLightStatusBar">false</item>
+    <item name="android:windowLightNavigationBar">false</item>
+  </style>
+</resources>
