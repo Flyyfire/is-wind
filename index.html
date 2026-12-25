@@ -176,8 +176,10 @@ const istSommer = monat => monat >= 5 && monat <= 9;
 const ANTEILIG = {s: true, w: true};
 const schwach = (st, zt, om) => (ANTEILIG[zt] && SCHWACH[st.id] && SCHWACH[st.id][zt] && SCHWACH[st.id][zt][om]) || null;
 // Obergrenze des Faktors: Für heute wächst die Korrektur an den 16 deutschen Stationen mit dem Wind bis zum 1,5-Fachen (geprüft Mai 2023 bis Nov. 2026, quellen/entscheidung/ENTSCHEIDUNG.md Abschnitt 10). Für morgen und an anderen Stationen nicht nachgewiesen: höchstens die volle Korrektur
-const deckel = st => !TAG && STD[st.id] ? 1.5 : 1;
-const anteil = (st, zt, om, w) => { const x = schwach(st, zt, om); return x && x[0] ? Math.min(deckel(st), w / x[0]) : 1; };
+/* ===== SCHALTER: Korrektur bei starkem Wind mitwachsen lassen (s = Sommer, w = Winter). false = höchstens die volle Korrektur wie bis 25.12.2026 ===== */
+const MITWACHSEN = {s: true, w: true};
+const deckel = (st, zt) => !TAG && STD[st.id] && MITWACHSEN[zt] ? 1.5 : 1;
+const anteil = (st, zt, om, w) => { const x = schwach(st, zt, om); return x && x[0] ? Math.min(deckel(st, zt), w / x[0]) : 1; };
 // empfohlenes Modell, an einzelnen Stationen im Winter ein anderes als im Sommer
 const modellVon = (st, monat) => (!istSommer(monat) && WINTER.S[st.id] && WINTER.S[st.id].om) || st.om;
 // Zahlen der passenden Jahreszeit; null: dafür nicht verglichen (Tarifa im Winter)
@@ -213,7 +215,7 @@ function empfehlen(t, st, monat) {
   e.sollAuf = eigene ? sek[1] : d.auf; e.eigene = eigene; e.tage = eigene ? sek[0] : d.n;
   const sw = schwach(st, istSommer(monat) ? 's' : 'w', ers); e.messbar = sw ? 4 : 10;
   if (!z || (!drei && (sw ? x.w < 4 : Math.max(x.w, x.w + e.sollAuf) < 10))) return e;   // nur dafür geprüft
-  e.faktor = sw && sw[0] ? Math.min(deckel(st), x.w / sw[0]) : 1; e.xRef = sw && sw[0]; e.auf = e.sollAuf * e.faktor; e.w = Math.max(0, x.w + e.auf); e.fehler = richt ? d.rr[2] : d.rr[1];
+  e.faktor = sw && sw[0] ? Math.min(deckel(st, istSommer(monat) ? 's' : 'w'), x.w / sw[0]) : 1; e.xRef = sw && sw[0]; e.auf = e.sollAuf * e.faktor; e.w = Math.max(0, x.w + e.auf); e.fehler = richt ? d.rr[2] : d.rr[1];
   const f = richt ? d.f80 : d.f80e; e.spanne = f && [Math.max(0, e.w - f[1]), e.w - f[0]]; e.boe = z.boe;
   if (sw && x.w < 10) { e.schwach = sw; e.fehler = sw[1]; e.spanne = [Math.max(0, e.w - sw[3]), Math.max(0, e.w - sw[2])]; }
   const m = fuerMorgen(st, monat); if (m) { e.fehler = m[3][ers][0]; e.spanne = e.statt ? null : [Math.max(0, e.w - m[2]), e.w - m[1]]; }
@@ -1024,7 +1026,7 @@ const schafreihe = () => {
 function stundenAuf(om, wh, t, st, monat, e) {
   if (!stundenKann(st, monat, e) || !t[om] || wh == null) return null;
   const zt = istSommer(monat) ? 's' : 'w', sw = schwach(st, zt, om); if (!sw || wh < 4) return null;
-  const f = sw[0] ? Math.min(deckel(st), wh / sw[0]) : 1, mo = fuerMorgen(st, monat);
+  const f = sw[0] ? Math.min(deckel(st, zt), wh / sw[0]) : 1, mo = fuerMorgen(st, monat);
   if (e.mittel && DREI.includes(om)) return mo[4][om][sektor(t[om].d)] * f;
   if (om === e.om) return e.mittel ? null : e.sollAuf * f;
   if (e.statt) return null;
@@ -1058,7 +1060,7 @@ function stunden(r, jetzt) { // voller Balken: mittlerer Wind, blasse Verlänger
 function stundenSatz(r, st, monat, e) {
   const n = r.filter(x => x[4]).length, zt = istSommer(monat) ? 's' : 'w', von = e.mittel ? wort('Mittel aus 3 Modellen', 'mittel') : mach('span', '', 'Vorhersage von ', wort(MNAME[e.om], 'm:' + e.om)), p = mach('p', 'klein', von);
   if (!n) { p.append(', nicht korrigiert' + (e.sollAuf != null && jahrE(st, monat, e) ? '. Die Korrektur dieser Wetterstation ist nur für den Durchschnitt von 12 bis 19 Uhr bestimmt und bei schwachem Wind nicht ausgewertet. Deshalb wird sie nicht auf einzelne Stunden übertragen.' : '.')); return p; }
-  p.append(', in jeder Stunde automatisch ', wort('korrigiert', 'korr'), ' nach Messungen der ', wort('Wetterstation', 'station'), ' ' + stationsname(st) + (e.mittel || e.sollAuf == null ? '' : Math.abs(e.sollAuf) < .05 ? ': ' + (e.eigene ? 'bei ' + DIRNAME[e.si] + 'wind ' : '') + '0 ' + ein() + ', die Vorhersage stimmt hier im Durchschnitt' : ': ' + pmU(e.sollAuf) + ' ' + ein() + (e.eigene ? ' bei ' + DIRNAME[e.si] + 'wind' : '') + (e.xRef ? ', unter ' + u(e.xRef, 1) + ' ' + ein() + ' Vorhersage anteilig weniger' + (deckel(st) > 1 ? ', darüber mehr (höchstens das 1,5-Fache)' : '') : '')) + '. ');
+  p.append(', in jeder Stunde automatisch ', wort('korrigiert', 'korr'), ' nach Messungen der ', wort('Wetterstation', 'station'), ' ' + stationsname(st) + (e.mittel || e.sollAuf == null ? '' : Math.abs(e.sollAuf) < .05 ? ': ' + (e.eigene ? 'bei ' + DIRNAME[e.si] + 'wind ' : '') + '0 ' + ein() + ', die Vorhersage stimmt hier im Durchschnitt' : ': ' + pmU(e.sollAuf) + ' ' + ein() + (e.eigene ? ' bei ' + DIRNAME[e.si] + 'wind' : '') + (e.xRef ? ', unter ' + u(e.xRef, 1) + ' ' + ein() + ' Vorhersage anteilig weniger' + (deckel(st, istSommer(monat) ? 's' : 'w') > 1 ? ', darüber mehr (höchstens das 1,5-Fache)' : '') : '')) + '. ');
   if (n < r.length) p.append('Unter 4 kn Vorhersage wird nicht korrigiert. ');
   const x = !e.mittel && !e.statt && e.om === 'dwd_icon_d2_native' && STD[st.id] && STD[st.id][zt], z = x && jahr(st, monat);
   if (x && z && x[z.richt ? 2 : 1] >= x[0]) p.append('Bei ', wort('einzelnen Stunden', 'stunde'), ' bringt die Korrektur hier nichts (typischer Fehler ± ' + u(x[z.richt ? 2 : 1], 1) + ' ' + ein() + ', ohne Korrektur ± ' + u(x[0], 1) + ' ' + ein() + '), beim Durchschnitt von 12 bis 19 Uhr schon (± ' + u(z.d.rr[z.richt ? 2 : 1], 1) + ' statt ± ' + u(z.d.rr[0], 1) + ' ' + ein() + ').');
@@ -1171,7 +1173,7 @@ function menue() {
     knopf('Einstellungen zurücksetzen', 'tun', () => { Object.assign(EIN, {einheit: 'kn', farbe: 'auto', schrift: 'mittel', zeigen: 'alle', start: 'kueste', schafe: true, bild: {}, abgelesen: false}); sichern(); aussehen(); fuss(); if (OFFEN) zeigeSpot(); menue(); }),
     Object.assign(mach('div', 'feld', el('h3', 'Erklärungen'), knopf('Rundgang durch die App', 'tun', rundgang), knopf('Karte lesen', 'tun', () => zeigeInfo('lesen')), knopf('Was die App selbst lädt und was fest eingebaut ist', 'tun', () => zeigeInfo('auto')), knopf('Begriffe: mittlerer Wind, Böe, Korrektur, typischer Fehler', 'tun', () => zeigeInfo('begriffe')), knopf('Windstärken nach Beaufort', 'tun', () => zeigeInfo('bft')), formelLink('wert', 'Formeln: wie jede Zahl berechnet wird'), knopf('Welches Wettermodell verwendet wird', 'tun', () => zeigeInfo('beste')), knopf('Windfinder, Windguru, Windy im Vergleich', 'tun', () => zeigeInfo('anbieter')), knopf('Quellen und Rechenweg', 'tun', () => zeigeInfo('quellen'))), {id: 'erkl'}),
     el('p', 'Ohne Gewähr. Vor dem Kiten selbst nach Wind und Wetter sehen.', 'klein'),
-    el('p', 'Version der App: 25.12.2026, 12:27 Uhr', 'klein'));
+    el('p', 'Version der App: 25.12.2026, 12:29 Uhr', 'klein'));
 }
 const menueZu = () => { $('menue').hidden = true; $('menueAuf').focus(); };
 // kleinster angezeigter Wert, der zu einer Windstärke gehört
@@ -1202,7 +1204,7 @@ function eingesetzt(k) {
   if (k === 'tag') { const h = L.h(e.om), i = h ? h.time.indexOf(dat + 'T12:00') : -1; return i < 0 ? null : [MNAME[e.om] + ', 12 bis 19 Uhr: ' + h.wind_speed_10m.slice(i, i + 8).map(v => komma(v)).join(' | ') + kn, 'Mittel der sieben Stunden: ' + komma(x.w, 2) + kn, ...(drei ? drei.slice(1).map(d => MNAME[d.om] + ': ' + komma(d.v, 2) + kn) : [])]; }
   if (k === 'richt') return ['Mittlere Richtung ' + Math.round(x.d) % 360 + '°, s = ' + sektor(x.d) + ' (' + DIRNAME[sektor(x.d)] + ')'];
   if (k === 'korr') return drei ? drei.map(d => MNAME[d.om] + ': K = ' + kl(d.K) + kn) : e.sollAuf != null && z ? ['K = ' + kl(e.sollAuf) + kn + wo + ', aus ' + e.tage + ' Tagen (' + ZEITNAME[zt] + ', ' + MNAME[e.om] + ')'] : null;
-  if (k === 'klein') return drei ? drei.map(d => { const v0 = (schwach(st, zt, d.om) || [0])[0]; return MNAME[d.om] + ': a = ' + (v0 ? 'min(1; ' + komma(d.v, 2) + ' ÷ ' + komma(v0, 2) + ') = ' : '') + komma(d.a, 3); }) : !korr ? null : [e.xRef ? 'a = min(' + (deckel(st) > 1 ? '1,5' : '1') + '; ' + komma(x.w, 2) + ' ÷ ' + komma(e.xRef, 2) + ') = ' + komma(e.faktor, 3) : 'a = 1 (an dieser Station gilt immer die volle Korrektur)'];
+  if (k === 'klein') return drei ? drei.map(d => { const v0 = (schwach(st, zt, d.om) || [0])[0]; return MNAME[d.om] + ': a = ' + (v0 ? 'min(1; ' + komma(d.v, 2) + ' ÷ ' + komma(v0, 2) + ') = ' : '') + komma(d.a, 3); }) : !korr ? null : [e.xRef ? 'a = min(' + (deckel(st, zt) > 1 ? '1,5' : '1') + '; ' + komma(x.w, 2) + ' ÷ ' + komma(e.xRef, 2) + ') = ' + komma(e.faktor, 3) : 'a = 1 (an dieser Station gilt immer die volle Korrektur)'];
   if (k === 'wert') return drei ? ['Heute mit einem Modell, für morgen siehe „Mittel aus 3 Modellen“'].map(() => 'Für morgen gilt hier das Mittel aus 3 Modellen: w = ' + komma(e.w, 2) + kn) : korr ? ['w = ' + komma(x.w, 2) + ' + ' + komma(e.faktor, 3) + ' × ' + kl(e.sollAuf) + ' = ' + komma(e.w, 2) + kn] : [nicht];
   if (k === 'mittel') return drei ? ['w = (' + drei.map(d => komma(Math.max(0, d.v + d.a * d.K), 2)).join(' + ') + ') ÷ 3 = ' + komma(e.w, 2) + kn] : null;
   if (k === 'stunde') { const h = e.mittel ? null : L.h(e.om), j = Math.max(12, Math.min(19, TAG ? 15 : stunde())), i = h ? h.time.indexOf(dat + 'T' + j + ':00') : -1, r = L.r.find(q => q[0] === j); if (!r) return null; if (drei) return [j + ' Uhr: Mittel der drei korrigierten Werte = ' + komma(r[1], 2) + kn]; const v = i < 0 ? null : h.wind_speed_10m[i], a = v == null ? null : stundenAuf(e.om, v, t, st, monat, e); return v == null ? null : [j + ' Uhr: ' + (a == null ? 'w = ' + komma(v, 2) + kn + ', nicht korrigiert' : 'w = ' + komma(v, 2) + ' + ' + komma(e.sollAuf ? a / e.sollAuf : 1, 3) + ' × ' + kl(e.sollAuf) + ' = ' + komma(r[1], 2) + kn)]; }
