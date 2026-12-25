@@ -1,8 +1,11 @@
-Zeitzone  Fri Dec 25 12:16:22 CET 2026 Android 13
+Zeitzone  Fri Dec 25 12:21:44 CET 2026 Android 13
 ## 1 Start ohne Netz, dann neue Fassung
 ok öffnet ohne Netz
 ok neue Fassung gespeichert
 ok Seite erkennt die Alarmfunktion
 ## 8 Testalarm in 1 Minute bei geschlossener App
-FEHLER 8 Testalarm in 1 Minute bei geschlossener App Error: page.waitForFunction: Target page, context or browser has been closed
+Testalarm kommt um 11:25:46 Uhr. App schließen und Handy sperren. 11:24:46
+ok noch keine Meldung
+um 11:25:47 [{"kanal":"maeh-wecker","flags":"0x16","titel":"Testalarm: Mäh! Büsum, morgen Sa 26.12.","text":"9 bis 17 Uhr: 16 bis 20 kn aus SW/S","zusatz":"9 bis 17 Uhr · auflandig, schräg auflandig · Böen bis 26 kn · Luft 8 bis 10 °C · Niedrigwasser ca. 08:32, Hochwasser ca. 14:42","bild":true}]
+ok Testalarm läutet
 Abstürze: keine

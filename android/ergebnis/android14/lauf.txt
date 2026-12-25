@@ -1,11 +1,12 @@
-Zeitzone  Fri Dec 25 12:15:53 CET 2026 Android 14
+Zeitzone  Fri Dec 25 12:21:14 CET 2026 Android 14
 ## 1 Start ohne Netz, dann neue Fassung
 ok öffnet ohne Netz
 ok neue Fassung gespeichert
 ok Seite erkennt die Alarmfunktion
-Segmentation fault 
 ## 8 Testalarm in 1 Minute bei geschlossener App
-FEHLER 8 Testalarm in 1 Minute bei geschlossener App TimeoutError: androidDevice.webView: Timeout 30000ms exceeded while waiting for event "webview"
+Testalarm kommt um 11:25:38 Uhr. App schließen und Handy sperren. 11:24:38
+ok noch keine Meldung
+um 11:25:41 [{"kanal":"maeh-wecker","flags":"0x16","titel":"Testalarm: Mäh! Büsum, morgen Sa 26.12.","text":"9 bis 17 Uhr: 16 bis 20 kn aus SW/S","zusatz":"9 bis 17 Uhr · auflandig, schräg auflandig · Böen bis 26 kn · Luft 8 bis 10 °C · Niedrigwasser ca. 08:32, Hochwasser ca. 14:42","bild":true}]
+ok Testalarm läutet
 Segmentation fault 
-Abstürze: 12-25 11:16:59.687  6448  6448 F DEBUG   : Cmdline: grep -iE iswind|FATAL|AndroidRuntime|lowmemory|lmkd|DEBUG|chromium|webview
-12-25 11:17:36.352  7160  7160 F DEBUG   : Cmdline: grep -iE iswind|FATAL|AndroidRuntime|lowmemory|lmkd|DEBUG|chromium|webview
+Abstürze: 12-25 11:25:42.310  8591  8591 F DEBUG   : Cmdline: grep -iE iswind|FATAL|AndroidRuntime|lowmemory|lmkd|DEBUG|chromium|webview

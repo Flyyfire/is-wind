@@ -1,400 +1,400 @@
-12-25 11:16:21.270 D/NavigationModeController(  758):     /product/overlay/GoogleWebViewOverlay.apk
-12-25 11:16:21.431 D/CarrierSvcBindHelper(  981): onPackageModified: de.iswind.app
-12-25 11:16:21.530 D/ImsResolver(  981): maybeAddedImsService, packageName: de.iswind.app
-12-25 11:16:21.605 D/ImsResolver(  981): maybeAddedImsService, packageName: de.iswind.app
-12-25 11:16:22.865 D/NavigationModeController(  758):     /product/overlay/GoogleWebViewOverlay.apk
-12-25 11:16:23.835 D/NetworkSecurityConfig( 3765): Using Network Security Config from resource network_security_config debugBuild: false
-12-25 11:16:23.835 D/NetworkSecurityConfig( 3765): Using Network Security Config from resource network_security_config debugBuild: false
-12-25 11:16:24.692 E/GEL_DELAYED_EVENT_DEBUG( 1742): Volley request failed for type aqrq
-12-25 11:16:24.692 E/GEL_DELAYED_EVENT_DEBUG( 1742): xjg: bbvn: Exception in CronetUrlRequest: net::ERR_NAME_NOT_RESOLVED, ErrorCode=1, InternalErrorCode=-105, Retryable=false
-12-25 11:16:24.692 E/GEL_DELAYED_EVENT_DEBUG( 1742): 	at uup.run(PG:140)
-12-25 11:16:24.692 E/GEL_DELAYED_EVENT_DEBUG( 1742): 	at azjk.run(PG:27)
-12-25 11:16:24.692 E/GEL_DELAYED_EVENT_DEBUG( 1742): 	at qgx.run(PG:7)
-12-25 11:16:24.692 E/GEL_DELAYED_EVENT_DEBUG( 1742): 	at alga.run(PG:50)
-12-25 11:16:24.692 E/GEL_DELAYED_EVENT_DEBUG( 1742): 	at qgg.run(PG:604)
-12-25 11:16:24.692 E/GEL_DELAYED_EVENT_DEBUG( 1742): 	at java.lang.Thread.run(Thread.java:1012)
-12-25 11:16:24.692 E/GEL_DELAYED_EVENT_DEBUG( 1742): 	at qig.run(PG:64)
-12-25 11:16:24.692 E/GEL_DELAYED_EVENT_DEBUG( 1742): Caused by: bbvn: Exception in CronetUrlRequest: net::ERR_NAME_NOT_RESOLVED, ErrorCode=1, InternalErrorCode=-105, Retryable=false
-12-25 11:16:24.692 E/GEL_DELAYED_EVENT_DEBUG( 1742): 	at org.chromium.net.impl.CronetUrlRequest.onError(PG:78)
-12-25 11:16:24.806 I/ModuleSetMgr( 1311): Download of container feature multipackage_debug is disabled.
-12-25 11:16:24.806 I/ModuleSetMgr( 1311): Download of container feature permissions_debug is disabled.
-12-25 11:16:24.806 I/ModuleSetMgr( 1311): Download of container feature semanticlocation_debug is disabled.
-12-25 11:16:26.254 I/ActivityTaskManager(  485): START u0 {flg=0x10000000 cmp=de.iswind.app/.MainActivity} from uid 0
-12-25 11:16:26.566 I/ActivityManager(  485): Start proc 3934:de.iswind.app/u0a174 for next-top-activity {de.iswind.app/de.iswind.app.MainActivity}
-12-25 11:16:26.572 I/de.iswind.app( 3934): Late-enabling -Xcheck:jni
-12-25 11:16:26.668 I/AndroidRuntime(  954): VM exiting with result code 0, cleanup skipped.
-12-25 11:16:26.676 D/CoreBackPreview(  485): Window{bdd1f09 u0 Splash Screen de.iswind.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@beb3b2f, mPriority=0}
-12-25 11:16:26.694 I/AppsFilter(  485): interaction: PackageSetting{48ab53c de.iswind.app/10174} -> PackageSetting{aafa2c5 com.google.android.apps.messaging/10109} BLOCKED
-12-25 11:16:26.694 I/AppsFilter(  485): interaction: PackageSetting{48ab53c de.iswind.app/10174} -> PackageSetting{9be841a com.google.android.gm/10144} BLOCKED
-12-25 11:16:26.694 I/AppsFilter(  485): interaction: PackageSetting{48ab53c de.iswind.app/10174} -> PackageSetting{87a5b4b com.google.android.apps.docs/10123} BLOCKED
-12-25 11:16:26.694 I/AppsFilter(  485): interaction: PackageSetting{48ab53c de.iswind.app/10174} -> PackageSetting{7473f1f com.google.android.apps.maps/10142} BLOCKED
-12-25 11:16:26.694 I/AppsFilter(  485): interaction: PackageSetting{48ab53c de.iswind.app/10174} -> PackageSetting{aebe928 com.google.android.settings.intelligence/10107} BLOCKED
-12-25 11:16:26.694 I/AppsFilter(  485): interaction: PackageSetting{48ab53c de.iswind.app/10174} -> PackageSetting{46ca641 com.android.remoteprovisioner/10150} BLOCKED
-12-25 11:16:26.695 I/AppsFilter(  485): interaction: PackageSetting{48ab53c de.iswind.app/10174} -> PackageSetting{430c7e6 com.google.android.cellbroadcastreceiver/10158} BLOCKED
-12-25 11:16:26.803 I/de.iswind.app( 3934): Using CollectorTypeCC GC.
-12-25 11:16:26.804 W/de.iswind.app( 3934): Unexpected CPU variant for x86: x86_64.
-12-25 11:16:26.804 W/de.iswind.app( 3934): Known variants: atom, sandybridge, silvermont, kabylake, default
-12-25 11:16:27.357 W/ziparchive( 3934): Unable to open '/data/app/~~H4bmJNbnQbMKGNJrfcw4Cg==/de.iswind.app-ywvqLEtGePUZk2exCyRR3w==/base.dm': No such file or directory
-12-25 11:16:27.357 W/ziparchive( 3934): Unable to open '/data/app/~~H4bmJNbnQbMKGNJrfcw4Cg==/de.iswind.app-ywvqLEtGePUZk2exCyRR3w==/base.dm': No such file or directory
-12-25 11:16:27.358 D/nativeloader( 3934): Configuring classloader-namespace for other apk /data/app/~~H4bmJNbnQbMKGNJrfcw4Cg==/de.iswind.app-ywvqLEtGePUZk2exCyRR3w==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~H4bmJNbnQbMKGNJrfcw4Cg==/de.iswind.app-ywvqLEtGePUZk2exCyRR3w==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.iswind.app
-12-25 11:16:27.375 V/GraphicsEnvironment( 3934): ANGLE Developer option for 'de.iswind.app' set to: 'default'
-12-25 11:16:27.377 V/GraphicsEnvironment( 3934): ANGLE GameManagerService for de.iswind.app: false
-12-25 11:16:27.723 I/WebViewFactory( 3934): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
-12-25 11:16:27.730 W/de.iswind.app( 3934): Entry not found
-12-25 11:16:27.732 D/nativeloader( 3934): Configuring classloader-namespace for other apk /data/app/~~zXoRQT--bftJybnG6HxdyQ==/com.google.android.trichromelibrary_541412337-36If8OoHpTQJ8os9unPxKQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/lib/x86_64:/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~zXoRQT--bftJybnG6HxdyQ==/com.google.android.trichromelibrary_541412337-36If8OoHpTQJ8os9unPxKQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-25 11:16:27.733 D/nativeloader( 3934): Configuring classloader-namespace for other apk /data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/lib/x86_64:/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~zXoRQT--bftJybnG6HxdyQ==/com.google.android.trichromelibrary_541412337-36If8OoHpTQJ8os9unPxKQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-25 11:16:27.787 W/de.iswind.app( 3934): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
-12-25 11:16:27.787 W/de.iswind.app( 3934): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
-12-25 11:16:27.787 W/de.iswind.app( 3934): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
-12-25 11:16:27.787 W/de.iswind.app( 3934): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
-12-25 11:16:27.787 W/de.iswind.app( 3934): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
-12-25 11:16:27.818 I/cr_VariationsUtils( 3934): Failed reading seed file "/data/user/0/de.iswind.app/app_webview/variations_seed_new"
-12-25 11:16:27.818 I/cr_VariationsUtils( 3934): Failed reading seed file "/data/user/0/de.iswind.app/app_webview/variations_seed"
-12-25 11:16:27.946 I/ActivityManager(  485): Start proc 3986:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {de.iswind.app/org.chromium.content.app.SandboxedProcessService0:0}
-12-25 11:16:27.964 W/chromium( 3934): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
-12-25 11:16:28.010 E/chromium( 3934): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/de.iswind.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
-12-25 11:16:28.010 E/chromium( 3934): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
-12-25 11:16:28.010 E/chromium( 3934): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
-12-25 11:16:28.196 I/AppsFilter(  485): interaction: PackageSetting{48ab53c de.iswind.app/10174} -> PackageSetting{1f5648b com.google.android.as/10117} BLOCKED
-12-25 11:16:28.225 I/cr_WebViewApkApp( 3986): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-12-25 11:16:28.263 W/de.iswind.app( 3934): Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
-12-25 11:16:28.514 D/CoreBackPreview(  485): Window{132eb8a u0 de.iswind.app/de.iswind.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a2d3be8, mPriority=0}
-12-25 11:16:29.092 W/ziparchive(  485): Unable to open '/data/app/~~H4bmJNbnQbMKGNJrfcw4Cg==/de.iswind.app-ywvqLEtGePUZk2exCyRR3w==/base.dm': No such file or directory
-12-25 11:16:29.225 I/ActivityTaskManager(  485): Displayed de.iswind.app/.MainActivity: +2s819ms
-12-25 11:16:29.315 I/GoogleInputMethodService( 1503): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=de.iswind.app fieldId=-1 fieldName=null extras=null}, false)
-12-25 11:16:29.396 D/CoreBackPreview(  485): Window{bdd1f09 u0 Splash Screen de.iswind.app EXITING}: Setting back callback null
-12-25 11:16:29.409 W/InputManager-JNI(  485): Input channel object 'bdd1f09 Splash Screen de.iswind.app (client)' was disposed without first being removed with the input manager!
-12-25 11:16:30.654 I/AiAiEcho( 1590): EchoSearch: AppFetcherImpl is initialized with [19] apps [time=24, reason=de.iswind.app is added]
-12-25 11:16:31.199 I/GmsDebugLogger( 1311): [53] +maps_core:-1
-12-25 11:16:32.546 I/BlockstoreStorage( 1311): Clearing Blockstore Data for package de.iswind.app [CONTEXT service_id=258 ]
-12-25 11:16:32.681 I/PeopleInitIntentOp( 1311): Not initializing debuggability [CONTEXT service_id=5 ]
-12-25 11:16:32.720 I/GmsDebugLogger( 1311): [53] +mlkit.barcode.ui:0
-12-25 11:16:33.340 D/StrictMode( 2864): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
-12-25 11:16:33.340 D/StrictMode( 2864): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
-12-25 11:16:33.340 D/StrictMode( 2864): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
-12-25 11:16:33.340 D/StrictMode( 2864): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
-12-25 11:16:33.344 D/StrictMode( 2864): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
-12-25 11:16:33.344 D/StrictMode( 2864): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
-12-25 11:16:33.344 D/StrictMode( 2864): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
-12-25 11:16:33.344 D/StrictMode( 2864): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
-12-25 11:16:33.344 D/StrictMode( 2864): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
-12-25 11:16:33.344 D/StrictMode( 2864): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
-12-25 11:16:33.344 D/StrictMode( 2864): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
-12-25 11:16:33.344 D/StrictMode( 2864): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
-12-25 11:16:33.350 D/StrictMode( 2864): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
-12-25 11:16:33.350 D/StrictMode( 2864): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
-12-25 11:16:33.350 D/StrictMode( 2864): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
-12-25 11:16:33.350 D/StrictMode( 2864): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
-12-25 11:16:33.350 D/StrictMode( 2864): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
-12-25 11:16:33.350 D/StrictMode( 2864): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
-12-25 11:16:33.350 D/StrictMode( 2864): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
-12-25 11:16:33.350 D/StrictMode( 2864): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
-12-25 11:16:33.350 D/StrictMode( 2864): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
-12-25 11:16:33.350 D/StrictMode( 2864): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
-12-25 11:16:33.350 D/StrictMode( 2864): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
-12-25 11:16:33.350 D/StrictMode( 2864): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
-12-25 11:16:33.440 I/cr_CronetUrlRequestContext( 2864): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@ac8eb09
-12-25 11:16:33.441 W/BugleNetwork( 2864): 	at org.chromium.net.impl.CronetBidirectionalStream.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):3)
-12-25 11:16:33.443 W/BugleNetwork( 2864): 	at org.chromium.net.impl.CronetBidirectionalStream.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):3)
-12-25 11:16:34.436 W/HeterodyneSyncer( 1055): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
-12-25 11:16:34.445 E/bwfc    ( 1055): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
-12-25 11:16:34.446 I/GmsDebugLogger( 1311): [79] SYNC_ERROR, java.util.concurrent.ExecutionException: aard: 29504: Network error
-12-25 11:16:34.448 W/HeterodyneSyncer( 1055): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
-12-25 11:16:34.449 I/GmsDebugLogger( 1311): [52] 
-12-25 11:16:34.451 E/bwfc    ( 1055): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
-12-25 11:16:34.465 I/GmsDebugLogger( 1311): [83] 1 []
-12-25 11:16:34.854 D/SystemServerTimingAsync(  485): ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService
-12-25 11:16:34.854 V/SystemServerTimingAsync(  485): ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-25 11:16:34.988 W/HeterodyneSyncer( 1055): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
-12-25 11:16:35.015 E/bwfc    ( 1055): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
-12-25 11:16:35.026 I/GmsDebugLogger( 1311): [79] SYNC_ERROR, java.util.concurrent.ExecutionException: aard: 29504: Network error
-12-25 11:16:35.030 I/GmsDebugLogger( 1311): [52] 
-12-25 11:16:35.034 I/GmsDebugLogger( 1311): [83] 1 [maps_core]
-12-25 11:16:35.124 W/HeterodyneSyncer( 1055): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
-12-25 11:16:35.125 E/bwfc    ( 1055): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
-12-25 11:16:35.126 I/GmsDebugLogger( 1311): [79] SYNC_ERROR, java.util.concurrent.ExecutionException: aard: 29504: Network error
-12-25 11:16:35.132 I/GmsDebugLogger( 1311): [52] 
-12-25 11:16:35.170 I/GmsDebugLogger( 1311): [83] 1 [mlkit.barcode.ui]
-12-25 11:16:36.480 I/GmsDebugLogger( 1311): [53] +tflite_dynamite:-1
-12-25 11:16:36.518 W/HeterodyneSyncer( 1055): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
-12-25 11:16:36.519 E/bwfc    ( 1055): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
-12-25 11:16:36.520 I/GmsDebugLogger( 1311): [79] SYNC_ERROR, java.util.concurrent.ExecutionException: aard: 29504: Network error
-12-25 11:16:36.527 I/GmsDebugLogger( 1311): [52] 
-12-25 11:16:36.529 I/GmsDebugLogger( 1311): [83] 1 [tflite_dynamite]
-12-25 11:16:36.692 I/AppsFilter(  485): interaction: PackageSetting{48ab53c de.iswind.app/10174} -> PackageSetting{ea54f8e com.google.android.googlequicksearchbox/10119} BLOCKED
-12-25 11:16:36.692 I/AppsFilter(  485): interaction: PackageSetting{48ab53c de.iswind.app/10174} -> PackageSetting{7453af com.google.android.apps.messaging/10109} BLOCKED
-12-25 11:16:36.692 I/AppsFilter(  485): interaction: PackageSetting{48ab53c de.iswind.app/10174} -> PackageSetting{b6123bc com.android.camera2/10140} BLOCKED
-12-25 11:16:36.692 I/AppsFilter(  485): interaction: PackageSetting{48ab53c de.iswind.app/10174} -> PackageSetting{26c88f7 com.google.android.apps.maps/10142} BLOCKED
-12-25 11:16:36.692 I/AppsFilter(  485): interaction: PackageSetting{48ab53c de.iswind.app/10174} -> PackageSetting{a7af45 com.google.android.apps.photos/10138} BLOCKED
-12-25 11:16:36.692 I/AppsFilter(  485): interaction: PackageSetting{48ab53c de.iswind.app/10174} -> PackageSetting{86fd2e9 com.google.android.calendar/10122} BLOCKED
-12-25 11:16:36.692 I/AppsFilter(  485): interaction: PackageSetting{48ab53c de.iswind.app/10174} -> PackageSetting{32ad69a com.android.remoteprovisioner/10150} BLOCKED
-12-25 11:16:38.155 I/ActivityManager(  485): Force stopping de.iswind.app appid=10174 user=0: from pid 4725
-12-25 11:16:38.156 I/ActivityManager(  485): Killing 3934:de.iswind.app/u0a174 (adj 0): stop de.iswind.app due to from pid 4725
-12-25 11:16:38.157 I/ActivityManager(  485): Killing 3986:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i0 (adj 0): isolated not needed
-12-25 11:16:38.158 W/ActivityTaskManager(  485): Force removing ActivityRecord{6c87425 u0 de.iswind.app/.MainActivity} t9 f}}: app died, no saved state
-12-25 11:16:38.214 W/WindowManager(  485): Exception thrown during dispatchAppVisibility Window{132eb8a u0 de.iswind.app/de.iswind.app.MainActivity}
-12-25 11:16:38.223 W/InputManager-JNI(  485): Input channel object '132eb8a de.iswind.app/de.iswind.app.MainActivity (client)' was disposed without first being removed with the input manager!
-12-25 11:16:38.380 V/ActivityManager(  485): Got obituary of 3934:de.iswind.app
-12-25 11:16:38.476 D/CarrierSvcBindHelper(  981): onHandleForceStop: [de.iswind.app]
-12-25 11:16:39.735 I/bt      ( 4745): bt_common::init_flags: Flags loaded: always_send_services_if_gatt_disc_done=trueasynchronously_start_l2cap_coc=truebtaa_hci=truebta_dm_clear_conn_id_on_client_close=truebtm_dm_flush_discovery_queue_on_search_cancel=falseclear_hidd_interrupt_cid_on_disconnect=truedelay_hidh_cleanup_until_hidh_ready_start=truefinite_att_timeout=truegatt_robust_caching_client=truegatt_robust_caching_server=falsegd_core=falsegd_l2cap=falsegd_link_policy=falsegd_rust=falsegd_security=falsehci_adapter=0irk_rotation=falseleaudio_targeted_announcement_reconnection_mode=falselogging_debug_enabled_for_all=falsepass_phy_update_callback=truequeue_l2cap_coc_while_encrypting=truesdp_serialization=truesdp_skip_rnr_if_known=truetrigger_advertising_callbacks_on_first_resume_after_pause=truelogging_debug_explicit_tag_settings={}
-12-25 11:16:39.974 D/SystemServerTimingAsync(  485): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService
-12-25 11:16:39.974 V/SystemServerTimingAsync(  485): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
-12-25 11:16:39.990 I/AppsFilter(  485): interaction: PackageSetting{9efd7c0 de.iswind.app/10174} -> PackageSetting{d5b8cf9 com.google.android.gm/10144} BLOCKED
-12-25 11:16:40.180 D/NetworkSecurityConfig( 4861): Using Network Security Config from resource network_security_config debugBuild: false
-12-25 11:16:40.181 D/NetworkSecurityConfig( 4861): Using Network Security Config from resource network_security_config debugBuild: false
-12-25 11:16:40.240 D/AdapterProperties( 4745): BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 16 mNumOfOffloadedScanFilterSupported = 16 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 262 mTotNumOfTrackableAdv = 16 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0 mIsLePeriodicAdvertisingSyncTransferSenderSupported = true mIsLeConnectedIsochronousStreamCentralSupported = false mIsLeIsochronousBroadcasterSupported = true mIsLePeriodicAdvertisingSyncTransferRecipientSupported = true
-12-25 11:16:41.057 I/ActivityManager(  485): Start proc 4994:de.iswind.app/u0a174 for broadcast {de.iswind.app/de.iswind.app.AlarmEmpfaenger}
-12-25 11:16:41.060 I/de.iswind.app( 4994): Late-enabling -Xcheck:jni
-12-25 11:16:41.155 I/de.iswind.app( 4994): Using CollectorTypeCC GC.
-12-25 11:16:41.155 W/de.iswind.app( 4994): Unexpected CPU variant for x86: x86_64.
-12-25 11:16:41.155 W/de.iswind.app( 4994): Known variants: atom, sandybridge, silvermont, kabylake, default
-12-25 11:16:41.242 W/ziparchive( 4994): Unable to open '/data/app/~~H4bmJNbnQbMKGNJrfcw4Cg==/de.iswind.app-ywvqLEtGePUZk2exCyRR3w==/base.dm': No such file or directory
-12-25 11:16:41.242 W/ziparchive( 4994): Unable to open '/data/app/~~H4bmJNbnQbMKGNJrfcw4Cg==/de.iswind.app-ywvqLEtGePUZk2exCyRR3w==/base.dm': No such file or directory
-12-25 11:16:41.244 D/nativeloader( 4994): Configuring classloader-namespace for other apk /data/app/~~H4bmJNbnQbMKGNJrfcw4Cg==/de.iswind.app-ywvqLEtGePUZk2exCyRR3w==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~H4bmJNbnQbMKGNJrfcw4Cg==/de.iswind.app-ywvqLEtGePUZk2exCyRR3w==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.iswind.app
-12-25 11:16:41.316 V/GraphicsEnvironment( 4994): ANGLE Developer option for 'de.iswind.app' set to: 'default'
-12-25 11:16:41.316 V/GraphicsEnvironment( 4994): ANGLE GameManagerService for de.iswind.app: false
-12-25 11:16:42.357 I/ActivityManager(  485): Start proc 5088:com.google.android.webview:webview_apk/u0a124 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
-12-25 11:16:42.366 I/iew:webview_apk( 5088): Using CollectorTypeCC GC.
-12-25 11:16:42.367 W/iew:webview_apk( 5088): Unexpected CPU variant for x86: x86_64.
-12-25 11:16:42.367 W/iew:webview_apk( 5088): Known variants: atom, sandybridge, silvermont, kabylake, default
-12-25 11:16:42.476 W/iew:webview_apk( 5088): Entry not found
-12-25 11:16:42.482 D/nativeloader( 5088): Configuring classloader-namespace for other apk /data/app/~~zXoRQT--bftJybnG6HxdyQ==/com.google.android.trichromelibrary_541412337-36If8OoHpTQJ8os9unPxKQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/lib/x86_64:/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~zXoRQT--bftJybnG6HxdyQ==/com.google.android.trichromelibrary_541412337-36If8OoHpTQJ8os9unPxKQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
-12-25 11:16:42.587 D/nativeloader( 5088): Configuring classloader-namespace for other apk /data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/lib/x86_64:/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~zXoRQT--bftJybnG6HxdyQ==/com.google.android.trichromelibrary_541412337-36If8OoHpTQJ8os9unPxKQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
-12-25 11:16:42.683 V/GraphicsEnvironment( 5088): ANGLE Developer option for 'com.google.android.webview' set to: 'default'
-12-25 11:16:42.683 V/GraphicsEnvironment( 5088): ANGLE GameManagerService for com.google.android.webview: false
-12-25 11:16:42.704 I/cr_WebViewApkApp( 5088): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_apk
-12-25 11:16:43.102 W/cr_AWNetworkFetcherTask( 5088): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
-12-25 11:16:43.272 W/cr_AWNetworkFetcherTask( 5088): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
-12-25 11:16:43.272 W/cr_AWNetworkFetcherTask( 5088): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
-12-25 11:16:43.322 W/cr_AWNetworkFetcherTask( 5088): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
-12-25 11:16:43.444 W/LastMileLogger(  485): Failed to open free_buffer pseudo-file: /sys/kernel/debug/tracing/instances/wifi/free_buffer: open failed: ENOENT (No such file or directory)
-12-25 11:16:43.534 I/AppsFilter(  485): interaction: PackageSetting{9efd7c0 de.iswind.app/10174} -> PackageSetting{e41150a com.google.android.settings.intelligence/10107} BLOCKED
-12-25 11:16:43.539 I/AppsFilter(  485): interaction: PackageSetting{9efd7c0 de.iswind.app/10174} -> PackageSetting{5db317b com.google.android.settings.intelligence/10107} BLOCKED
-12-25 11:16:44.442 W/LastMileLogger(  485): Failed to stop event tracing: /sys/kernel/debug/tracing/instances/wifi/tracing_on: open failed: ENOENT (No such file or directory)
-12-25 11:16:44.554 I/HibernationPolicy( 5109): Usage stats for user 0: {com.google.android.networkstack.tethering=Fri Dec 25 11:15:57 UTC 2026, com.android.cts.priv.ctsshim=Thu Jan 01 00:00:00 UTC 1970, com.google.android.youtube=Fri Dec 25 11:16:40 UTC 2026, com.android.internal.display.cutout.emulation.corner=Thu Jan 01 00:00:00 UTC 1970, com.google.android.ext.services=Fri Dec 25 11:15:58 UTC 2026, com.android.internal.display.cutout.emulation.double=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.telephony=Thu Jan 01 00:00:00 UTC 1970, com.android.dynsystem=Thu Jan 01 00:00:00 UTC 1970, com.google.android.googlequicksearchbox=Fri Dec 25 11:16:41 UTC 2026, com.google.android.cellbroadcastservice=Fri Dec 25 11:15:58 UTC 2026, com.android.providers.calendar=Fri Dec 25 11:16:13 UTC 2026, com.android.providers.media=Fri Dec 25 11:16:05 UTC 2026, com.google.android.onetimeinitializer=Thu Jan 01 00:00:00 UTC 1970, com.google.android.ext.shared=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.systemui.navbar.gestural_wide_back=Thu Jan 01 00:00:00 UTC 1970, com.android.wallpapercropper=Thu Jan 01 00:00:00 UTC 1970, com.android.managedprovisioning.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.android.carrierconfig.auto_generated_rro_vendor__=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_3_xl=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_4_xl=Thu Jan 01 00:00:00 UTC 1970, com.android.simappdialog.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.android.externalstorage=Thu Jan 01 00:00:00 UTC 1970, com.android.htmlviewer=Thu Jan 01 00:00:00 UTC 1970, com.android.companiondevicemanager=Thu Jan 01 00:00:00 UTC 1970, com.android.mms.service=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.downloads=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.apps.messaging=Fri Dec 25 11:16:41 UTC 2026, com.google.android.soundpicker=Thu Jan 01 00:00:00 UTC 1970, com.breel.wallpapers18=Thu Jan 01 00:00:00 UTC 1970, com.google.android.marvin.talkbackoverlay=Thu Jan 01 00:00:00 UTC 1970, com.google.android.configupdater=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_3a_xl=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_6_pro=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_7_pro=Thu Jan 01 00:00:00 UTC 1970, com.google.android.providers.media.module=Fri Dec 25 11:16:34 UTC 2026, com.android.internal.emulation.pixel_3a=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_4a=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_6a=Thu Jan 01 00:00:00 UTC 1970, com.google.android.overlay.googlewebview=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.plugin.globalactions.wallet=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.downloads.ui=Thu Jan 01 00:00:00 UTC 1970, com.google.android.hotspot2.osulogin=Thu Jan 01 00:00:00 UTC 1970, com.android.vending=Thu Jan 01 00:00:00 UTC 1970, com.android.pacprocessor=Thu Jan 01 00:00:00 UTC 1970, com.android.simappdialog=Thu Jan 01 00:00:00 UTC 1970, com.google.android.adservices.api=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.display.cutout.emulation.hole=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.display.cutout.emulation.tall=Thu Jan 01 00:00:00 UTC 1970, com.android.certinstaller=Thu Jan 01 00:00:00 UTC 1970, com.android.carrierconfig=Fri Dec 25 11:16:35 UTC 2026, com.google.android.marvin.talkback=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.systemui.navbar.threebutton=Thu Jan 01 00:00:00 UTC 1970, android=Thu Jan 01 00:00:00 UTC 1970, com.google.android.sdksandbox=Thu Jan 01 00:00:00 UTC 1970, com.android.egg=Thu Jan 01 00:00:00 UTC 1970, com.android.mtp=Thu Jan 01 00:00:00 UTC 1970, com.android.nfc=Thu Jan 01 00:00:00 UTC 1970, com.android.ons=Fri Dec 25 11:16:03 UTC 2026, com.android.stk=Fri Dec 25 11:16:00 UTC 2026, com.android.backupconfirm=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.auto_generat
-12-25 11:16:44.554 I/HibernationPolicy( 5109): ed_rro_vendor__=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.systemui.navbar.twobutton=Thu Jan 01 00:00:00 UTC 1970, com.google.android.as=Fri Dec 25 11:16:14 UTC 2026, com.google.android.gm=Fri Dec 25 11:16:40 UTC 2026, com.android.internal.systemui.navbar.gestural_extra_wide_back=Thu Jan 01 00:00:00 UTC 1970, com.google.android.permissioncontroller=Fri Dec 25 11:16:43 UTC 2026, com.android.systemui.emulation.pixel_3=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_4=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_5=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_6=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_7=Thu Jan 01 00:00:00 UTC 1970, com.google.android.setupwizard=Fri Dec 25 11:16:03 UTC 2026, com.android.emulator.radio.config=Thu Jan 01 00:00:00 UTC 1970, com.google.android.bluetooth=Fri Dec 25 11:16:38 UTC 2026, com.android.providers.settings=Thu Jan 01 00:00:00 UTC 1970, com.android.sharedstoragebackup=Thu Jan 01 00:00:00 UTC 1970, com.android.nfc.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.android.printspooler=Fri Dec 25 11:16:04 UTC 2026, com.android.emergency.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.connectivity.resources.goldfish.overlay=Thu Jan 01 00:00:00 UTC 1970, com.android.dreams.basic=Thu Jan 01 00:00:00 UTC 1970, com.google.android.networkstack.tethering.emulator=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.settings.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.as.oss=Fri Dec 25 11:16:10 UTC 2026, com.android.se=Fri Dec 25 11:15:57 UTC 2026, com.android.inputdevices=Thu Jan 01 00:00:00 UTC 1970, com.android.traceur.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.apps.wellbeing=Fri Dec 25 11:16:07 UTC 2026, com.google.android.dialer=Fri Dec 25 11:16:43 UTC 2026, com.android.bips=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_3=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_4=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_5=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_6=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_7=Thu Jan 01 00:00:00 UTC 1970, com.google.android.captiveportallogin=Thu Jan 01 00:00:00 UTC 1970, com.android.musicfx=Thu Jan 01 00:00:00 UTC 1970, com.google.android.modulemetadata=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.display.cutout.emulation.emu01=Thu Jan 01 00:00:00 UTC 1970, com.google.android.markup=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.settings.auto_generated_rro_vendor__=Thu Jan 01 00:00:00 UTC 1970, com.android.cellbroadcastreceiver=Fri Dec 25 11:15:59 UTC 2026, com.google.android.webview=Fri Dec 25 11:16:28 UTC 2026, com.google.android.networkstack=Fri Dec 25 11:15:57 UTC 2026, com.google.android.contacts=Fri Dec 25 11:16:09 UTC 2026, com.android.server.telecom=Fri Dec 25 11:15:56 UTC 2026, com.android.keychain=Fri Dec 25 11:16:08 UTC 2026, com.android.server.telecom.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.overlay.googleconfig=Thu Jan 01 00:00:00 UTC 1970, com.android.chrome=Fri Dec 25 11:16:09 UTC 2026, com.android.bips.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.packageinstaller=Thu Jan 01 00:00:00 UTC 1970, com.google.android.apps.customization.pixel=Thu Jan 01 00:00:00 UTC 1970, com.google.android.gms=Fri Dec 25 11:16:42 UTC 2026, com.google.android.gsf=Fri Dec 25 11:16:34 UTC 2026, com.google.android.ims=Fri Dec 25 11:16:43 UTC 2026, com.google.android.tag=Thu Jan 01 00:00:00 UTC 1970, com.google.android.tts=Thu Jan 01 00:00:00 UTC 1970, com.google.android.overlay.permissioncontroller=Thu Jan 01 00:00:00 UTC 1970, com.android.calllogbackup=Thu Jan 01 00:00:00 UTC 1970, com.google.android.partnersetup=Thu Jan 01 00:00:00 UTC 1970, com.android.cameraextensions=Thu Jan 01 00:00:00 UTC 1970, com.
-12-25 11:16:44.554 I/HibernationPolicy( 5109): zation.services=Thu Jan 01 00:00:00 UTC 1970, com.google.android.apps.youtube.music=Fri Dec 25 11:16:40 UTC 2026, com.android.bluetoothmidiservice=Thu Jan 01 00:00:00 UTC 1970, com.android.traceur=Thu Jan 01 00:00:00 UTC 1970, com.android.storagemanager.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.cellbroadcastreceiver=Thu Jan 01 00:00:00 UTC 1970, com.android.phone.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, android.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.android.bluetooth=Fri Dec 25 11:15:57 UTC 2026, com.android.providers.contacts=Fri Dec 25 11:16:21 UTC 2026, com.android.internal.systemui.navbar.gestural_narrow_back=Thu Jan 01 00:00:00 UTC 1970, com.google.android.inputmethod.latin=Fri Dec 25 11:16:01 UTC 2026, android.auto_generated_rro_vendor__=Thu Jan 01 00:00:00 UTC 1970, de.iswind.app=Fri Dec 25 11:16:38 UTC 2026, com.google.android.apps.restore=Thu Jan 01 00:00:00 UTC 1970}
-12-25 11:16:45.822 V/SettingsSearchProvider( 1077): com.android.settings.development.WirelessDebuggingFragment$2@9eb9e68 tried to add an empty non-indexable key
-12-25 11:16:45.901 D/PrefCtrlListHelper( 1077): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
-12-25 11:16:46.686 D/NetworkSecurityConfig( 5454): Using Network Security Config from resource network_security_config debugBuild: false
-12-25 11:16:46.687 D/NetworkSecurityConfig( 5454): Using Network Security Config from resource network_security_config debugBuild: false
-12-25 11:16:46.776 I/AppsFilter(  485): interaction: PackageSetting{9efd7c0 de.iswind.app/10174} -> PackageSetting{a207ba1 com.google.android.googlequicksearchbox/10119} BLOCKED
-12-25 11:16:46.776 I/AppsFilter(  485): interaction: PackageSetting{9efd7c0 de.iswind.app/10174} -> PackageSetting{505e1c6 com.google.android.gm/10144} BLOCKED
-12-25 11:16:46.777 I/AppsFilter(  485): interaction: PackageSetting{9efd7c0 de.iswind.app/10174} -> PackageSetting{36fa587 com.google.android.setupwizard/10115} BLOCKED
-12-25 11:16:46.777 I/AppsFilter(  485): interaction: PackageSetting{9efd7c0 de.iswind.app/10174} -> PackageSetting{862ccb4 com.google.android.apps.photos/10138} BLOCKED
-12-25 11:16:46.777 I/AppsFilter(  485): interaction: PackageSetting{9efd7c0 de.iswind.app/10174} -> PackageSetting{cd7f98f com.google.android.projection.gearhead/10108} BLOCKED
-12-25 11:16:48.365 W/IndexDataConverter( 5219): Skipping index for null-key item IndexData.Builder {title: Wireless debugging,package: com.android.settings}
-12-25 11:16:50.323 I/HeterodyneSyncScheduler( 1055): Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
-12-25 11:16:50.565 I/ActivityTaskManager(  485): START u0 {flg=0x10000000 cmp=de.iswind.app/.MainActivity} from uid 0
-12-25 11:16:50.781 D/CoreBackPreview(  485): Window{622a517 u0 Splash Screen de.iswind.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5efa2ed, mPriority=0}
-12-25 11:16:51.021 I/WebViewFactory( 4994): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
-12-25 11:16:51.103 W/de.iswind.app( 4994): Entry not found
-12-25 11:16:51.119 D/nativeloader( 4994): Configuring classloader-namespace for other apk /data/app/~~zXoRQT--bftJybnG6HxdyQ==/com.google.android.trichromelibrary_541412337-36If8OoHpTQJ8os9unPxKQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/lib/x86_64:/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~zXoRQT--bftJybnG6HxdyQ==/com.google.android.trichromelibrary_541412337-36If8OoHpTQJ8os9unPxKQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-25 11:16:51.169 D/nativeloader( 4994): Configuring classloader-namespace for other apk /data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/lib/x86_64:/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~zXoRQT--bftJybnG6HxdyQ==/com.google.android.trichromelibrary_541412337-36If8OoHpTQJ8os9unPxKQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-25 11:16:51.266 W/de.iswind.app( 4994): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
-12-25 11:16:51.266 W/de.iswind.app( 4994): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
-12-25 11:16:51.267 W/de.iswind.app( 4994): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
-12-25 11:16:51.267 W/de.iswind.app( 4994): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
-12-25 11:16:51.267 W/de.iswind.app( 4994): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
-12-25 11:16:51.524 I/ActivityManager(  485): Start proc 5662:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {de.iswind.app/org.chromium.content.app.SandboxedProcessService0:0}
-12-25 11:16:51.627 W/chromium( 4994): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
-12-25 11:16:51.681 I/cr_WebViewApkApp( 5662): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-12-25 11:16:51.769 W/de.iswind.app( 4994): Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
-12-25 11:16:51.889 D/CoreBackPreview(  485): Window{33f9a49 u0 de.iswind.app/de.iswind.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@deed97c, mPriority=0}
-12-25 11:16:52.025 D/AugmentedAutofillService( 1590): handleOnConnected(): debug=true, verbose=false
-12-25 11:16:52.321 I/PeopleInitIntentOp( 1311): Not initializing debuggability [CONTEXT service_id=5 ]
-12-25 11:16:52.389 W/ziparchive(  485): Unable to open '/data/app/~~H4bmJNbnQbMKGNJrfcw4Cg==/de.iswind.app-ywvqLEtGePUZk2exCyRR3w==/base.dm': No such file or directory
-12-25 11:16:52.401 I/ActivityTaskManager(  485): Displayed de.iswind.app/.MainActivity: +1s813ms
-12-25 11:16:52.506 D/CoreBackPreview(  485): Window{622a517 u0 Splash Screen de.iswind.app EXITING}: Setting back callback null
-12-25 11:16:52.513 W/InputManager-JNI(  485): Input channel object '622a517 Splash Screen de.iswind.app (client)' was disposed without first being removed with the input manager!
-12-25 11:16:52.543 I/GoogleInputMethodService( 1503): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=de.iswind.app fieldId=-1 fieldName=null extras=null}, false)
-12-25 11:16:53.088 W/de.iswind.app( 4994): Long monitor contention with owner Thread-4 (5704) at java.io.File de.iswind.app.Seitenlager.ordner(android.content.Context)(Seitenlager.java:59) waiters=0 in java.io.File de.iswind.app.Seitenlager.ordner(android.content.Context) for 1.156s
-12-25 11:16:56.208 I/ModuleSetMgr( 1311): Download of container feature multipackage_debug is disabled.
-12-25 11:16:56.210 I/ModuleSetMgr( 1311): Download of container feature permissions_debug is disabled.
-12-25 11:16:56.213 I/ModuleSetMgr( 1311): Download of container feature semanticlocation_debug is disabled.
-12-25 11:16:57.013 I/GmsDebugLogger( 1311): [53] +vision.ocr:-1
-12-25 11:16:57.075 I/GmsDebugLogger( 1311): [101] +mlkit.ocr.common:1
-12-25 11:16:57.168 I/ModuleSetMgr( 1311): Download of container feature multipackage_debug is disabled.
-12-25 11:16:57.233 I/ModuleSetMgr( 1311): Download of container feature permissions_debug is disabled.
-12-25 11:16:57.247 I/ModuleSetMgr( 1311): Download of container feature semanticlocation_debug is disabled.
-12-25 11:16:57.480 I/AppsFilter(  485): interaction: PackageSetting{4085360 de.iswind.app/10174} -> PackageSetting{d32f019 com.google.android.youtube/10139} BLOCKED
-12-25 11:16:57.481 I/AppsFilter(  485): interaction: PackageSetting{4085360 de.iswind.app/10174} -> PackageSetting{6944ed6 com.google.android.apps.maps/10142} BLOCKED
-12-25 11:17:00.011 I/AndroidRuntime( 4605): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:00.717 I/AndroidRuntime( 5920): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:01.014 I/AndroidRuntime( 5941): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:01.179 I/AndroidRuntime( 5967): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:01.950 I/AndroidRuntime( 5988): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:02.198 I/AndroidRuntime( 6021): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:02.358 I/AndroidRuntime( 6055): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:02.582 I/AndroidRuntime( 6078): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:02.756 I/AndroidRuntime( 6099): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:02.952 I/AndroidRuntime( 6120): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:03.219 I/AndroidRuntime( 6137): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:03.450 I/AndroidRuntime( 6158): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:03.633 I/AndroidRuntime( 6176): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:03.997 I/AndroidRuntime( 6195): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:04.186 I/AndroidRuntime( 6217): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:04.339 I/AndroidRuntime( 6234): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:04.521 I/AndroidRuntime( 6252): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:04.716 I/AndroidRuntime( 6274): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:04.933 I/AndroidRuntime( 6290): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:05.640 I/de.iswind.app( 4994): Compiler allocated 4355KB to compile void android.view.ViewRootImpl.performTraversals()
-12-25 11:17:09.527 I/ActivityManager(  485): Force stopping de.iswind.app appid=10174 user=0: from pid 6367
-12-25 11:17:09.545 I/ActivityManager(  485): Killing 4994:de.iswind.app/u0a174 (adj 0): stop de.iswind.app due to from pid 6367
-12-25 11:17:09.550 I/ActivityManager(  485): Killing 5662:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i1 (adj 0): isolated not needed
-12-25 11:17:09.559 W/ActivityTaskManager(  485): Force removing ActivityRecord{de0fcbe u0 de.iswind.app/.MainActivity} t10 f}}: app died, no saved state
-12-25 11:17:09.730 W/WindowManager(  485): Exception thrown during dispatchAppVisibility Window{33f9a49 u0 de.iswind.app/de.iswind.app.MainActivity}
-12-25 11:17:09.739 W/InputManager-JNI(  485): Input channel object '33f9a49 de.iswind.app/de.iswind.app.MainActivity (client)' was disposed without first being removed with the input manager!
-12-25 11:17:09.864 D/CarrierSvcBindHelper(  981): onHandleForceStop: [de.iswind.app]
-12-25 11:17:09.917 I/ActivityTaskManager(  485): START u0 {flg=0x10000000 cmp=de.iswind.app/.MainActivity} from uid 0
-12-25 11:17:09.949 V/ActivityManager(  485): Got obituary of 4994:de.iswind.app
-12-25 11:17:10.027 I/ActivityManager(  485): Start proc 6377:de.iswind.app/u0a174 for next-top-activity {de.iswind.app/de.iswind.app.MainActivity}
-12-25 11:17:10.067 I/de.iswind.app( 6377): Late-enabling -Xcheck:jni
-12-25 11:17:10.128 D/CoreBackPreview(  485): Window{d11def9 u0 Splash Screen de.iswind.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@be4549f, mPriority=0}
-12-25 11:17:10.248 I/de.iswind.app( 6377): Using CollectorTypeCC GC.
-12-25 11:17:10.254 W/de.iswind.app( 6377): Unexpected CPU variant for x86: x86_64.
-12-25 11:17:10.254 W/de.iswind.app( 6377): Known variants: atom, sandybridge, silvermont, kabylake, default
-12-25 11:17:10.608 W/ziparchive( 6377): Unable to open '/data/app/~~H4bmJNbnQbMKGNJrfcw4Cg==/de.iswind.app-ywvqLEtGePUZk2exCyRR3w==/base.dm': No such file or directory
-12-25 11:17:10.608 W/ziparchive( 6377): Unable to open '/data/app/~~H4bmJNbnQbMKGNJrfcw4Cg==/de.iswind.app-ywvqLEtGePUZk2exCyRR3w==/base.dm': No such file or directory
-12-25 11:17:10.621 D/nativeloader( 6377): Configuring classloader-namespace for other apk /data/app/~~H4bmJNbnQbMKGNJrfcw4Cg==/de.iswind.app-ywvqLEtGePUZk2exCyRR3w==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~H4bmJNbnQbMKGNJrfcw4Cg==/de.iswind.app-ywvqLEtGePUZk2exCyRR3w==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.iswind.app
-12-25 11:17:10.662 V/GraphicsEnvironment( 6377): ANGLE Developer option for 'de.iswind.app' set to: 'default'
-12-25 11:17:10.664 V/GraphicsEnvironment( 6377): ANGLE GameManagerService for de.iswind.app: false
-12-25 11:17:10.780 I/WebViewFactory( 6377): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
-12-25 11:17:10.789 W/de.iswind.app( 6377): Entry not found
-12-25 11:17:10.796 D/nativeloader( 6377): Configuring classloader-namespace for other apk /data/app/~~zXoRQT--bftJybnG6HxdyQ==/com.google.android.trichromelibrary_541412337-36If8OoHpTQJ8os9unPxKQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/lib/x86_64:/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~zXoRQT--bftJybnG6HxdyQ==/com.google.android.trichromelibrary_541412337-36If8OoHpTQJ8os9unPxKQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-25 11:17:10.801 D/nativeloader( 6377): Configuring classloader-namespace for other apk /data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/lib/x86_64:/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~zXoRQT--bftJybnG6HxdyQ==/com.google.android.trichromelibrary_541412337-36If8OoHpTQJ8os9unPxKQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
-12-25 11:17:10.852 W/de.iswind.app( 6377): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
-12-25 11:17:10.852 W/de.iswind.app( 6377): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
-12-25 11:17:10.852 W/de.iswind.app( 6377): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
-12-25 11:17:10.852 W/de.iswind.app( 6377): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
-12-25 11:17:10.852 W/de.iswind.app( 6377): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
-12-25 11:17:10.914 I/cr_VariationsUtils( 6377): Failed reading seed file "/data/user/0/de.iswind.app/app_webview/variations_seed_new"
-12-25 11:17:10.984 I/ActivityManager(  485): Start proc 6408:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {de.iswind.app/org.chromium.content.app.SandboxedProcessService0:0}
-12-25 11:17:11.098 I/cr_WebViewApkApp( 6408): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-12-25 11:17:11.133 W/chromium( 6377): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
-12-25 11:17:11.298 W/de.iswind.app( 6377): Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
-12-25 11:17:11.404 D/CoreBackPreview(  485): Window{261ab0e u0 de.iswind.app/de.iswind.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@58660c5, mPriority=0}
-12-25 11:17:12.089 W/ziparchive(  485): Unable to open '/data/app/~~H4bmJNbnQbMKGNJrfcw4Cg==/de.iswind.app-ywvqLEtGePUZk2exCyRR3w==/base.dm': No such file or directory
-12-25 11:17:12.112 I/ActivityTaskManager(  485): Displayed de.iswind.app/.MainActivity: +2s171ms
-12-25 11:17:12.135 W/InputManager-JNI(  485): Input channel object 'd11def9 Splash Screen de.iswind.app (client)' was disposed without first being removed with the input manager!
-12-25 11:17:12.138 D/CoreBackPreview(  485): Window{d11def9 u0 Splash Screen de.iswind.app EXITING}: Setting back callback null
-12-25 11:17:12.259 I/GoogleInputMethodService( 1503): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=de.iswind.app fieldId=-1 fieldName=null extras=null}, false)
-12-25 11:17:14.099 I/AppsFilter(  485): interaction: PackageSetting{86badd2 de.iswind.app/10174} -> PackageSetting{73b2ea3 com.google.android.as/10117} BLOCKED
-12-25 11:17:15.633 I/ContentCaptureHelper( 1018): Setting logging level to DEBUG
-12-25 11:17:16.914 I/ActivityManager(  485): Start proc 6633:com.google.android.webview/u0a124 for broadcast {com.google.android.webview/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver}
-12-25 11:17:16.927 I/android.webview( 6633): Using CollectorTypeCC GC.
-12-25 11:17:16.937 W/android.webview( 6633): Unexpected CPU variant for x86: x86_64.
-12-25 11:17:16.937 W/android.webview( 6633): Known variants: atom, sandybridge, silvermont, kabylake, default
-12-25 11:17:17.202 I/init    (    0): processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
-12-25 11:17:17.210 I/init    (    0): processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
-12-25 11:17:17.213 I/init    (    0): starting service 'exec 23 (/system/bin/lmkd --reinit)'...
-12-25 11:17:17.012 I/AppsFilter(  485): interaction: PackageSetting{86badd2 de.iswind.app/10174} -> PackageSetting{edb5d14 com.google.android.apps.messaging/10109} BLOCKED
-12-25 11:17:17.036 I/lowmemorykiller(  125): lmkd data connection established
-12-25 11:17:17.061 W/android.webview( 6633): Entry not found
-12-25 11:17:17.061 D/nativeloader( 6633): Configuring classloader-namespace for other apk /data/app/~~zXoRQT--bftJybnG6HxdyQ==/com.google.android.trichromelibrary_541412337-36If8OoHpTQJ8os9unPxKQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/lib/x86_64:/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~zXoRQT--bftJybnG6HxdyQ==/com.google.android.trichromelibrary_541412337-36If8OoHpTQJ8os9unPxKQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
-12-25 11:17:17.064 D/nativeloader( 6633): Configuring classloader-namespace for other apk /data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/lib/x86_64:/data/app/~~CuzRdoMewrAfEbaXGE4m9g==/com.google.android.webview-9QFZp4fpMi9XoVIMqXyjtg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~zXoRQT--bftJybnG6HxdyQ==/com.google.android.trichromelibrary_541412337-36If8OoHpTQJ8os9unPxKQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
-12-25 11:17:17.069 I/lowmemorykiller(  125): Using psi monitors for memory pressure detection
-12-25 11:17:17.069 I/lowmemorykiller(  125): Properties reinitilized
-12-25 11:17:17.069 I/lowmemorykiller( 6647): lmkd updated properties successfully
-12-25 11:17:17.069 I/lowmemorykiller(  125): lmkd data connection dropped
-12-25 11:17:17.069 I/lowmemorykiller(  125): closing lmkd data connection
-12-25 11:17:17.275 I/init    (    0): Service 'exec 23 (/system/bin/lmkd --reinit)' (pid 6647) exited with status 0 oneshot service took 0.056000 seconds in background
-12-25 11:17:17.280 I/init    (    0): Sending signal 9 to service 'exec 23 (/system/bin/lmkd --reinit)' (pid 6647) process group...
-12-25 11:17:17.087 V/GraphicsEnvironment( 6633): ANGLE Developer option for 'com.google.android.webview' set to: 'default'
-12-25 11:17:17.087 V/GraphicsEnvironment( 6633): ANGLE GameManagerService for com.google.android.webview: false
-12-25 11:17:17.092 I/cr_WebViewApkApp( 6633): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview
-12-25 11:17:17.122 I/lowmemorykiller(  125): Kill 'com.android.keychain' (1765), uid 1000, oom_score_adj 999 to free 36248kB rss, 28340kB swap; reason: device is not responding
-12-25 11:17:18.264 I/AppsFilter(  485): interaction: PackageSetting{86badd2 de.iswind.app/10174} -> PackageSetting{ff5f89c com.google.android.settings.intelligence/10107} BLOCKED
-12-25 11:17:18.314 D/NetworkSecurityConfig( 6687): Using Network Security Config from resource network_security_config debugBuild: false
-12-25 11:17:18.315 D/NetworkSecurityConfig( 6687): Using Network Security Config from resource network_security_config debugBuild: false
-12-25 11:17:18.741 D/AugmentedAutofillService( 1590): handleOnConnected(): debug=true, verbose=false
-12-25 11:17:20.059 D/NetworkSecurityConfig( 2001): Using Network Security Config from resource network_security_config debugBuild: false
-12-25 11:17:20.059 D/NetworkSecurityConfig( 2001): Using Network Security Config from resource network_security_config debugBuild: false
-12-25 11:17:20.060 D/NetworkSecurityConfig( 2001): Using Network Security Config from resource network_security_config debugBuild: false
-12-25 11:17:20.060 D/NetworkSecurityConfig( 2001): Using Network Security Config from resource network_security_config debugBuild: false
-12-25 11:17:20.356 I/AppsFilter(  485): interaction: PackageSetting{86badd2 de.iswind.app/10174} -> PackageSetting{2df06f7 com.google.android.googlequicksearchbox/10119} BLOCKED
-12-25 11:17:23.353 I/ActivityTaskManager(  485): START u0 {flg=0x10000000 cmp=de.iswind.app/.MainActivity} from uid 0
-12-25 11:17:24.409 W/PhenotypeConfigurationU( 1055): Update for unknown DeviceConfig package com.google.android.gms.chimera_debug [CONTEXT service_id=204 ]
-12-25 11:17:24.409 W/PhenotypeConfigurationU( 1055): bwix: No package exists for config package: com.google.android.gms.chimera_debug
-12-25 11:17:25.069 I/AndroidRuntime( 6910): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:25.131 I/AndroidRuntime( 6931): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:25.181 I/AndroidRuntime( 6949): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:25.232 I/AndroidRuntime( 6966): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:25.309 I/AndroidRuntime( 6983): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:25.391 I/AndroidRuntime( 7001): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:25.448 I/AndroidRuntime( 7018): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:25.558 I/AndroidRuntime( 7035): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:25.630 I/AndroidRuntime( 7074): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:25.716 I/AndroidRuntime( 7092): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:25.774 I/AndroidRuntime( 7118): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:25.837 I/AndroidRuntime( 7135): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:25.879 I/AndroidRuntime( 7153): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:25.924 I/AndroidRuntime( 7170): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:25.989 I/AndroidRuntime( 7187): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:26.057 I/AndroidRuntime( 7204): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:26.134 I/AndroidRuntime( 7225): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:26.195 I/AndroidRuntime( 7242): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:26.239 I/AndroidRuntime( 7259): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:26.615 I/GmsDebugLogger( 1311): [78] 
-12-25 11:17:26.972 I/GmsDebugLogger( 1311): [73] 1801
-12-25 11:17:26.974 I/GmsDebugLogger( 1311): [30] [MapsCoreDynamite.integ:264320701100800]
-12-25 11:17:27.437 I/GmsDebugLogger( 1311): [46] container:2318189190800
-12-25 11:17:27.455 I/GmsDebugLogger( 1311): [83] 1 [maps_core]
-12-25 11:17:27.537 I/GmsDebugLogger( 1311): [73] 1801
-12-25 11:17:27.542 I/GmsDebugLogger( 1311): [30] [VisionBarcode.optional:231818100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitBarcodeUi.optional:231818100000]
-12-25 11:17:27.551 I/GmsDebugLogger( 1311): [83] 1 [mlkit.barcode.ui]
-12-25 11:17:27.606 I/GmsDebugLogger( 1311): [73] 1801
-12-25 11:17:27.607 I/GmsDebugLogger( 1311): [30] [TfliteDynamiteDynamite.integ:264010405100800]
-12-25 11:17:27.609 I/GmsDebugLogger( 1311): [83] 1 [tflite_dynamite]
-12-25 11:17:27.654 I/GmsDebugLogger( 1311): [73] 1801
-12-25 11:17:27.657 I/GmsDebugLogger( 1311): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
-12-25 11:17:27.658 I/GmsDebugLogger( 1311): [83] 1 [vision.ocr]
-12-25 11:17:28.106 I/ContentCaptureHelper( 1018): Setting logging level to DEBUG
-12-25 11:17:29.155 I/RescueParty(  485): Starting to observe: [android], updated namespace: lmkd_native
-12-25 11:17:29.406 I/init    (    0): processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
-12-25 11:17:29.421 I/init    (    0): processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
-12-25 11:17:29.424 I/init    (    0): starting service 'exec 24 (/system/bin/lmkd --reinit)'...
-12-25 11:17:29.277 I/lowmemorykiller(  125): lmkd data connection established
-12-25 11:17:29.311 I/GoogleInputMethodService( 1503): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=de.iswind.app fieldId=-1 fieldName=null extras=null}, false)
-12-25 11:17:29.313 I/lowmemorykiller(  125): Using psi monitors for memory pressure detection
-12-25 11:17:29.313 I/lowmemorykiller(  125): Properties reinitilized
-12-25 11:17:29.313 I/lowmemorykiller( 7330): lmkd updated properties successfully
-12-25 11:17:29.313 I/lowmemorykiller(  125): lmkd data connection dropped
-12-25 11:17:29.313 I/lowmemorykiller(  125): closing lmkd data connection
-12-25 11:17:29.521 I/init    (    0): Service 'exec 24 (/system/bin/lmkd --reinit)' (pid 7330) exited with status 0 oneshot service took 0.078000 seconds in background
-12-25 11:17:29.526 I/init    (    0): Sending signal 9 to service 'exec 24 (/system/bin/lmkd --reinit)' (pid 7330) process group...
-12-25 11:17:29.373 I/lowmemorykiller(  125): Kill 'com.android.localtransport' (2157), uid 1000, oom_score_adj 999 to free 35092kB rss, 29448kB swap; reason: device is not responding
-12-25 11:17:29.381 E/lowmemorykiller(  125): process_mrelease 2157 failed: No such process
-12-25 11:17:29.872 D/PrefCtrlListHelper( 1077): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
-12-25 11:17:29.915 D/AugmentedAutofillService( 1590): handleOnConnected(): debug=true, verbose=false
-12-25 11:17:30.538 V/SettingsSearchProvider( 1077): com.android.settings.development.WirelessDebuggingFragment$2@9eb9e68 tried to add an empty non-indexable key
-12-25 11:17:30.562 D/PrefCtrlListHelper( 1077): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
-12-25 11:17:32.069 W/PhenotypeConfigurationU( 1055): Update for unknown DeviceConfig package com.google.android.gms.chimera_debug [CONTEXT service_id=204 ]
-12-25 11:17:32.069 W/PhenotypeConfigurationU( 1055): bwix: No package exists for config package: com.google.android.gms.chimera_debug
-12-25 11:17:32.105 W/IndexDataConverter( 6715): Skipping index for null-key item IndexData.Builder {title: Wireless debugging,package: com.android.settings}
-12-25 11:17:33.494 I/AndroidRuntime( 7431): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:33.573 I/AndroidRuntime( 7456): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:33.625 I/AndroidRuntime( 7477): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:33.671 I/AndroidRuntime( 7494): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:33.725 I/AndroidRuntime( 7511): VM exiting with result code 0, cleanup skipped.
-12-25 11:17:38.073 I/GmsDebugLogger( 1311): [46] container:2318189190800
-12-25 11:17:38.222 I/ActivityManager(  485): Killing 6377:de.iswind.app/u0a174 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
-12-25 11:17:38.224 W/ActivityManager(  485): Scheduling restart of crashed service com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService in 1149928ms for start-requested
-12-25 11:17:38.398 I/ActivityManager(  485): Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 6408) has died: fg  BTOP
-12-25 11:17:38.400 I/WindowManager(  485): WIN DEATH: Window{261ab0e u0 de.iswind.app/de.iswind.app.MainActivity}
-12-25 11:17:38.446 W/InputManager-JNI(  485): Input channel object '261ab0e de.iswind.app/de.iswind.app.MainActivity (client)' was disposed without first being removed with the input manager!
-12-25 11:17:38.568 W/ActivityManager(  485): Scheduling restart of crashed service de.iswind.app/org.chromium.content.app.SandboxedProcessService0:0 in 1429583ms for connection
-12-25 11:17:38.574 W/ActivityTaskManager(  485): Force removing ActivityRecord{24f59bc u0 de.iswind.app/.MainActivity} t11}: app died, no saved state
-12-25 11:17:38.887 D/NetworkSecurityConfig( 7677): Using Network Security Config from resource network_security_config debugBuild: false
-12-25 11:17:38.889 D/NetworkSecurityConfig( 7677): Using Network Security Config from resource network_security_config debugBuild: false
-12-25 11:17:39.855 D/NetworkSecurityConfig( 7770): Using Network Security Config from resource network_security_config debugBuild: false
-12-25 11:17:39.855 D/NetworkSecurityConfig( 7770): Using Network Security Config from resource network_security_config debugBuild: false
-12-25 11:17:41.698 D/NetworkSecurityConfig( 2001): Using Network Security Config from resource network_security_config debugBuild: false
-12-25 11:17:41.702 D/NetworkSecurityConfig( 2001): Using Network Security Config from resource network_security_config debugBuild: false
-12-25 11:17:41.713 I/GmsDebugLogger( 7770): [73] 1801
-12-25 11:17:41.724 I/GmsDebugLogger( 7770): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
-12-25 11:17:41.745 I/GmsDebugLogger( 7770): [83] 1 [vision.ocr]
-12-25 11:17:41.889 I/GmsDebugLogger( 7770): [73] 1801
-12-25 11:17:41.902 I/GmsDebugLogger( 7770): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
-12-25 11:17:41.910 I/GmsDebugLogger( 7770): [83] 1 [vision.ocr]
-12-25 11:17:42.273 I/AppsFilter(  485): interaction: PackageSetting{86badd2 de.iswind.app/10174} -> PackageSetting{bead86a com.google.android.googlequicksearchbox/10119} BLOCKED
+12-25 11:21:49.671 I/cr_WebViewApkApp( 3892): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 11:21:50.105 W/ziparchive(  484): Unable to open '/data/app/~~T7emYBSVqNtWCa76_jqMNw==/de.iswind.app-nFzX64IeQcTmTdxuQtGDFA==/base.dm': No such file or directory
+12-25 11:21:50.122 I/ActivityTaskManager(  484): Displayed de.iswind.app/.MainActivity: +2s717ms
+12-25 11:21:50.134 W/InputManager-JNI(  484): Input channel object '5f97d65 Splash Screen de.iswind.app (client)' was disposed without first being removed with the input manager!
+12-25 11:21:50.150 D/CoreBackPreview(  484): Window{5f97d65 u0 Splash Screen de.iswind.app EXITING}: Setting back callback null
+12-25 11:21:50.458 I/GoogleInputMethodService( 1484): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=de.iswind.app fieldId=-1 fieldName=null extras=null}, false)
+12-25 11:21:52.751 I/GmsDebugLogger( 1280): [53] +tflite_dynamite:-1
+12-25 11:21:53.340 I/PeopleInitIntentOp( 1280): Not initializing debuggability [CONTEXT service_id=5 ]
+12-25 11:21:53.379 I/GmsDebugLogger( 1280): [53] +mlkit.barcode.ui:0
+12-25 11:21:53.581 D/StrictMode( 2644): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-25 11:21:53.581 D/StrictMode( 2644): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-25 11:21:53.581 D/StrictMode( 2644): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-25 11:21:53.581 D/StrictMode( 2644): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-25 11:21:53.585 D/StrictMode( 2644): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-25 11:21:53.585 D/StrictMode( 2644): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-25 11:21:53.585 D/StrictMode( 2644): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-25 11:21:53.585 D/StrictMode( 2644): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-25 11:21:53.585 D/StrictMode( 2644): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-25 11:21:53.585 D/StrictMode( 2644): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-25 11:21:53.585 D/StrictMode( 2644): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-25 11:21:53.585 D/StrictMode( 2644): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-25 11:21:53.586 D/StrictMode( 2644): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-25 11:21:53.586 D/StrictMode( 2644): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-25 11:21:53.586 D/StrictMode( 2644): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-25 11:21:53.586 D/StrictMode( 2644): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-25 11:21:53.586 D/StrictMode( 2644): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-25 11:21:53.586 D/StrictMode( 2644): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-25 11:21:53.586 D/StrictMode( 2644): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-25 11:21:53.586 D/StrictMode( 2644): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-25 11:21:53.587 D/StrictMode( 2644): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-25 11:21:53.587 D/StrictMode( 2644): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-25 11:21:53.587 D/StrictMode( 2644): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-25 11:21:53.587 D/StrictMode( 2644): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-25 11:21:53.752 I/cr_CronetUrlRequestContext( 2644): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@1761b45
+12-25 11:21:53.754 W/BugleNetwork( 2644): 	at org.chromium.net.impl.CronetBidirectionalStream.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):3)
+12-25 11:21:53.754 W/BugleNetwork( 2644): 	at org.chromium.net.impl.CronetBidirectionalStream.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):3)
+12-25 11:21:54.289 I/AppsFilter(  484): interaction: PackageSetting{d3238e1 de.iswind.app/10174} -> PackageSetting{a62f8c7 com.google.android.apps.messaging/10112} BLOCKED
+12-25 11:21:54.899 D/NetworkSecurityConfig( 4195): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:21:54.900 D/NetworkSecurityConfig( 4195): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:21:58.285 W/HeterodyneSyncer( 1058): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-25 11:21:58.316 E/bwfc    ( 1058): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-25 11:21:58.317 I/GmsDebugLogger( 1280): [79] SYNC_ERROR, java.util.concurrent.ExecutionException: aard: 29504: Network error
+12-25 11:21:58.326 I/GmsDebugLogger( 1280): [52] 
+12-25 11:21:58.340 W/HeterodyneSyncer( 1058): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-25 11:21:58.346 I/GmsDebugLogger( 1280): [83] 1 []
+12-25 11:21:58.372 E/bwfc    ( 1058): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-25 11:21:58.707 W/HeterodyneSyncer( 1058): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-25 11:21:58.709 E/bwfc    ( 1058): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-25 11:21:58.716 I/GmsDebugLogger( 1280): [79] SYNC_ERROR, java.util.concurrent.ExecutionException: aard: 29504: Network error
+12-25 11:21:58.769 I/GmsDebugLogger( 1280): [52] 
+12-25 11:21:58.798 I/GmsDebugLogger( 1280): [83] 1 [maps_core]
+12-25 11:21:58.986 W/HeterodyneSyncer( 1058): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-25 11:21:58.987 E/bwfc    ( 1058): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-25 11:21:58.994 I/GmsDebugLogger( 1280): [79] SYNC_ERROR, java.util.concurrent.ExecutionException: aard: 29504: Network error
+12-25 11:21:59.030 I/GmsDebugLogger( 1280): [52] 
+12-25 11:21:59.067 I/GmsDebugLogger( 1280): [83] 1 [tflite_dynamite]
+12-25 11:21:59.450 I/ActivityManager(  484): Force stopping de.iswind.app appid=10174 user=0: from pid 4513
+12-25 11:21:59.465 I/ActivityManager(  484): Killing 3841:de.iswind.app/u0a174 (adj 0): stop de.iswind.app due to from pid 4513
+12-25 11:21:59.470 I/ActivityManager(  484): Killing 3892:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i0 (adj 0): isolated not needed
+12-25 11:21:59.475 W/ActivityTaskManager(  484): Force removing ActivityRecord{84604c3 u0 de.iswind.app/.MainActivity} t9 f}}: app died, no saved state
+12-25 11:21:59.580 W/WindowManager(  484): Exception thrown during dispatchAppVisibility Window{4f33390 u0 de.iswind.app/de.iswind.app.MainActivity}
+12-25 11:21:59.609 W/InputManager-JNI(  484): Input channel object '4f33390 de.iswind.app/de.iswind.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 11:21:59.711 D/CarrierSvcBindHelper(  985): onHandleForceStop: [de.iswind.app]
+12-25 11:21:59.832 V/ActivityManager(  484): Got obituary of 3841:de.iswind.app
+12-25 11:21:59.864 W/HeterodyneSyncer( 1058): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-25 11:21:59.868 E/bwfc    ( 1058): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-25 11:21:59.908 I/GmsDebugLogger( 1280): [79] SYNC_ERROR, java.util.concurrent.ExecutionException: aard: 29504: Network error
+12-25 11:21:59.999 I/GmsDebugLogger( 1280): [52] 
+12-25 11:22:00.004 I/GmsDebugLogger( 1280): [83] 1 [mlkit.barcode.ui]
+12-25 11:22:00.322 D/SystemServerTimingAsync(  484): ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService
+12-25 11:22:00.322 V/SystemServerTimingAsync(  484): ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-25 11:22:00.425 W/HeterodyneSyncer( 1058): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-25 11:22:00.435 E/bwfc    ( 1058): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-25 11:22:00.438 I/GmsDebugLogger( 1280): [79] SYNC_ERROR, java.util.concurrent.ExecutionException: aard: 29504: Network error
+12-25 11:22:00.472 I/GmsDebugLogger( 1280): [52] 
+12-25 11:22:00.476 I/GmsDebugLogger( 1280): [83] 1 [tflite_dynamite]
+12-25 11:22:00.949 W/A       ( 1829): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-25 11:22:01.581 I/bt      ( 4549): bt_common::init_flags: Flags loaded: always_send_services_if_gatt_disc_done=trueasynchronously_start_l2cap_coc=truebtaa_hci=truebta_dm_clear_conn_id_on_client_close=truebtm_dm_flush_discovery_queue_on_search_cancel=falseclear_hidd_interrupt_cid_on_disconnect=truedelay_hidh_cleanup_until_hidh_ready_start=truefinite_att_timeout=truegatt_robust_caching_client=truegatt_robust_caching_server=falsegd_core=falsegd_l2cap=falsegd_link_policy=falsegd_rust=falsegd_security=falsehci_adapter=0irk_rotation=falseleaudio_targeted_announcement_reconnection_mode=falselogging_debug_enabled_for_all=falsepass_phy_update_callback=truequeue_l2cap_coc_while_encrypting=truesdp_serialization=truesdp_skip_rnr_if_known=truetrigger_advertising_callbacks_on_first_resume_after_pause=truelogging_debug_explicit_tag_settings={}
+12-25 11:22:01.910 I/ActivityManager(  484): Start proc 4646:de.iswind.app/u0a174 for broadcast {de.iswind.app/de.iswind.app.AlarmEmpfaenger}
+12-25 11:22:01.918 I/de.iswind.app( 4646): Late-enabling -Xcheck:jni
+12-25 11:22:02.014 I/de.iswind.app( 4646): Using CollectorTypeCC GC.
+12-25 11:22:02.014 W/de.iswind.app( 4646): Unexpected CPU variant for x86: x86_64.
+12-25 11:22:02.014 W/de.iswind.app( 4646): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-25 11:22:02.096 W/ziparchive( 4646): Unable to open '/data/app/~~T7emYBSVqNtWCa76_jqMNw==/de.iswind.app-nFzX64IeQcTmTdxuQtGDFA==/base.dm': No such file or directory
+12-25 11:22:02.096 W/ziparchive( 4646): Unable to open '/data/app/~~T7emYBSVqNtWCa76_jqMNw==/de.iswind.app-nFzX64IeQcTmTdxuQtGDFA==/base.dm': No such file or directory
+12-25 11:22:02.099 D/nativeloader( 4646): Configuring classloader-namespace for other apk /data/app/~~T7emYBSVqNtWCa76_jqMNw==/de.iswind.app-nFzX64IeQcTmTdxuQtGDFA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~T7emYBSVqNtWCa76_jqMNw==/de.iswind.app-nFzX64IeQcTmTdxuQtGDFA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.iswind.app
+12-25 11:22:02.105 V/GraphicsEnvironment( 4646): ANGLE Developer option for 'de.iswind.app' set to: 'default'
+12-25 11:22:02.105 V/GraphicsEnvironment( 4646): ANGLE GameManagerService for de.iswind.app: false
+12-25 11:22:02.188 D/AdapterProperties( 4549): BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 16 mNumOfOffloadedScanFilterSupported = 16 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 262 mTotNumOfTrackableAdv = 16 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0 mIsLePeriodicAdvertisingSyncTransferSenderSupported = true mIsLeConnectedIsochronousStreamCentralSupported = false mIsLeIsochronousBroadcasterSupported = true mIsLePeriodicAdvertisingSyncTransferRecipientSupported = true
+12-25 11:22:04.496 I/AppsFilter(  484): interaction: PackageSetting{7bef662 de.iswind.app/10174} -> PackageSetting{d2cf3f3 com.google.android.googlequicksearchbox/10120} BLOCKED
+12-25 11:22:04.496 I/AppsFilter(  484): interaction: PackageSetting{7bef662 de.iswind.app/10174} -> PackageSetting{f6a18b0 com.android.camera2/10141} BLOCKED
+12-25 11:22:04.496 I/AppsFilter(  484): interaction: PackageSetting{7bef662 de.iswind.app/10174} -> PackageSetting{bd25329 com.google.android.apps.docs/10125} BLOCKED
+12-25 11:22:04.496 I/AppsFilter(  484): interaction: PackageSetting{7bef662 de.iswind.app/10174} -> PackageSetting{1c63afe com.google.android.apps.maps/10143} BLOCKED
+12-25 11:22:04.496 I/AppsFilter(  484): interaction: PackageSetting{7bef662 de.iswind.app/10174} -> PackageSetting{f44aa28 com.google.android.calendar/10123} BLOCKED
+12-25 11:22:04.496 I/AppsFilter(  484): interaction: PackageSetting{7bef662 de.iswind.app/10174} -> PackageSetting{89a16ae com.google.android.settings.intelligence/10107} BLOCKED
+12-25 11:22:04.502 I/AppsFilter(  484): interaction: PackageSetting{7bef662 de.iswind.app/10174} -> PackageSetting{518dc4f com.android.remoteprovisioner/10150} BLOCKED
+12-25 11:22:04.800 I/iew:webview_apk( 4889): Using CollectorTypeCC GC.
+12-25 11:22:04.800 W/iew:webview_apk( 4889): Unexpected CPU variant for x86: x86_64.
+12-25 11:22:04.800 W/iew:webview_apk( 4889): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-25 11:22:04.829 I/ActivityManager(  484): Start proc 4889:com.google.android.webview:webview_apk/u0a124 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-25 11:22:04.875 W/iew:webview_apk( 4889): Entry not found
+12-25 11:22:04.878 D/nativeloader( 4889): Configuring classloader-namespace for other apk /data/app/~~SrBINwhrSCbsiaVdl03K4A==/com.google.android.trichromelibrary_541412337-N7z2gWzimpYpILOTCykdJQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/lib/x86_64:/data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~SrBINwhrSCbsiaVdl03K4A==/com.google.android.trichromelibrary_541412337-N7z2gWzimpYpILOTCykdJQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-25 11:22:04.892 D/nativeloader( 4889): Configuring classloader-namespace for other apk /data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/lib/x86_64:/data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~SrBINwhrSCbsiaVdl03K4A==/com.google.android.trichromelibrary_541412337-N7z2gWzimpYpILOTCykdJQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-25 11:22:04.922 V/GraphicsEnvironment( 4889): ANGLE Developer option for 'com.google.android.webview' set to: 'default'
+12-25 11:22:04.922 V/GraphicsEnvironment( 4889): ANGLE GameManagerService for com.google.android.webview: false
+12-25 11:22:04.936 I/cr_WebViewApkApp( 4889): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_apk
+12-25 11:22:05.161 W/cr_AWNetworkFetcherTask( 4889): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-25 11:22:05.318 W/cr_AWNetworkFetcherTask( 4889): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-25 11:22:05.347 W/cr_AWNetworkFetcherTask( 4889): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-25 11:22:05.347 W/cr_AWNetworkFetcherTask( 4889): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-25 11:22:05.507 D/SystemServerTimingAsync(  484): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService
+12-25 11:22:05.507 V/SystemServerTimingAsync(  484): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-25 11:22:05.512 W/LastMileLogger(  484): Failed to open free_buffer pseudo-file: /sys/kernel/debug/tracing/instances/wifi/free_buffer: open failed: ENOENT (No such file or directory)
+12-25 11:22:06.498 W/LastMileLogger(  484): Failed to stop event tracing: /sys/kernel/debug/tracing/instances/wifi/tracing_on: open failed: ENOENT (No such file or directory)
+12-25 11:22:06.901 I/AppsFilter(  484): interaction: PackageSetting{7bef662 de.iswind.app/10174} -> PackageSetting{ea076d4 com.google.android.apps.maps/10143} BLOCKED
+12-25 11:22:08.141 I/AppsFilter(  484): interaction: PackageSetting{7bef662 de.iswind.app/10174} -> PackageSetting{7ab3d67 com.google.android.apps.photos/10137} BLOCKED
+12-25 11:22:08.530 I/AppsFilter(  484): interaction: PackageSetting{7bef662 de.iswind.app/10174} -> PackageSetting{40e8aa3 com.google.android.gm/10145} BLOCKED
+12-25 11:22:08.674 D/NetworkSecurityConfig( 5144): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:22:08.679 D/NetworkSecurityConfig( 5144): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:22:09.521 I/AppsFilter(  484): interaction: PackageSetting{7bef662 de.iswind.app/10174} -> PackageSetting{8b963b4 com.google.android.googlequicksearchbox/10120} BLOCKED
+12-25 11:22:09.521 I/AppsFilter(  484): interaction: PackageSetting{7bef662 de.iswind.app/10174} -> PackageSetting{4887bdd com.google.android.gm/10145} BLOCKED
+12-25 11:22:10.535 I/AppsFilter(  484): interaction: PackageSetting{7bef662 de.iswind.app/10174} -> PackageSetting{245850b com.google.android.settings.intelligence/10107} BLOCKED
+12-25 11:22:10.541 I/AppsFilter(  484): interaction: PackageSetting{7bef662 de.iswind.app/10174} -> PackageSetting{7a52fe8 com.google.android.settings.intelligence/10107} BLOCKED
+12-25 11:22:10.779 I/AppsFilter(  484): interaction: PackageSetting{7bef662 de.iswind.app/10174} -> PackageSetting{a312fee com.google.android.gm/10145} BLOCKED
+12-25 11:22:10.779 I/AppsFilter(  484): interaction: PackageSetting{7bef662 de.iswind.app/10174} -> PackageSetting{3a01c8f com.google.android.settings.intelligence/10107} BLOCKED
+12-25 11:22:10.779 I/AppsFilter(  484): interaction: PackageSetting{7bef662 de.iswind.app/10174} -> PackageSetting{31d2740 com.google.android.projection.gearhead/10108} BLOCKED
+12-25 11:22:11.946 I/AppsFilter(  484): interaction: PackageSetting{b950e74 de.iswind.app/10174} -> PackageSetting{a96af9d com.google.android.setupwizard/10116} BLOCKED
+12-25 11:22:11.979 I/ActivityTaskManager(  484): START u0 {flg=0x10000000 cmp=de.iswind.app/.MainActivity} from uid 0
+12-25 11:22:12.014 V/SettingsSearchProvider( 1088): com.android.settings.development.WirelessDebuggingFragment$2@bddb403 tried to add an empty non-indexable key
+12-25 11:22:12.071 D/PrefCtrlListHelper( 1088): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
+12-25 11:22:12.321 D/CoreBackPreview(  484): Window{1c67f8e u0 Splash Screen de.iswind.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f2f069a, mPriority=0}
+12-25 11:22:13.472 D/AugmentedAutofillService( 1690): handleOnConnected(): debug=true, verbose=false
+12-25 11:22:13.502 I/WebViewFactory( 4646): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+12-25 11:22:13.546 W/de.iswind.app( 4646): Entry not found
+12-25 11:22:13.557 D/nativeloader( 4646): Configuring classloader-namespace for other apk /data/app/~~SrBINwhrSCbsiaVdl03K4A==/com.google.android.trichromelibrary_541412337-N7z2gWzimpYpILOTCykdJQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/lib/x86_64:/data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~SrBINwhrSCbsiaVdl03K4A==/com.google.android.trichromelibrary_541412337-N7z2gWzimpYpILOTCykdJQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-25 11:22:13.567 D/nativeloader( 4646): Configuring classloader-namespace for other apk /data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/lib/x86_64:/data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~SrBINwhrSCbsiaVdl03K4A==/com.google.android.trichromelibrary_541412337-N7z2gWzimpYpILOTCykdJQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-25 11:22:13.632 W/de.iswind.app( 4646): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-25 11:22:13.634 W/de.iswind.app( 4646): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-25 11:22:13.634 W/de.iswind.app( 4646): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-25 11:22:13.634 W/de.iswind.app( 4646): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-25 11:22:13.634 W/de.iswind.app( 4646): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-25 11:22:13.764 I/ActivityManager(  484): Start proc 5532:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {de.iswind.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 11:22:13.890 W/chromium( 4646): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 11:22:14.008 I/cr_WebViewApkApp( 5532): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 11:22:14.154 W/de.iswind.app( 4646): Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
+12-25 11:22:14.372 D/CoreBackPreview(  484): Window{2d879dd u0 de.iswind.app/de.iswind.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5993c13, mPriority=0}
+12-25 11:22:14.540 D/NetworkSecurityConfig( 5594): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:22:14.559 D/NetworkSecurityConfig( 5594): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:22:15.007 W/ziparchive(  484): Unable to open '/data/app/~~T7emYBSVqNtWCa76_jqMNw==/de.iswind.app-nFzX64IeQcTmTdxuQtGDFA==/base.dm': No such file or directory
+12-25 11:22:15.048 I/ActivityTaskManager(  484): Displayed de.iswind.app/.MainActivity: +2s980ms
+12-25 11:22:15.123 W/InputManager-JNI(  484): Input channel object '1c67f8e Splash Screen de.iswind.app (client)' was disposed without first being removed with the input manager!
+12-25 11:22:15.133 D/CoreBackPreview(  484): Window{1c67f8e u0 Splash Screen de.iswind.app EXITING}: Setting back callback null
+12-25 11:22:15.305 I/GoogleInputMethodService( 1484): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=de.iswind.app fieldId=-1 fieldName=null extras=null}, false)
+12-25 11:22:15.569 W/de.iswind.app( 4646): Long monitor contention with owner Thread-4 (5615) at java.io.File de.iswind.app.Seitenlager.ordner(android.content.Context)(Seitenlager.java:59) waiters=0 in java.io.File de.iswind.app.Seitenlager.ordner(android.content.Context) for 1.202s
+12-25 11:22:16.439 W/IndexDataConverter( 5380): Skipping index for null-key item IndexData.Builder {title: Wireless debugging,package: com.android.settings}
+12-25 11:22:18.690 I/HeterodyneSyncScheduler( 1058): Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-25 11:22:20.751 I/PeopleInitIntentOp( 1280): Not initializing debuggability [CONTEXT service_id=5 ]
+12-25 11:22:26.815 I/ModuleSetMgr( 1280): Download of container feature multipackage_debug is disabled.
+12-25 11:22:26.817 I/ModuleSetMgr( 1280): Download of container feature permissions_debug is disabled.
+12-25 11:22:26.818 I/ModuleSetMgr( 1280): Download of container feature semanticlocation_debug is disabled.
+12-25 11:22:27.943 I/GmsDebugLogger( 1280): [53] +vision.ocr:-1
+12-25 11:22:27.952 I/AppsFilter(  484): interaction: PackageSetting{b950e74 de.iswind.app/10174} -> PackageSetting{66576ba com.google.android.youtube/10140} BLOCKED
+12-25 11:22:27.953 I/AppsFilter(  484): interaction: PackageSetting{b950e74 de.iswind.app/10174} -> PackageSetting{d137490 com.google.android.apps.maps/10143} BLOCKED
+12-25 11:22:28.330 I/ModuleSetMgr( 1280): Download of container feature multipackage_debug is disabled.
+12-25 11:22:28.330 I/ModuleSetMgr( 1280): Download of container feature permissions_debug is disabled.
+12-25 11:22:28.330 I/ModuleSetMgr( 1280): Download of container feature semanticlocation_debug is disabled.
+12-25 11:22:28.525 I/de.iswind.app( 4646): Compiler allocated 4355KB to compile void android.view.ViewRootImpl.performTraversals()
+12-25 11:22:28.799 I/GmsDebugLogger( 1280): [101] +mlkit.ocr.common:1
+12-25 11:22:31.148 I/AndroidRuntime( 4960): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:31.625 I/ActivityManager(  484): Force stopping de.iswind.app appid=10174 user=0: from pid 6049
+12-25 11:22:31.627 I/ActivityManager(  484): Killing 4646:de.iswind.app/u0a174 (adj 0): stop de.iswind.app due to from pid 6049
+12-25 11:22:31.628 I/ActivityManager(  484): Killing 5532:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i1 (adj 0): isolated not needed
+12-25 11:22:31.629 W/ActivityTaskManager(  484): Force removing ActivityRecord{95956d5 u0 de.iswind.app/.MainActivity} t10 f}}: app died, no saved state
+12-25 11:22:31.657 W/InputManager-JNI(  484): Input channel object '2d879dd de.iswind.app/de.iswind.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 11:22:31.792 D/CarrierSvcBindHelper(  985): onHandleForceStop: [de.iswind.app]
+12-25 11:22:31.822 V/ActivityManager(  484): Got obituary of 4646:de.iswind.app
+12-25 11:22:31.857 I/ActivityTaskManager(  484): START u0 {flg=0x10000000 cmp=de.iswind.app/.MainActivity} from uid 0
+12-25 11:22:31.963 D/CoreBackPreview(  484): Window{accac1d u0 Splash Screen de.iswind.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5b22063, mPriority=0}
+12-25 11:22:32.067 I/de.iswind.app( 6068): Late-enabling -Xcheck:jni
+12-25 11:22:32.139 I/ActivityManager(  484): Start proc 6068:de.iswind.app/u0a174 for next-top-activity {de.iswind.app/de.iswind.app.MainActivity}
+12-25 11:22:32.286 I/AndroidRuntime( 6033): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:32.622 I/de.iswind.app( 6068): Using CollectorTypeCC GC.
+12-25 11:22:32.625 W/de.iswind.app( 6068): Unexpected CPU variant for x86: x86_64.
+12-25 11:22:32.625 W/de.iswind.app( 6068): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-25 11:22:32.691 W/ziparchive( 6068): Unable to open '/data/app/~~T7emYBSVqNtWCa76_jqMNw==/de.iswind.app-nFzX64IeQcTmTdxuQtGDFA==/base.dm': No such file or directory
+12-25 11:22:32.691 W/ziparchive( 6068): Unable to open '/data/app/~~T7emYBSVqNtWCa76_jqMNw==/de.iswind.app-nFzX64IeQcTmTdxuQtGDFA==/base.dm': No such file or directory
+12-25 11:22:32.692 D/nativeloader( 6068): Configuring classloader-namespace for other apk /data/app/~~T7emYBSVqNtWCa76_jqMNw==/de.iswind.app-nFzX64IeQcTmTdxuQtGDFA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~T7emYBSVqNtWCa76_jqMNw==/de.iswind.app-nFzX64IeQcTmTdxuQtGDFA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.iswind.app
+12-25 11:22:32.703 V/GraphicsEnvironment( 6068): ANGLE Developer option for 'de.iswind.app' set to: 'default'
+12-25 11:22:32.704 V/GraphicsEnvironment( 6068): ANGLE GameManagerService for de.iswind.app: false
+12-25 11:22:32.752 I/WebViewFactory( 6068): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+12-25 11:22:32.758 W/de.iswind.app( 6068): Entry not found
+12-25 11:22:32.759 D/nativeloader( 6068): Configuring classloader-namespace for other apk /data/app/~~SrBINwhrSCbsiaVdl03K4A==/com.google.android.trichromelibrary_541412337-N7z2gWzimpYpILOTCykdJQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/lib/x86_64:/data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~SrBINwhrSCbsiaVdl03K4A==/com.google.android.trichromelibrary_541412337-N7z2gWzimpYpILOTCykdJQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-25 11:22:32.761 D/nativeloader( 6068): Configuring classloader-namespace for other apk /data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/lib/x86_64:/data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~SrBINwhrSCbsiaVdl03K4A==/com.google.android.trichromelibrary_541412337-N7z2gWzimpYpILOTCykdJQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-25 11:22:32.811 W/de.iswind.app( 6068): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-25 11:22:32.811 W/de.iswind.app( 6068): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-25 11:22:32.811 W/de.iswind.app( 6068): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-25 11:22:32.811 W/de.iswind.app( 6068): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-25 11:22:32.811 W/de.iswind.app( 6068): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-25 11:22:32.840 I/AndroidRuntime( 6073): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:32.882 I/cr_VariationsUtils( 6068): Failed reading seed file "/data/user/0/de.iswind.app/app_webview/variations_seed_new"
+12-25 11:22:32.924 I/ActivityManager(  484): Start proc 6120:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {de.iswind.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 11:22:32.985 I/cr_WebViewApkApp( 6120): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 11:22:33.050 I/AndroidRuntime( 6119): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:33.067 W/chromium( 6068): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 11:22:33.255 W/de.iswind.app( 6068): Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
+12-25 11:22:33.353 D/CoreBackPreview(  484): Window{f3773cf u0 de.iswind.app/de.iswind.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4431c65, mPriority=0}
+12-25 11:22:33.958 I/AndroidRuntime( 6199): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:34.061 W/ziparchive(  484): Unable to open '/data/app/~~T7emYBSVqNtWCa76_jqMNw==/de.iswind.app-nFzX64IeQcTmTdxuQtGDFA==/base.dm': No such file or directory
+12-25 11:22:34.079 I/ActivityTaskManager(  484): Displayed de.iswind.app/.MainActivity: +2s170ms
+12-25 11:22:34.174 W/InputManager-JNI(  484): Input channel object 'accac1d Splash Screen de.iswind.app (client)' was disposed without first being removed with the input manager!
+12-25 11:22:34.239 I/GoogleInputMethodService( 1484): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=de.iswind.app fieldId=-1 fieldName=null extras=null}, false)
+12-25 11:22:34.666 I/AndroidRuntime( 6234): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:34.857 I/AndroidRuntime( 6276): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:34.982 I/AndroidRuntime( 6301): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:35.249 I/AndroidRuntime( 6318): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:35.554 I/AndroidRuntime( 6338): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:35.656 I/AndroidRuntime( 6358): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:35.859 I/AndroidRuntime( 6375): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:36.000 I/AndroidRuntime( 6397): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:36.096 I/AndroidRuntime( 6418): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:36.308 I/AndroidRuntime( 6436): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:36.570 I/AndroidRuntime( 6461): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:37.132 I/AndroidRuntime( 6484): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:37.426 I/AndroidRuntime( 6505): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:37.734 I/AndroidRuntime( 6523): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:39.722 I/AppsFilter(  484): interaction: PackageSetting{336735b de.iswind.app/10174} -> PackageSetting{8b707f8 com.google.android.gm/10145} BLOCKED
+12-25 11:22:46.777 I/AppsFilter(  484): interaction: PackageSetting{336735b de.iswind.app/10174} -> PackageSetting{761663d com.google.android.apps.messaging/10112} BLOCKED
+12-25 11:22:46.777 I/AppsFilter(  484): interaction: PackageSetting{336735b de.iswind.app/10174} -> PackageSetting{1cd4e32 com.google.android.as/10118} BLOCKED
+12-25 11:22:48.035 I/ActivityManager(  484): Start proc 6749:com.google.android.webview/u0a124 for broadcast {com.google.android.webview/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver}
+12-25 11:22:48.045 I/android.webview( 6749): Using CollectorTypeCC GC.
+12-25 11:22:48.046 W/android.webview( 6749): Unexpected CPU variant for x86: x86_64.
+12-25 11:22:48.046 W/android.webview( 6749): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-25 11:22:48.075 W/android.webview( 6749): Entry not found
+12-25 11:22:48.076 D/nativeloader( 6749): Configuring classloader-namespace for other apk /data/app/~~SrBINwhrSCbsiaVdl03K4A==/com.google.android.trichromelibrary_541412337-N7z2gWzimpYpILOTCykdJQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/lib/x86_64:/data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~SrBINwhrSCbsiaVdl03K4A==/com.google.android.trichromelibrary_541412337-N7z2gWzimpYpILOTCykdJQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-25 11:22:48.086 D/nativeloader( 6749): Configuring classloader-namespace for other apk /data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/lib/x86_64:/data/app/~~K42iwJ3yzbE2vek81c8_jg==/com.google.android.webview-QmSZZ75oJx3B4fyP1Y-kww==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~SrBINwhrSCbsiaVdl03K4A==/com.google.android.trichromelibrary_541412337-N7z2gWzimpYpILOTCykdJQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-25 11:22:48.100 V/GraphicsEnvironment( 6749): ANGLE Developer option for 'com.google.android.webview' set to: 'default'
+12-25 11:22:48.100 V/GraphicsEnvironment( 6749): ANGLE GameManagerService for com.google.android.webview: false
+12-25 11:22:48.105 I/cr_WebViewApkApp( 6749): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview
+12-25 11:22:48.451 I/AndroidRuntime( 6779): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:48.464 I/AppsFilter(  484): interaction: PackageSetting{336735b de.iswind.app/10174} -> PackageSetting{ef2eba7 com.google.android.settings.intelligence/10107} BLOCKED
+12-25 11:22:48.640 D/PrefCtrlListHelper( 1088): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
+12-25 11:22:48.936 D/PrefCtrlListHelper( 1088): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
+12-25 11:22:48.975 I/ContentCaptureHelper( 1025): Setting logging level to DEBUG
+12-25 11:22:49.056 D/NetworkSecurityConfig( 6813): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:22:49.064 D/NetworkSecurityConfig( 6813): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:22:49.683 I/AndroidRuntime( 6851): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:49.971 I/init    (    0): processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
+12-25 11:22:49.980 I/init    (    0): processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-25 11:22:49.983 I/init    (    0): starting service 'exec 23 (/system/bin/lmkd --reinit)'...
+12-25 11:22:49.787 I/lowmemorykiller(  125): lmkd data connection established
+12-25 11:22:49.808 I/lowmemorykiller(  125): Using psi monitors for memory pressure detection
+12-25 11:22:49.808 I/lowmemorykiller(  125): Properties reinitilized
+12-25 11:22:49.808 I/lowmemorykiller( 6914): lmkd updated properties successfully
+12-25 11:22:49.808 I/lowmemorykiller(  125): lmkd data connection dropped
+12-25 11:22:49.808 I/lowmemorykiller(  125): closing lmkd data connection
+12-25 11:22:50.021 I/init    (    0): Service 'exec 23 (/system/bin/lmkd --reinit)' (pid 6914) exited with status 0 oneshot service took 0.034000 seconds in background
+12-25 11:22:50.026 I/init    (    0): Sending signal 9 to service 'exec 23 (/system/bin/lmkd --reinit)' (pid 6914) process group...
+12-25 11:22:49.849 I/AndroidRuntime( 6915): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:49.853 I/lowmemorykiller(  125): Kill 'com.android.bluetooth' (1087), uid 1002, oom_score_adj 999 to free 36576kB rss, 28464kB swap; reason: device is not responding
+12-25 11:22:49.909 I/AndroidRuntime( 6939): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:50.064 D/AugmentedAutofillService( 1690): handleOnConnected(): debug=true, verbose=false
+12-25 11:22:50.174 V/SettingsSearchProvider( 1088): com.android.settings.development.WirelessDebuggingFragment$2@bddb403 tried to add an empty non-indexable key
+12-25 11:22:50.590 I/AndroidRuntime( 6960): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:51.777 I/AndroidRuntime( 7000): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:51.951 I/AndroidRuntime( 7017): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:52.157 W/PhenotypeConfigurationU( 1058): Update for unknown DeviceConfig package com.google.android.gms.chimera_debug [CONTEXT service_id=204 ]
+12-25 11:22:52.157 W/PhenotypeConfigurationU( 1058): bwix: No package exists for config package: com.google.android.gms.chimera_debug
+12-25 11:22:52.242 I/AndroidRuntime( 7039): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:52.343 I/AndroidRuntime( 7057): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:52.454 I/AndroidRuntime( 7074): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:52.551 I/AndroidRuntime( 7096): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:52.664 I/AndroidRuntime( 7114): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:52.734 I/AndroidRuntime( 7134): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:52.774 I/AndroidRuntime( 7152): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:52.833 I/AndroidRuntime( 7169): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:52.882 I/AndroidRuntime( 7186): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:52.933 I/AndroidRuntime( 7203): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:52.995 I/AndroidRuntime( 7224): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:53.047 I/AndroidRuntime( 7241): VM exiting with result code 0, cleanup skipped.
+12-25 11:22:54.634 I/GmsDebugLogger( 1280): [78] 
+12-25 11:22:55.000 I/GmsDebugLogger( 1280): [73] 1801
+12-25 11:22:55.001 I/GmsDebugLogger( 1280): [30] [MapsCoreDynamite.integ:231112103100800]
+12-25 11:22:55.622 I/GmsDebugLogger( 1280): [46] container:2318189190800
+12-25 11:22:55.664 I/GmsDebugLogger( 1280): [83] 1 [maps_core]
+12-25 11:22:55.694 I/GmsDebugLogger( 1280): [73] 1801
+12-25 11:22:55.696 I/GmsDebugLogger( 1280): [30] [VisionBarcode.optional:231818100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitBarcodeUi.optional:231818100000]
+12-25 11:22:55.702 I/GmsDebugLogger( 1280): [83] 1 [mlkit.barcode.ui]
+12-25 11:22:55.725 I/GmsDebugLogger( 1280): [73] 1801
+12-25 11:22:55.727 I/GmsDebugLogger( 1280): [30] [TfliteDynamiteDynamite.integ:264010405100800]
+12-25 11:22:55.728 I/GmsDebugLogger( 1280): [83] 1 [tflite_dynamite]
+12-25 11:22:55.761 I/GmsDebugLogger( 1280): [73] 1801
+12-25 11:22:55.762 I/GmsDebugLogger( 1280): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-25 11:22:55.768 I/GmsDebugLogger( 1280): [83] 1 [vision.ocr]
+12-25 11:22:56.011 I/ContentCaptureHelper( 1025): Setting logging level to DEBUG
+12-25 11:22:56.381 I/RescueParty(  484): Starting to observe: [android], updated namespace: lmkd_native
+12-25 11:22:56.596 I/init    (    0): processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
+12-25 11:22:56.600 I/init    (    0): processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-25 11:22:56.605 I/init    (    0): starting service 'exec 24 (/system/bin/lmkd --reinit)'...
+12-25 11:22:56.402 I/lowmemorykiller(  125): lmkd data connection established
+12-25 11:22:56.432 I/lowmemorykiller(  125): Using psi monitors for memory pressure detection
+12-25 11:22:56.432 I/lowmemorykiller(  125): Properties reinitilized
+12-25 11:22:56.432 I/lowmemorykiller( 7340): lmkd updated properties successfully
+12-25 11:22:56.432 I/lowmemorykiller(  125): lmkd data connection dropped
+12-25 11:22:56.432 I/lowmemorykiller(  125): closing lmkd data connection
+12-25 11:22:56.644 I/init    (    0): Service 'exec 24 (/system/bin/lmkd --reinit)' (pid 7340) exited with status 0 oneshot service took 0.036000 seconds in background
+12-25 11:22:56.649 I/init    (    0): Sending signal 9 to service 'exec 24 (/system/bin/lmkd --reinit)' (pid 7340) process group...
+12-25 11:22:56.520 I/lowmemorykiller(  125): Kill 'com.google.android.sdksetup' (2098), uid 10147, oom_score_adj 999 to free 34216kB rss, 29304kB swap; reason: device is not responding
+12-25 11:22:56.924 D/PrefCtrlListHelper( 1088): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
+12-25 11:22:56.967 D/PrefCtrlListHelper( 1088): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
+12-25 11:22:57.395 D/NetworkSecurityConfig( 2122): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:22:57.415 D/NetworkSecurityConfig( 2122): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:22:57.421 D/NetworkSecurityConfig( 2122): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:22:57.421 D/NetworkSecurityConfig( 2122): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:22:57.556 D/AugmentedAutofillService( 1690): handleOnConnected(): debug=true, verbose=false
+12-25 11:22:57.870 I/AppsFilter(  484): interaction: PackageSetting{336735b de.iswind.app/10174} -> PackageSetting{9f13aec com.google.android.googlequicksearchbox/10120} BLOCKED
+12-25 11:22:57.928 V/SettingsSearchProvider( 1088): com.android.settings.development.WirelessDebuggingFragment$2@bddb403 tried to add an empty non-indexable key
+12-25 11:23:00.368 W/IndexDataConverter( 7320): Skipping index for null-key item IndexData.Builder {title: Wireless debugging,package: com.android.settings}
+12-25 11:23:02.664 W/PhenotypeConfigurationU( 1058): Update for unknown DeviceConfig package com.google.android.gms.chimera_debug [CONTEXT service_id=204 ]
+12-25 11:23:02.664 W/PhenotypeConfigurationU( 1058): bwix: No package exists for config package: com.google.android.gms.chimera_debug
+12-25 11:23:03.535 I/AndroidRuntime( 7544): VM exiting with result code 0, cleanup skipped.
+12-25 11:23:03.678 I/AndroidRuntime( 7564): VM exiting with result code 0, cleanup skipped.
+12-25 11:23:03.753 I/GmsDebugLogger( 1280): [73] 1801
+12-25 11:23:03.754 I/GmsDebugLogger( 1280): [30] [VisionOcrDynamite.integ:231602402100000],[VisionBarcode.optional:231818100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800],[MapsCoreDynamite.integ:231112103100800],[MlkitBarcodeUi.optional:231818100000]
+12-25 11:23:03.770 I/AndroidRuntime( 7589): VM exiting with result code 0, cleanup skipped.
+12-25 11:23:03.830 I/AndroidRuntime( 7611): VM exiting with result code 0, cleanup skipped.
+12-25 11:23:06.736 I/GmsDebugLogger( 1280): [46] container:2318189190800
+12-25 11:23:06.917 W/ActivityManager(  484): Scheduling restart of crashed service com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService in 889916ms for start-requested
+12-25 11:23:06.933 W/ActivityManager(  484): Rescheduling restart of crashed service com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService in 909903ms for mem-pressure-event
+12-25 11:23:07.126 D/NetworkSecurityConfig( 7728): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:23:07.127 D/NetworkSecurityConfig( 7728): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:23:07.129 D/NetworkSecurityConfig( 7743): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:23:07.129 D/NetworkSecurityConfig( 7743): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:23:09.952 I/GmsDebugLogger( 7743): [73] 1801
+12-25 11:23:09.957 I/GmsDebugLogger( 7743): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-25 11:23:09.967 I/GmsDebugLogger( 7743): [83] 1 [vision.ocr]
+12-25 11:23:10.208 I/GmsDebugLogger( 7743): [73] 1801
+12-25 11:23:10.213 I/GmsDebugLogger( 7743): [30] [TfliteDynamiteDynamite.integ:264010405100800]
+12-25 11:23:10.221 I/GmsDebugLogger( 7743): [83] 1 [tflite_dynamite]
+12-25 11:23:10.603 I/AppsFilter(  484): interaction: PackageSetting{336735b de.iswind.app/10174} -> PackageSetting{61876d0 com.google.android.googlequicksearchbox/10120} BLOCKED
+12-25 11:23:14.026 D/NetworkSecurityConfig( 8118): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:23:14.026 D/NetworkSecurityConfig( 8118): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:23:16.418 D/NetworkSecurityConfig( 2122): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:23:16.419 D/NetworkSecurityConfig( 2122): Using Network Security Config from resource network_security_config debugBuild: false
+12-25 11:23:18.148 I/GmsDebugLogger( 7743): [73] 1801
+12-25 11:23:18.149 I/GmsDebugLogger( 7743): [30] [MapsCoreDynamite.integ:231112103100800]
+12-25 11:23:18.150 I/GmsDebugLogger( 7743): [83] 1 [maps_core]
+12-25 11:23:18.595 I/PeopleInitIntentOp( 7743): Not initializing debuggability [CONTEXT service_id=5 ]
+12-25 11:23:18.817 I/GmsDebugLogger( 7743): [73] 1801
+12-25 11:23:18.821 I/GmsDebugLogger( 7743): [30] [VisionBarcode.optional:231818100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitBarcodeUi.optional:231818100000]
+12-25 11:23:18.831 I/GmsDebugLogger( 7743): [83] 1 [mlkit.barcode.ui]
+12-25 11:23:19.171 I/GmsDebugLogger( 7743): [73] 1801
+12-25 11:23:19.173 I/GmsDebugLogger( 7743): [30] [TfliteDynamiteDynamite.integ:264010405100800]
+12-25 11:23:19.175 I/GmsDebugLogger( 7743): [83] 1 [tflite_dynamite]
+12-25 11:23:19.327 I/GmsDebugLogger( 7743): [73] 1801
+12-25 11:23:19.341 I/GmsDebugLogger( 7743): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-25 11:23:19.397 I/GmsDebugLogger( 7743): [83] 1 [vision.ocr]
+12-25 11:23:20.171 I/GmsDebugLogger( 7743): [73] 1801
+12-25 11:23:20.178 I/GmsDebugLogger( 7743): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-25 11:23:20.186 I/GmsDebugLogger( 7743): [83] 1 [vision.ocr]
+12-25 11:23:30.228 I/GmsDebugLogger( 7743): [73] 1801
+12-25 11:23:30.229 I/GmsDebugLogger( 7743): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-25 11:23:30.231 I/GmsDebugLogger( 7743): [83] 1 [vision.ocr]
+12-25 11:23:31.883 I/AndroidRuntime( 8509): VM exiting with result code 0, cleanup skipped.
+12-25 11:23:32.100 I/AndroidRuntime( 8532): VM exiting with result code 0, cleanup skipped.
+12-25 11:23:32.195 I/AndroidRuntime( 8550): VM exiting with result code 0, cleanup skipped.
+12-25 11:23:34.911 I/AndroidRuntime( 8601): VM exiting with result code 0, cleanup skipped.
+12-25 11:23:35.034 I/AndroidRuntime( 8642): VM exiting with result code 0, cleanup skipped.
+12-25 11:23:35.905 I/GmsDebugLogger( 7743): [73] 1801
+12-25 11:23:35.907 I/GmsDebugLogger( 7743): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-25 11:23:35.914 I/GmsDebugLogger( 7743): [83] 1 [vision.ocr]
+12-25 11:23:45.945 I/GmsDebugLogger( 7743): [73] 1801
+12-25 11:23:45.946 I/GmsDebugLogger( 7743): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-25 11:23:45.985 I/GmsDebugLogger( 7743): [83] 1 [vision.ocr]
+12-25 11:24:21.007 I/GmsDebugLogger( 7743): [73] 1801
+12-25 11:24:21.008 I/GmsDebugLogger( 7743): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-25 11:24:21.012 I/GmsDebugLogger( 7743): [83] 1 [vision.ocr]
+12-25 11:24:38.962 I/ActivityTaskManager(  484): START u0 {flg=0x10000000 cmp=de.iswind.app/.MainActivity} from uid 0
+12-25 11:24:44.669 I/GoogleInputMethodService( 1484): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=de.iswind.app fieldId=-1 fieldName=null extras=null}, false)
+12-25 11:24:48.942 I/ActivityManager(  484): Killing 6068:de.iswind.app/u0a174 (adj 700): kill background
+12-25 11:24:48.955 I/ActivityManager(  484): Killing 6120:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i2 (adj 0): isolated not needed
+12-25 11:24:49.066 I/WindowManager(  484): WIN DEATH: Window{f3773cf u0 de.iswind.app/de.iswind.app.MainActivity}
+12-25 11:24:49.078 W/InputManager-JNI(  484): Input channel object 'f3773cf de.iswind.app/de.iswind.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 11:24:49.142 V/ActivityManager(  484): Got obituary of 6068:de.iswind.app
+12-25 11:24:49.240 W/UsageStatsService(  484): Unexpected activity event reported! (de.iswind.app/de.iswind.app.MainActivity event : 23 instanceId : 14989318)
+12-25 11:24:50.356 W/NotificationService(  484): Toast already killed. pkg=de.iswind.app token=android.os.BinderProxy@3a5e7cd
+12-25 11:24:50.367 W/ToastPresenter(  757): Error calling back de.iswind.app to notify onToastHide()
+12-25 11:25:46.381 I/ActivityManager(  484): Start proc 9510:de.iswind.app/u0a174 for broadcast {de.iswind.app/de.iswind.app.AlarmEmpfaenger}
+12-25 11:25:46.388 I/de.iswind.app( 9510): Late-enabling -Xcheck:jni
+12-25 11:25:46.439 I/de.iswind.app( 9510): Using CollectorTypeCC GC.
+12-25 11:25:46.440 W/de.iswind.app( 9510): Unexpected CPU variant for x86: x86_64.
+12-25 11:25:46.440 W/de.iswind.app( 9510): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-25 11:25:46.480 W/ziparchive( 9510): Unable to open '/data/app/~~T7emYBSVqNtWCa76_jqMNw==/de.iswind.app-nFzX64IeQcTmTdxuQtGDFA==/base.dm': No such file or directory
+12-25 11:25:46.480 W/ziparchive( 9510): Unable to open '/data/app/~~T7emYBSVqNtWCa76_jqMNw==/de.iswind.app-nFzX64IeQcTmTdxuQtGDFA==/base.dm': No such file or directory
+12-25 11:25:46.481 D/nativeloader( 9510): Configuring classloader-namespace for other apk /data/app/~~T7emYBSVqNtWCa76_jqMNw==/de.iswind.app-nFzX64IeQcTmTdxuQtGDFA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~T7emYBSVqNtWCa76_jqMNw==/de.iswind.app-nFzX64IeQcTmTdxuQtGDFA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.iswind.app
+12-25 11:25:46.485 V/GraphicsEnvironment( 9510): ANGLE Developer option for 'de.iswind.app' set to: 'default'
+12-25 11:25:46.485 V/GraphicsEnvironment( 9510): ANGLE GameManagerService for de.iswind.app: false
+12-25 11:25:46.534 I/GmsDebugLogger( 7743): [73] 1801
+12-25 11:25:46.537 I/GmsDebugLogger( 7743): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-25 11:25:46.539 I/GmsDebugLogger( 7743): [83] 1 [vision.ocr]
+12-25 11:25:47.056 W/BroadcastQueue(  484): Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.android.chrome/org.chromium.chrome.browser.sharing.click_to_call.ClickToCallMessageHandler$PhoneUnlockedReceiver
