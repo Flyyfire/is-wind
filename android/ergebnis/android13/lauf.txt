@@ -1,40 +1,8 @@
-Zeitzone  Thu Dec 24 23:55:50 CET 2026 Android 13
+Zeitzone  Fri Dec 25 12:16:22 CET 2026 Android 13
 ## 1 Start ohne Netz, dann neue Fassung
 ok öffnet ohne Netz
 ok neue Fassung gespeichert
 ok Seite erkennt die Alarmfunktion
-## 3 Wecker bei geschlossener App im Schlafzustand (Doze)
-FEHLER 3 Wecker bei geschlossener App im Schlafzustand (Doze) TimeoutError: androidDevice.webView: Timeout 30000ms exceeded while waiting for event "webview"
-## 4 Knöpfe der Meldung
-FEHLER 4 Knöpfe der Meldung Error: Knopf fehlt: In 10 Minuten noch mal
-## 5 Probe und Antippen
-herde ["herde"]
-ok Ton herde
-horn ["horn"]
-ok Ton horn
-glocke ["glocke-wecker"]
-ok Ton glocke
-still ["still"]
-ok Ton still
-handy ["handy4887c9f0"]
-ok Ton handy
-ok Antippen öffnet den Spot
-ok Meldung danach weg
-## 6 ohne Netz: neuer Versuch
-["12-24 22:59:00.690  8962  8962 I IsWind  : Prüfung 22:59, Versuch 1: 0 Meldungen, Vorhersage fehlt"] ["tag=*walarm*:de.iswind.app.LEISE","tag=*walarm*:de.iswind.app.PRUEFEN","tag=*walarm*:de.iswind.app.PRUEFEN"]
-ok Ausfall erkannt
-ok zweiter Versuch gestellt
-[] ["12-24 22:59:00.690  8962  8962 I IsWind  : Prüfung 22:59, Versuch 1: 0 Meldungen, Vorhersage fehlt","12-24 23:09:21.585  8962  8962 I IsWind  : Prüfung 22:59, Versuch 2: 0 Meldungen"]
-NICHT OK zweiter Versuch mit Netz meldet
-## 2 Zurück-Taste und Alarmfeld
-ok fehlende Erlaubnis wird erkannt
-Stand {"meldungen":true,"genau":true,"akku":false,"laut":true}
-ok genaue Weckzeit ohne Nachfrage erlaubt
-vorher [true,true]
-nachher [true,false]
-ok Zurück: erst zur Liste der Alarme
-ok dann schließt Zurück das Feld
-## 7 Neustart des Handys
-["tag=*walarm*:de.iswind.app.PRUEFEN"] Prozess 3817
-ok Zeitplan nach Neustart wieder gestellt
+## 8 Testalarm in 1 Minute bei geschlossener App
+FEHLER 8 Testalarm in 1 Minute bei geschlossener App Error: page.waitForFunction: Target page, context or browser has been closed
 Abstürze: keine
