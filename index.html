@@ -1169,7 +1169,7 @@ function menue() {
     knopf('Einstellungen zurücksetzen', 'tun', () => { Object.assign(EIN, {einheit: 'kn', farbe: 'auto', schrift: 'mittel', zeigen: 'alle', start: 'kueste', schafe: true, bild: {}, abgelesen: false}); sichern(); aussehen(); fuss(); if (OFFEN) zeigeSpot(); menue(); }),
     Object.assign(mach('div', 'feld', el('h3', 'Erklärungen'), knopf('Rundgang durch die App', 'tun', rundgang), knopf('Karte lesen', 'tun', () => zeigeInfo('lesen')), knopf('Was die App selbst lädt und was fest eingebaut ist', 'tun', () => zeigeInfo('auto')), knopf('Begriffe: mittlerer Wind, Böe, Korrektur, typischer Fehler', 'tun', () => zeigeInfo('begriffe')), knopf('Windstärken nach Beaufort', 'tun', () => zeigeInfo('bft')), formelLink('wert', 'Formeln: wie jede Zahl berechnet wird'), knopf('Welches Wettermodell verwendet wird', 'tun', () => zeigeInfo('beste')), knopf('Windfinder, Windguru, Windy im Vergleich', 'tun', () => zeigeInfo('anbieter')), knopf('Quellen und Rechenweg', 'tun', () => zeigeInfo('quellen'))), {id: 'erkl'}),
     el('p', 'Ohne Gewähr. Vor dem Kiten selbst nach Wind und Wetter sehen.', 'klein'),
-    el('p', 'Version der App: 24.12.2026, 23:27 Uhr', 'klein'));
+    el('p', 'Version der App: 25.12.2026, 12:11 Uhr', 'klein'));
 }
 const menueZu = () => { $('menue').hidden = true; $('menueAuf').focus(); };
 // kleinster angezeigter Wert, der zu einer Windstärke gehört
@@ -1404,7 +1404,7 @@ const alarmName = a => a.name || (a.spots.map(spotVon).filter(Boolean).map(s => 
 const regelBau = a => { const w = v => v === 'und' ? 'UND ' : 'ODER ', l = a.g.filter(g => g.b.length), d = el('span', null, 'regel'); if (!l.length) d.append(el('span', 'noch keine Bedingung')); l.forEach((g, i) => { if (i) d.append(el('b', w(a.v).trim())); d.append(mach('span', l.length > 1 ? 'regelgruppe' : '', ...g.b.map((b, j) => mach('span', '', j ? el('b', w(g.v)) : '', BED[b.a].text(b))))); }); return d; };
 const wannText = a => (a.wann === 'lauf' ? 'Sobald es für heute oder morgen passt' : a.wann === 'vor' ? 'Am Abend vorher um ' + a.uhr : 'Am selben Tag um ' + a.uhr) + (a.tage.length < 7 ? ', für ' + WOCHE.filter((_, i) => a.tage.includes(i)).join(', ') : '');
 const schalter = (an, tun, name) => { const b = knopf('', 'schalter' + (an ? ' an' : ''), () => tun(!an)); b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', an); b.setAttribute('aria-label', name); return b; };
-function zeigeAlarme(oben) { const y = $('info').scrollTop, bl = ALARM ? alarmBearbeiten(ALARM) : alarmListe(); $('info').classList.add('breit'); $('infoT').textContent = ALARM ? 'Alarm einstellen' : 'Windalarm'; $('infoZu').textContent = 'Fertig'; $('infoP').replaceChildren(...bl); if (!$('info').open) $('info').showModal(); $('info').scrollTop = oben ? 0 : y; }
+function zeigeAlarme(oben) { const y = $('info').scrollTop, bl = ALARM ? alarmBearbeiten(ALARM) : alarmListe(); $('info').classList.add('breit'); $('infoT').textContent = ALARM ? 'Alarm einstellen' : 'Windalarm'; $('infoZu').textContent = 'Fertig'; $('infoP').replaceChildren(...bl.filter(Boolean)); if (!$('info').open) $('info').showModal(); $('info').scrollTop = oben ? 0 : y; }
 function oeffneAlarme(s) { ALARM = null; if (s) { const l = EIN.alarme.filter(a => a.spots.includes(s.id)); if (l.length === 1) ALARM = l[0]; else if (!l.length) EIN.alarme.push(ALARM = neuerAlarm(s)); alarmSichern(); } zeigeAlarme(true); }
 function appHinweise() { // was dem Klingeln im Weg steht
   if (!APP) return [mach('div', 'warn', el('p', 'Hier lassen sich Alarme einstellen und prüfen. Klingeln kann nur die Android-App ab Version 2.0, denn eine Internetseite darf bei geschlossenem Browser nichts prüfen.' + (window.IsWindApp ? ' Auf diesem Handy ist noch Version 1.0. Die neue Datei öffnen und „Aktualisieren“ wählen, alle Einstellungen bleiben.' : '')), link('Android-App herunterladen', 'https://flyyfire.github.io/is-wind/is-wind.apk'))];
@@ -1414,9 +1414,19 @@ function appHinweise() { // was dem Klingeln im Weg steht
   return r;
 }
 window.alarmStandNeu = () => { if ($('info').open && $('infoT').textContent.match(/^(Windalarm|Alarm einstellen)$/) && !(document.activeElement && document.activeElement.matches('#info input'))) zeigeAlarme(); };
+// Testalarm: kommt nach 1 Minute über denselben Wecker von Android wie ein echter Alarm. Ohne eigenen Alarm läutet das Mäh wie ein Wecker
+let TESTTEXT = '';
+function testAlarm(a) {
+  if (!APP) return null; const t = el('p', TESTTEXT, 'klein'), sag = x => { TESTTEXT = x; const p = document.getElementById('testText'); if (p) p.textContent = x; }; t.id = 'testText'; t.setAttribute('role', 'status');
+  return mach('div', 'feld', knopf('Testalarm in 1 Minute', 'knopf', async () => {
+    if (!JSON.parse(APP.alarmStand()).meldungen) { sag('Erst Benachrichtigungen erlauben, dann noch einmal tippen.'); APP.alarmErlauben('meldungen'); return; }
+    sag('Testalarm wird gestellt …'); const b = a || EIN.alarme.find(x => x.an && x.spots.some(spotVon)) || {...neuerAlarm(OFFEN || ALLE.find(s => s.name === 'Büsum')), wecker: true};
+    try { await alarmProbe(b.spots.some(spotVon) ? b : {...b, spots: [ALLE[0].id]}, 60); sag('Testalarm kommt um ' + new Date(Date.now() + 6e4).toLocaleTimeString('de-DE') + ' Uhr. App schließen und Handy sperren.'); } catch (e) { sag('Testalarm ließ sich nicht stellen: ' + e.message); }
+  }), t);
+}
 function alarmListe() {
   const neu = knopf('+ Neuer Alarm', EIN.alarme.length ? 'tun' : 'knopf', () => { EIN.alarme.push(ALARM = neuerAlarm(OFFEN)); alarmSichern(); zeigeAlarme(true); });
-  return [...appHinweise(), ...(EIN.alarme.length ? [] : [el('p', 'Ein Alarm meldet sich, wenn die Vorhersage deine Bedingungen erfüllt, zum Beispiel: mittlerer Wind ab 15 kn UND auflandig UND Hochwasser.')]),
+  return [...appHinweise(), testAlarm(), ...(EIN.alarme.length ? [] : [el('p', 'Ein Alarm meldet sich, wenn die Vorhersage deine Bedingungen erfüllt, zum Beispiel: mittlerer Wind ab 15 kn UND auflandig UND Hochwasser.')]),
     ...EIN.alarme.map(a => mach('div', 'alarmzeile', (() => { const b = knopf('', 'alarmtext', () => { ALARM = a; zeigeAlarme(true); }); b.append(el('b', alarmName(a)), regelBau(a), el('small', wannText(a)), el('span', 'Alarm ändern', 'tun')); return b; })(), schalter(a.an, w => { a.an = w; alarmSichern(); zeigeAlarme(); }, 'Alarm ' + alarmName(a)))), neu,
     klapp('Wie der Alarm prüft', ...['Geprüft wird jede Stunde im gewählten Zeitraum. Gemeldet wird, wenn alles so viele Stunden am Stück passt, wie eingestellt.', 'Wind und Böe sind dieselben Werte wie im Stundenverlauf des Spots, nach Messungen korrigiert, wo das möglich ist. Temperatur, Regen und Gewitter kommen unverändert von Open-Meteo.', 'Der Alarm beruht auf einer Vorhersage. Er ersetzt nicht den Blick auf Wetter und Beschilderung vor Ort.'].map(t => el('p', t)), el('h3', 'Richtung zum Ufer'), el('p', 'Unterschied zwischen Windrichtung und Richtung zum Wasser: bis 30° auflandig, bis 60° schräg auflandig, bis 120° parallel zum Ufer, bis 150° schräg ablandig, darüber ablandig. Die Richtung zum Wasser ist aus der Küstenlinie im Umkreis von rund 1 km berechnet und lässt sich beim Alarm ändern.'), el('h3', 'Gezeiten'), mach('p', '', 'Berechnet aus den Gezeitenkonstanten des nächsten Pegels (', link('TICON-4', 'https://doi.org/10.17882/109129'), ', CC BY 4.0, Rechenprogramm ', link('Neaps', 'https://github.com/openwatersio/neaps'), '). Vergleich mit dem amtlichen Gezeitenkalender für Büsum, 37 Tage in 2025: Hochwasser im Mittel 15 Minuten daneben, höchstens 30; Niedrigwasser 22, höchstens 49. Andere Orte sind nicht so geprüft. Wind kann Hochwasser zusätzlich verschieben. Amtliche Zeiten: ', link('BSH', 'https://gezeiten.bsh.de/'), '.'), el('h3', 'Lohnt sich insgesamt'), ...lohntErklaerung())];
 }
@@ -1456,12 +1466,12 @@ function alarmBearbeiten(a) {
     feld('Mit der Vorhersage für heute und morgen', vorschau),
     feld('Wann melden', umschalter([['vor', 'am Abend vorher'], ['tag', 'am selben Tag'], ['lauf', 'sobald die Vorhersage passt']], a.wann, w => { a.wann = w; if (w === 'vor' && a.uhr < '12') a.uhr = '19:00'; if (w === 'tag' && a.uhr >= '12') a.uhr = '07:00'; alarmGeaendert(); }), a.wann === 'lauf' ? el('p', 'Prüft täglich um 7, 10, 13, 16, 19 und 21 Uhr für heute und morgen. Je Spot und Tag kommt höchstens eine Meldung.', 'klein') : uhr),
     feld('Ton', auswahl(TOENE, a.ton, w => { a.ton = w; if (w === 'handy' && APP) APP.tonWaehlen(); }, 'Ton'), APP && a.ton === 'handy' ? knopf('Anderen Ton vom Handy wählen', 'tun', () => APP.tonWaehlen()) : null, umschalter([[false, 'einmal'], [true, 'läuten wie ein Wecker']], !!a.wecker, w => { a.wecker = w; alarmGeaendert(); }), el('p', a.wecker ? 'Läutet mit der Weckerlautstärke bis zu 5 Minuten, auch bei stummgeschaltetem Handy.' : 'Tönt einmal mit der Lautstärke für Benachrichtigungen.', 'klein'),
-      APP ? mach('div', 'zeile', knopf('Jetzt ausprobieren', 'tun', () => alarmProbe(a, 0)), knopf('In 1 Minute ausprobieren, zum Beispiel bei gesperrtem Handy', 'tun', () => alarmProbe(a, 60))) : null),
+      APP ? mach('div', 'zeile', knopf('Jetzt ausprobieren', 'tun', () => alarmProbe(a, 0))) : null, testAlarm(a)),
     feld('Name in der Alarmliste', name), knopf('Alarm löschen', 'tun', () => { EIN.alarme = EIN.alarme.filter(x => x !== a); ALARM = null; alarmSichern(); zeigeAlarme(true); })];
 }
 async function alarmProbe(a, sek) { // echte Meldung mit dem Wind der Vorhersage, ob die Bedingungen passen oder nicht
   const s = a.spots.map(spotVon).find(Boolean); if (!s) return; let l; try { const d = (await alarmStunden(s))[1], t = alarmTreffer(a, d, 1); l = t.best.length ? t.best : t.fenster; } catch (e) { l = []; }
-  if (!l.length) l = [{s, dat: datum(1), k: 14, ms: ortszeitMs(datum(1), 14, zone(s)), w: 18, d: 270, g: 24, korr: false}]; const m = await meldung(a, s, l, 1); m.titel = 'Probe: ' + m.titel; APP.alarmProbe(JSON.stringify(m), sek);
+  if (!l.length) l = [{s, dat: datum(1), k: 14, ms: ortszeitMs(datum(1), 14, zone(s)), w: 18, d: 270, g: 24, korr: false}]; const m = await meldung(a, s, l, 1); m.titel = (sek ? 'Testalarm: ' : 'Probe: ') + m.titel; APP.alarmProbe(JSON.stringify(m), sek);
 }
 async function alarmVorschau(a, ziel) {
   const nr = ++ALARMSTAND, teile = []; if (!a.spots.length || !alleBed(a).length) { ziel.replaceChildren(el('p', !a.spots.length ? 'Erst einen Spot wählen.' : 'Erst eine Bedingung hinzufügen.', 'klein')); return; }
@@ -1480,7 +1490,7 @@ function stundenPruefung(a, l) { // je Stunde und Bedingung: Wert, grün hinterl
   const tb = mach('table', 'pruef', mach('thead', '', mach('tr', '', el('th', 'Uhr'), ...bs.map(b => el('th', BED[b.a].kurz)), el('th', 'zu\u00adsammen'))), mach('tbody', '', ...z)); return mach('div', 'rollbar', tb, el('p', '✓ erfüllt, ✗ nicht erfüllt. Wind und Böe in ' + ein() + '.' + (bs.some(b => b.a === 'tide') ? ' Tide: Stunden vor (−) oder nach (+) dem nächsten gewählten Hoch- oder Niedrigwasser.' : ''), 'klein'));
 }
 $('alarmAuf').onclick = () => { $('treffer').hidden = true; oeffneAlarme(); }; $('spotalarm').onclick = () => OFFEN && oeffneAlarme(OFFEN);
-$('info').addEventListener('close', () => { ALARM = null; ALARMSTAND++; $('infoZu').textContent = 'Schließen'; if (OFFEN) stern(); });
+$('info').addEventListener('close', () => { ALARM = null; TESTTEXT = ''; ALARMSTAND++; $('infoZu').textContent = 'Schließen'; if (OFFEN) stern(); });
 window.alarmZurueck = () => { if (!$('info').open || !ALARM) return false; ALARM = null; zeigeAlarme(true); return true; };   // Zurück-Taste der Android-App: erst zur Liste
 // Android-App: beim Öffnen den Zeitplan erneuern; im unsichtbaren Prüflauf (Adresse mit ?wecker) nur prüfen und das Ergebnis übergeben
 const PRUEFLAUF = !!APP && /[?&]wecker/.test(location.search);
