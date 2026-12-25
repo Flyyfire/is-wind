@@ -14,7 +14,8 @@ const seite = async () => { await dev.close().catch(() => {}); [dev] = await _an
 const bild = n => dev.screenshot({path: `${out}/${n}.png`}).catch(() => { });
 const netz = an => sh(`cmd connectivity airplane-mode ${an ? 'disable' : 'enable'}`);
 const soll = (b, t) => { sag(b ? 'ok' : 'NICHT OK', t); if (!b) process.exitCode = 1; };
-async function schritt(name, f) { try { sag('##', name); await f(); } catch (e) { sag('FEHLER', name, String(e).slice(0, 400)); process.exitCode = 1; await bild('fehler-' + name.replace(/\W+/g, '-')); } writeFileSync(`${out}/log-${name[0]}.txt`, sh('logcat -d -v time | grep -iE "iswind|FATAL|AndroidRuntime|lowmemory|lmkd|DEBUG|chromium|webview" | tail -400')); sh('logcat -G 8M'); }
+const NUR = process.env.NUR;   // z. B. „18“: nur diese Schritte
+async function schritt(name, f) { if (NUR && !NUR.includes(name[0])) return; try { sag('##', name); await f(); } catch (e) { sag('FEHLER', name, String(e).slice(0, 400)); process.exitCode = 1; await bild('fehler-' + name.replace(/\W+/g, '-')); } writeFileSync(`${out}/log-${name[0]}.txt`, sh('logcat -d -v time | grep -iE "iswind|FATAL|AndroidRuntime|lowmemory|lmkd|DEBUG|chromium|webview" | tail -400')); sh('logcat -G 8M'); }
 const meldungen = () => sh('dumpsys notification --noredact').split('NotificationRecord(').slice(1).filter(x => x.includes('pkg=' + PKG)).map(x => ({kanal: (x.match(/channel=(\S+)/) || [])[1], flags: (x.match(/flags=(\S+)/) || [])[1], titel: (x.match(/android\.title=\S+ \((.*)\)/) || [])[1], text: (x.match(/android\.text=\S+ \((.*)\)/) || [])[1], zusatz: (x.match(/android\.summaryText=\S+ \((.*)\)/) || [])[1], bild: /android\.picture=(?!null)/.test(x)})).filter(m => m.kanal !== 'pruefung' && !(parseInt(m.flags) & 0x400))   /* 0x400: Sammelzeile, die Android selbst dazustellt */;
 const protokoll = () => sh('logcat -d -s IsWind:*').split('\n').filter(x => /Prüfung/.test(x));
 // Alarm auf die nächste volle Minute mit etwas Vorlauf stellen
@@ -60,6 +61,11 @@ await schritt('2 Zurück-Taste und Alarmfeld', async () => {
   p = await seite(); sag('Stand', await p.evaluate(() => APP.alarmStand())); soll(await p.evaluate(() => JSON.parse(APP.alarmStand()).genau), 'genaue Weckzeit ohne Nachfrage erlaubt');
   if (!await p.evaluate(() => $('info').open)) await p.evaluate(() => oeffneAlarme(OFFEN)); await warte(500);
   await p.evaluate(() => { ALARM = EIN.alarme[0]; zeigeAlarme(true); }); sag('vorher', await p.evaluate(() => [$('info').open, !!ALARM])); sh('input keyevent 4'); let l; for (let i = 0; i < 12; i++) { await warte(500); l = await p.evaluate(() => [$('info').open, !!ALARM]); if (!l[1]) break; } sag('nachher', l); soll(l[0] && !l[1], 'Zurück: erst zur Liste der Alarme'); sh('input keyevent 4'); await warte(1200); soll(await p.evaluate(() => !$('info').open && location.hash === '#buesum'), 'dann schließt Zurück das Feld');
+});
+await schritt('8 Testalarm in 1 Minute bei geschlossener App', async () => {
+  sh(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS`); start(); await warte(5000); const p = await seite(); await p.evaluate(() => { EIN.alarme = []; alarmSichern(); if ($('info').open) $('info').close(); }); await p.click('#alarmAuf'); await p.click('text=Testalarm in 1 Minute');
+  await p.waitForFunction(() => /kommt um/.test($('testText').textContent), null, {timeout: 30000}); sag(await p.evaluate(() => $('testText').textContent), sh('date +%T')); await bild('8-testalarm'); soll(!meldungen().length, 'noch keine Meldung');
+  await dev.close().catch(() => {}); sh('input keyevent 3'); await warte(1500); sh(`am kill ${PKG}`); sh('input keyevent 223'); const m = await aufMeldung(100000); sag('um', sh('date +%T'), m); soll(m.length === 1 && /^Testalarm/.test(m[0].titel) && m[0].kanal === 'maeh-wecker', 'Testalarm läutet'); sh('input keyevent 224'); [dev] = await _android.devices();
 });
 await schritt('7 Neustart des Handys', async () => {
   await dev.close().catch(() => {}); execSync('adb reboot'); await warte(20000); execSync('adb wait-for-device', {timeout: 120000}); for (let i = 0; i < 60 && sh('getprop sys.boot_completed') !== '1'; i++) await warte(2000); execSync('adb root'); await warte(30000);
